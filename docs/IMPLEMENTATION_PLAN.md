@@ -1,5 +1,15 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## PPA stock-hook/passive-cache source feasibility audited — 2026-11-29
+
+[Audit/evidence](SOURCE_POLICY_PPA_HOOK_CACHE_FEASIBILITY_AUDIT.md) finds current
+owners lack a first-use/lifetime checkpoint; query hooks miss cached effects.
+Public cache reads mutate counters/may clone, while backing cache access invokes
+a private-field getter. Bounded snapshots are plausible, not physical closure.
+Docs only, source/tests/budgets/execution/wiring unchanged;native46/product4/10.
+Next gated Boundary-Observation Assurance and Fixed Core Cache-Getter Admission
+Decision, design-only; no further synthetic/native work before that decision.
+
 ## PPA stock charset hook/anchor DATA foundation — 2026-11-27
 
 [Owning foundation](SOURCE_POLICY_PPA_STOCK_CHARSET_DATA_FOUNDATION.md) binds30

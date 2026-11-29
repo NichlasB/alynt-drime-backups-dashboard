@@ -1,5 +1,13 @@
 # Initialized-Fixture Native Loader/Controller Integration
 
+## Source-only hook/cache audit retains physical admission block — 2026-11-29
+
+[Audit findings](SOURCE_POLICY_PPA_HOOK_CACHE_FEASIBILITY_AUDIT.md) identify early/
+late snapshot gaps and effectful public cache reads; private backing access uses
+a magic getter. No current worker/query/source/catalog/workflow changes, native
+retry or production wiring. Next gated design-only Boundary-Observation Assurance
+and Fixed Core Cache-Getter Admission Decision;native46/product4/10 unchanged.
+
 ## Stock charset hook/anchor DATA implemented, execution disabled — 2026-11-27
 
 [Foundation/evidence](SOURCE_POLICY_PPA_STOCK_CHARSET_DATA_FOUNDATION.md) implements

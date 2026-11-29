@@ -1,5 +1,14 @@
 # PPA Stock Charset Hook and Anchor-Projection DATA Safety Foundation
 
+## Source feasibility successor completed, physical provider unavailable — 2026-11-29
+
+[Audit](SOURCE_POLICY_PPA_HOOK_CACHE_FEASIBILITY_AUDIT.md) confirms current early/
+ready/query boundaries do not supply required lifetime proof; public cache reads
+have counter/clone effects and the backing field is private/magic-accessed. This
+DATA source/tests and UNKNOWN/native refusal remain unchanged. Next gated design-
+only Boundary-Observation Assurance and Fixed Core Cache-Getter Admission Decision;
+no automatic reader, instrumentation, native retry or production grant.
+
 ## Approved scope and exact baseline — 2026-11-27
 
 Approved repository-only implementation, isolated DATA tests, validation, commit,

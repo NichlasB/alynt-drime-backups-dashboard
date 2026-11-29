@@ -1,5 +1,13 @@
 # PPA Private Condition Projection and Charset-Anchor Integration Design
 
+## Hook/cache feasibility result, not integration permission — 2026-11-29
+
+[Source audit](SOURCE_POLICY_PPA_HOOK_CACHE_FEASIBILITY_AUDIT.md) separates feasible
+bounded metadata snapshots from missing first-use/lifetime observation and a
+non-admitted passive cache reader. Exact stock getter is only a source-local
+candidate, not an implemented or approved provider. Next gated boundary-observation/
+fixed-getter assurance decision; existing guards, budgets and wiring unchanged.
+
 ## Approved DATA successor implemented, not physically integrated — 2026-11-27
 
 [Stock-hook/anchor DATA foundation](SOURCE_POLICY_PPA_STOCK_CHARSET_DATA_FOUNDATION.md)
