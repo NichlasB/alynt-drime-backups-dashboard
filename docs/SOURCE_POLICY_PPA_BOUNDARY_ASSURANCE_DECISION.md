@@ -1,5 +1,14 @@
 # PPA Boundary-Observation Assurance and Fixed Core Cache-Getter Admission Decision
 
+## Subsequent acceptance and isolated implementation — 2026-11-30
+
+The user's Proceed accepted the two proposed tradeoffs for the dormant
+[boundary-projection foundation](SOURCE_POLICY_PPA_BOUNDARY_PROJECTION_FOUNDATION.md).
+The design-only history below is preserved as written; acceptance does not turn
+API doubles into actual core/cache/native or lifetime evidence. No current owner,
+worker, SQL, native admission or production wiring change. Next gated genuine
+pinned-core definition/fixed-reader proof; no broader operational permission.
+
 ## Design approval and exact baseline — 2026-11-30
 
 Approved the recommended DESIGN-only decision through validation, commit/push and

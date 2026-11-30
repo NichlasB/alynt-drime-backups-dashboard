@@ -1,5 +1,13 @@
 # L Authentication Recovery — Authorized Development/Qualification Campaign
 
+## Dormant fixed boundary reader implemented — 2026-11-30
+
+[Foundation](SOURCE_POLICY_PPA_BOUNDARY_PROJECTION_FOUNDATION.md) adds real PHP
+adapter tests on explicitly rebound API doubles under the accepted narrow contract.
+No genuine core/cache/native execution, grants or wiring;historical native46/
+product4/10/allowances unchanged. Next gated genuine pinned-core definition/reader
+qualification and owned cleanup, audit first; no bootstrap/HTTP/SQL permission.
+
 ## Boundary/getter assurance design completed — 2026-11-30
 
 [Decision owner](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) recommends a

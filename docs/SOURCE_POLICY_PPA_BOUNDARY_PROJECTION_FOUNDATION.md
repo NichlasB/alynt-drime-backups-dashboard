@@ -1,0 +1,144 @@
+# PPA Fixed Core Cache-Getter Boundary-Projection Safety Foundation
+
+## Accepted contract and baseline — 2026-11-30
+
+The user's **Proceed** accepts the preceding [decision](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md)
+and its two stated exceptions for this dormant repository-only foundation: named
+boundaries support trusted-host FUNCTIONAL evidence, not continuous lifetime
+proof; one exact stock literal getter may expose its aggregate privately to the
+immediate reader. This does not authorize actual core/cache/native invocation.
+Only isolated API doubles on the existing test runtime execute here. No genuine
+WordPress, bootstrap, authentication, HTTP, SQL, LocalWP, acquisition, candidate,
+module, fixture-account, installed-state, credential, schedule or wiring operation.
+
+Dashboard baseline7435e23366ca8ce4c29266134473033fbcdeaff4 and toolkit
+37680e97ae2c8c16bfe55b94305b2842ed04236f were clean/synced and remote-verified.
+Baseline ordinary [CI46488609269](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46488609269)
+freshly reverified completed/success. Explicit coherent review baseline is
+e5df3df9bde8cced1e07c9f233dd12cdcc8c7671 (completed stock DATA foundation before
+the source audit/assurance design), through this adapter and direct owning records,
+not just the latest documentation commit. R2 dormant API-only implementation under
+the accepted exceptions; sensitive real-state/execution work remains separately gated.
+
+## Actual adapter, no production or native caller
+
+- [Projection owner](../scripts/ci/source-policy-ppa-boundary-projection.php):
+  closed scalar API origin, role/exchange and original virtual-time limits; two
+  named single-use points; any refusal poisons the instance. Fixed global capture,
+  no caller-supplied object/getter/provider/path/class/property selector.
+- [Source admission](../scripts/ci/source-policy-ppa-boundary-source.php): six
+  explicit audited core rows at commitdb96f5eaa77a8d3e8eec8923a518fa2326f0d46a,
+  including cache/cache-class/load, separate from the unchanged30-row DATA catalog.
+  No autoload or source loading. Exact defining class/getter paths and fixed
+  metadata checked before invocation; public counters must be initialized integers.
+  Three helper byte identities are captured and compared at the terminal point,
+  with a65536-byte ceiling checked before each helper hash (not extra job credit).
+- [Private field projections](../scripts/ci/source-policy-ppa-boundary-fields.php):
+  nine fixed hook slots; only the two exact stock priority10/arity1 callbacks;
+  exact callback defining files. Count/shape bounds precede selected-map traversal.
+  One literal `__get('cache')` per accepted snapshot. Array-or-absent checks precede
+  selected indexing; present null/false/objects and selected references refuse.
+  Only UTF-8-or-absent charset and fixed membership facts leave the cache reader.
+  Actual protected keys are `alynt_drime_backups_dashboard_source_policies` and
+  `owned_non_target`; values are never read, including when refusing membership.
+  Unrelated cache/hook entries are unvisited. No whole-map enumeration, clone,
+  serialization, payload hash, cache API, option API, callback or repair operation.
+  Counter/global-object drift refuses without restoration.
+
+The owner cannot run in an ABSPATH/wpdb context. Nothing in current workers,
+controllers, native workflow, plugin bootstrap or production imports these files.
+No old receipt is migrated: origin `ppa-boundary-api-origin-v1`, result
+`ppa-private-boundary-api-v1`, evidence_kind `isolated-api`. Physical boundary,
+lifetime, effective-charset, consumer/dependency closure, native execution and
+production eligibility all remain false. Returned DATA contain no object/resource
+or raw cache/protected value. Refusals expose no exception text/path/stack/payload.
+
+Identity metadata is trusted-host reasoning, not independent loaded-object
+attestation. The fixed core rows are admission pins; helper hashes establish
+within-instance disk-byte consistency, not a separately authenticated owner image.
+A future genuine private owner must bind these helpers into its exact source
+manifest before integration. Origin/time are caller-supplied API-test DATA, not
+genuine job authority or a physical clock. The two-point instance cannot enforce
+a cross-process54-snapshot budget. No such physical claim is made.
+
+## Non-vacuous isolated proof and cleanup
+
+[API image](../tests/support/ppa-boundary-api-image.mjs) explicitly rebinds ONLY six
+source identity DATA rows in owned copies to synthetic PHP definitions. Production
+source/control flow remains unchanged. The ordinary trusted PHP test interpreter,
+not a candidate or genuine core, runs the actual rebound adapter. This is not a
+WordPress authentication/storage or physical transaction proof.
+
+[Regressions](../tests/node/source-policy-ppa-boundary-projection.test.mjs) have
+positive availability for all three roles and empty caches; exactly two getter
+calls across two accepted points, literal selector, nine bounded hook metadata
+rows, receipt below8192bytes, fixed output keys and a pre-JSON PHP object/resource
+exclusion oracle. An always-unavailable owner fails the positive oracle.
+Before-getter refusals cover foreign/subclass objects, private/unset counters,
+by-reference getters, foreign defining files, malformed hook maps/callbacks,
+aliases, source size/hash drift, wrong phases, origin/old-model/head, expiry and
+original cleanup reserve. Cache refusals cover malformed/aliased selected
+containers, non-UTF-8 values, protected/negative membership, getter exceptions and
+counter/object drift, with no poison-object method invocation. Replays/backward
+time/helper drift poison terminal completion before another getter.
+
+Thirty source-backed semantic controls are assertion-killed, including required
+positive availability; parser/import/child-process failures are NOT accepted as
+kills. Every owned test image is removed in finally and its exact absence checked;
+shipped helper bytes are verified unchanged. No native resources were created.
+
+Actual targeted42/42 tests pass (new8 plus unchanged34 predecessor tests), zero
+failures/skips. Existing25/18/11 stock/condition/catalog semantic controls remain
+effective. Full local Node/API352/352 pass, zero failures/skips. PHP syntax and
+scoped PHPCS pass for all new source files;453 local links across six current
+owning records resolve. Exact-head ordinary CI completion is recorded in toolkit
+scoped evidence after publication. No local full PHP or genuine core/native test claimed.
+
+## Canonical source-scoped reviews
+
+Feature Light: six current code/test files, six current owning records, two
+historical direct design/foundation records in the explicit baseline (14 files),
+plus unchanged direct caller/catalog context. File operations are fixed read-only
+source admission and owned isolated test images only; no UI/AJAX/REST/DB/cron/API.
+Three preventative corrections: use the actual protected fixture keys, reject
+unset declared counters before PHP magic access and bound helper hashing before IO.
+All fixed and regression-tested;
+zero unresolved findings/manual decisions in the approved dormant scope.
+
+Feature Bloat/Structure Phase1 and verification: canonical helper with explicit
+e5df3df baseline reports four PHP files, TOTAL144/142/92/89, none over300. Its
+CODE heuristic reports1 each and is not used as a reliable code-size claim.
+The helper excludes .mjs; supplementary measured image/test lengths76/79, below250.
+Each file classified Consolidate/retain intact: cohesive source, field, lifecycle,
+synthetic runner/image and behavioral assertions; no duplicate fallback or stale
+debug branch. References exist only in the definition/test family; WordPress hook,
+AJAX/REST/cron/shortcode registrations absent. No cleanup or split needed, no
+Phase2 edits or deferred structure issue. Repository structure guard passes.
+
+Final Feature Security after fixes/validation: closed typed inputs, literal source
+paths/selectors, source-first guard order, no autoload/dynamic dispatch, selected
+alias/type guards, initialized public metadata, protected-membership privacy,
+poisoned replay/failure and no object/write-handle output reviewed. No unresolved
+confirmed security defect/new07A handoff in this scoped dormant adapter. Tests
+remain isolated API evidence, never actual auth/storage/core admission. No UI/UX
+workflow applies. Historical whole-plugin readiness/Database/transaction rows are
+not refreshed; full pre-release workflow remains required before a release.
+
+## Implementation-plan advancement and exact next gate
+
+The approved boundary exception now has a concrete fixed PHP adapter and meaningful
+guard tests, rather than another generic DATA engine. Old v1/v2 DATA, UNKNOWN
+refusal, source/catalog/artifact pins, owners/workflow/SQL/guards/budgets and
+production wiring remain unchanged. Native46/product4/10 and all historical
+allowances retained; acquisitions/native attempts consumed here:0. This foundation
+does not count as another completed physical product milestone.
+
+Recommended next gated slice: **Owned Ephemeral-CI Genuine Pinned-Core Cache/Hook
+Definition and Fixed Boundary-Reader Qualification/Cleanup Proof**, audit first.
+Request separate approval for actual fixed core definitions/cache/getter execution
+and owned source-image cleanup only, no WordPress bootstrap/authentication/HTTP,
+SQL/database or candidate/native qualification or production wiring. Stop if that
+definition proof needs a broader loader or authority. Real private-owner integration,
+parent charset anchors, resource fit, receiver enforcement, release/EOF/cleanup and
+the eventual functional HTTP attempt remain later gates; no lifetime/dependency/
+loaded-object/production assurance is inferred from this foundation.

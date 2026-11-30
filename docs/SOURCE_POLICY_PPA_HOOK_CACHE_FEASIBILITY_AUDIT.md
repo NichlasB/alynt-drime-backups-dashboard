@@ -1,5 +1,13 @@
 # PPA Stock Hook Lifetime and Passive Cache Projection Feasibility Audit
 
+## Accepted boundary contract has a dormant API adapter — 2026-11-30
+
+[Foundation](SOURCE_POLICY_PPA_BOUNDARY_PROJECTION_FOUNDATION.md) implements the
+accepted narrow snapshot/getter exception with isolated doubles and refusal/positive
+controls, not a genuine cache or continuous lifetime proof. Historical audit and
+source findings below remain valid; native46/product4/10 and wiring unchanged.
+Next separate approval: genuine pinned-core definitions/fixed-reader proof only.
+
 ## Design successor complete, assurance acceptance pending — 2026-11-30
 
 [Decision](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) recommends distinct

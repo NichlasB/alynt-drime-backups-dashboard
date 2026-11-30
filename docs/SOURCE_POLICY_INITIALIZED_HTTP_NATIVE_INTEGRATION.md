@@ -1,5 +1,13 @@
 # Initialized-Fixture Native Loader/Controller Integration
 
+## Boundary adapter ready for separate definition proof — 2026-11-30
+
+[Dormant foundation](SOURCE_POLICY_PPA_BOUNDARY_PROJECTION_FOUNDATION.md) follows
+accepted functional-boundary/getter exceptions. API doubles test exact guard/order/
+shape/refusal; current native owners/SQL/anchors/workflow/wiring stay unchanged.
+No core/cache/native operations or attempts;native46/product4/10 retained. Next
+gated genuine pinned-core definitions/fixed-reader proof, not owner/HTTP integration.
+
 ## Named-boundary assurance route designed, not enabled — 2026-11-30
 
 [Proposed contract](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) names genuine

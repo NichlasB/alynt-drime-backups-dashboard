@@ -1,5 +1,15 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Fixed boundary-projection adapter implemented, API-only — 2026-11-30
+
+[Foundation/evidence](SOURCE_POLICY_PPA_BOUNDARY_PROJECTION_FOUNDATION.md) records
+accepted named-boundary functional/getter exceptions, dormant exact-source PHP
+adapter and isolated API positives/30 assertion-killed controls. No genuine core/
+cache/native run, worker/storage/wiring change or new allowance;native46/product4/10.
+Next gated Owned Ephemeral-CI Genuine Pinned-Core Cache/Hook Definition and Fixed
+Boundary-Reader Qualification/Cleanup Proof, audit first, definitions only; no
+bootstrap/authentication/HTTP/SQL or production wiring.
+
 ## PPA boundary-observation/getter assurance decision designed — 2026-11-30
 
 [Decision record](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) recommends a
