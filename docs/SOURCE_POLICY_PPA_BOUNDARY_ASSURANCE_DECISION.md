@@ -1,5 +1,13 @@
 # PPA Boundary-Observation Assurance and Fixed Core Cache-Getter Admission Decision
 
+## Genuine definition admission remains a separate gate — 2026-11-30
+
+[Audit](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md) found the concrete
+whole-file loading/API-context mismatch before dispatch. Accepted boundary/getter
+tradeoffs do not remove the API ABSPATH guard or grant a broader loader/candidate
+workflow. Next gated definition-context/finite-closure/definition-only entry design;
+actual qualification, wiring and all physical closure flags remain disabled.
+
 ## Subsequent acceptance and isolated implementation — 2026-11-30
 
 The user's Proceed accepted the two proposed tradeoffs for the dormant

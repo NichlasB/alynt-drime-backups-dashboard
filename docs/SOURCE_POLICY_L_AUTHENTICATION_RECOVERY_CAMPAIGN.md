@@ -1,5 +1,14 @@
 # L Authentication Recovery — Authorized Development/Qualification Campaign
 
+## Audit-first genuine definition proof reached a real gate — 2026-11-30
+
+[Audit](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md) verifies the
+ABSPATH/forced-option include mismatch and preserves the existing API guard.
+No genuine/core/native attempt, acquisition, candidate entry or wiring change;
+native46/product4/10 retained. Resume only after approval of repository-only
+Genuine Definition Context, Fixed Include Closure and Definition-Only CI Entry
+Design;not an execution retry or broader WordPress permission.
+
 ## Dormant fixed boundary reader implemented — 2026-11-30
 
 [Foundation](SOURCE_POLICY_PPA_BOUNDARY_PROJECTION_FOUNDATION.md) adds real PHP

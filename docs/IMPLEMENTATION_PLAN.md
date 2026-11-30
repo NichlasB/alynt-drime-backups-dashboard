@@ -1,5 +1,15 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Genuine definition proof audit found a context/include gate — 2026-11-30
+
+[Audit](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md) verifies pinned
+functions.php needs ABSPATH and forces option.php, while the API owner rejects
+ABSPATH before its getter. The existing PPA entry also executes a candidate, not
+this definition-only scope. No proof dispatched or guard changed;qualification
+Blocked, native46/product4/10 unchanged. Next gated repository-only Genuine
+Definition Context, Fixed Include Closure and Definition-Only CI Entry Design;
+no broader loader or execution before that decision.
+
 ## Fixed boundary-projection adapter implemented, API-only — 2026-11-30
 
 [Foundation/evidence](SOURCE_POLICY_PPA_BOUNDARY_PROJECTION_FOUNDATION.md) records

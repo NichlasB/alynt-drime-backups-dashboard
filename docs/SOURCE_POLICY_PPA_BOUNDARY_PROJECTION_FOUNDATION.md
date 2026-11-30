@@ -1,5 +1,13 @@
 # PPA Fixed Core Cache-Getter Boundary-Projection Safety Foundation
 
+## Genuine-definition audit stopped before a broader loader — 2026-11-30
+
+[Audit/evidence](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md) identifies
+the pinned functions.php ABSPATH/option.php requirement versus this API owner's
+intentional no-ABSPATH guard. No real getter/core attempt or source change; this
+foundation's API evidence remains valid, not genuine qualification. Next gated
+definition-context/include-closure/definition-only CI-entry design, no bypass.
+
 ## Accepted contract and baseline — 2026-11-30
 
 The user's **Proceed** accepts the preceding [decision](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md)

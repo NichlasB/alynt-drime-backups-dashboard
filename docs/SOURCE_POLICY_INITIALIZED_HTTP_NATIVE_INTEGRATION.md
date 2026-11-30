@@ -1,5 +1,13 @@
 # Initialized-Fixture Native Loader/Controller Integration
 
+## Definition qualification blocked before execution — 2026-11-30
+
+[Genuine-definition audit](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md)
+finds ABSPATH/option.php loading incompatible with the current API owner;no native
+entry can be reused as a definition-only grant. No worker/SQL/anchor/guard/wiring
+change or attempt. Next gated repository-only context/closure/definition-only
+entry design;native46/product4/10 and all later physical prerequisites retained.
+
 ## Boundary adapter ready for separate definition proof — 2026-11-30
 
 [Dormant foundation](SOURCE_POLICY_PPA_BOUNDARY_PROJECTION_FOUNDATION.md) follows
