@@ -61,7 +61,11 @@ class Boundary_Subclass extends WP_Object_Cache {}
       assert.match(source,pattern);source=source.replace(pattern,(_all,prefix,middle,suffix)=>prefix+(Buffer.byteLength(bytes)+(variant==='size-pin'&&name==='load.php'?1:0))+middle+hash(bytes)+suffix);
     }
     const copies=[source,...originals.slice(1)];
-    if(mutation){const [part,before,after]=mutation,index=names.indexOf(part);assert.ok(index>=0);assert.ok(copies[index].includes(before));copies[index]=copies[index].replace(before,after);}
+    if(mutation){
+      const [part,before,after]=mutation,index=names.indexOf(part);assert.ok(index>=0);
+      const pairs=Array.isArray(before)?before.map((item,i)=>[item,after[i]]):[[before,after]];
+      for(const [from,to]of pairs){assert.ok(copies[index].includes(from));copies[index]=copies[index].replace(from,to);}
+    }
     for(let i=0;i<names.length;i++)writeFileSync(join(proof,`source-policy-ppa-boundary-${names[i]}.php`),copies[i]);
     const runner=join(owned,'runner.php');writeFileSync(runner,readFileSync(join(root,'tests/support/ppa-boundary-api-runner.php')));
     return run(scenario=>{

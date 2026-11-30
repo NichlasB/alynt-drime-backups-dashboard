@@ -70,7 +70,8 @@ const mutants=[
  ['exact-class','source',"'WP_Object_Cache' !== get_class( $cache )","false",'subclass',row=>refused(row,0)],
  ['reference-getter','source',"! $getter->returnsReference()","true",'reference-getter',row=>refused(row,0),'reference-getter'],
  ['initialized-counter','source',"$class->getProperty( 'cache_hits' )->isInitialized( $cache )","true",'counter-unset',row=>refused(row,0)],
- ['public-counter','source',"$this->public_property( $class, 'cache_hits' )","true",'private-counter',row=>refused(row,0),'private-counter'],
+ // PHP7.4 also denies private isInitialized metadata: remove BOTH barriers only in this negative image.
+ ['public-counter','source',["$this->public_property( $class, 'cache_hits' )","$class->getProperty( 'cache_hits' )->isInitialized( $cache )"],['true','true'],'private-counter',row=>refused(row,0),'private-counter'],
  ['typed-counter','projection',"! is_int( $hits )","false",'counter-string',row=>refused(row,0)],
  ['hook-order','fields',"array( '_wp_specialchars', '_canonical_charset' ) !== array_keys( $entries[10] )","false",'hook-order',row=>refused(row,0)],
  ['hook-arity','fields',"1 !== $entry['accepted_args']","false",'hook-arity',row=>refused(row,0)],

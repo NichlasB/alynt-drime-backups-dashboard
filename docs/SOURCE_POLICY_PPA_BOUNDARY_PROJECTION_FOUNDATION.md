@@ -121,22 +121,35 @@ child now explicitly disables json_encode/json_decode even where built in, while
 retaining -n and no database extensions. Quoting/control/scalar transport has an
 independent positive test. No acceptance guard/budget/pin/module/trust weakening.
 
+Atb16d8c3 [CI46496720870](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46496720870)
+again passed PHPUnit7.4=3081/25425 and8.3=3081/25430. PHP8.3 completed/success,
+Node354/354 and PHPCS308/308;PHP7.4 Node353/354 failed ONLY the public-counter
+mutation oracle,0 skips. The normal adapter positives/refusals passed. Removing
+only public-property admission left PHP7.4's inaccessible isInitialized barrier,
+so this mutant correctly refused and was not a semantic kill. The [PHP manual](https://www.php.net/manual/en/reflectionproperty.isinitialized.php)
+documents that exception;[accessibility behavior](https://www.php.net/manual/en/reflectionproperty.setaccessible.php)
+changed in8.1. The corrected NEGATIVE-only control removes both relevant barriers
+in its owned copy, retaining the zero-getter assertion and all30 controls. Actual
+adapter source remains identical tob16d8c3;no setAccessible call or weaker real
+guard is added. Exact-head recovery remains necessary,not inferred from8.3 alone.
+
 ## Canonical source-scoped reviews
 
 Feature Light: six current code/test files, six current owning records, two
 historical direct design/foundation records in the explicit baseline (14 files),
 plus unchanged direct caller/catalog context. File operations are fixed read-only
 source admission and owned isolated test images only; no UI/AJAX/REST/DB/cron/API.
-Five corrections: use the actual protected fixture keys, reject unset declared
+Six corrections: use the actual protected fixture keys, reject unset declared
 counters before PHP magic access, bound helper hashing before IO and isolate the
 API fixture runner/declarations from PHPUnit discovery, and remove optional JSON
-dependence under PHP7.4 -n. All fixed and regression-tested;
+dependence under PHP7.4 -n, and make the negative public-counter control bypass
+both independent barriers without touching real guards. All fixed and regression-tested;
 zero unresolved findings/manual decisions in the approved dormant scope.
 
 Feature Bloat/Structure Phase1 and verification: canonical helper with explicit
 e5df3df baseline reports four PHP files, TOTAL144/142/92/110, none over300. Its
 CODE heuristic reports1 each and is not used as a reliable code-size claim.
-The helper excludes .mjs; supplementary measured image/test lengths77/96, below250.
+The helper excludes .mjs; supplementary measured image/test lengths81/97, below250.
 Each file classified Consolidate/retain intact: cohesive source, field, lifecycle,
 synthetic runner/image and behavioral assertions; no duplicate fallback or stale
 debug branch. References exist only in the definition/test family; WordPress hook,
