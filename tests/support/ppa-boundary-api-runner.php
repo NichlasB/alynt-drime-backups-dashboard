@@ -1,5 +1,9 @@
 <?php
 // Synthetic definitions only. No WordPress bootstrap, database, network or native candidate.
+// Keep declarations conditional too: PHPUnit discovers every support PHP file.
+if (PHP_SAPI==='cli' && !defined('ABSPATH') && !class_exists('wpdb',false)
+ && realpath($_SERVER['SCRIPT_FILENAME']??'')===__FILE__ && isset($argv) && count($argv)===2
+ && !extension_loaded('mysqli') && !extension_loaded('pdo_mysql') && is_file(__DIR__.'/.boundary-api-image')) {
 $scenario = $argv[1];
 $GLOBALS['scenario'] = $scenario;
 $GLOBALS['getter_calls'] = 0;
@@ -87,3 +91,4 @@ function boundary_scalar_tree($value,$depth=0){
  return true;
 }
 echo json_encode(array('first'=>$first,'second'=>$second,'third'=>$third,'calls'=>$GLOBALS['getter_calls'],'selector'=>$GLOBALS['getter_selector']??null,'traps'=>$GLOBALS['traps'],'scalar_only'=>boundary_scalar_tree(array($first,$second,$third))));
+}

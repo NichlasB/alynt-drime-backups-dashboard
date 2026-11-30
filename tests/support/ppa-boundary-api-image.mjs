@@ -21,6 +21,7 @@ export function boundaryImage(run,{variant='',mutation=null,rebind=true}={}){
   try{
     const core=join(owned,'core/wp-includes'),proof=join(owned,'proof/scripts/ci');
     mkdirSync(core,{recursive:true});mkdirSync(proof,{recursive:true});
+    writeFileSync(join(owned,'.boundary-api-image'),'owned-synthetic-only');
     let cache=`<?php
 class WP_Object_Cache {
  private $cache; public $cache_hits=0; public $cache_misses=0;

@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {boundaryImage} from '../support/ppa-boundary-api-image.mjs';
+
+test('fixture discovery/import and unowned direct CLI stay inert, including declarations',()=>{
+  const file=fileURLToPath(new URL('../support/ppa-boundary-api-runner.php',import.meta.url)).replaceAll('\\','/').replaceAll("'","\\'");
+  for(const prelude of ['',"define('ABSPATH','unused');"]){
+    const result=spawnSync(process.env.PHP_BINARY??'php',['-n','-r',prelude+`ob_start();require '${file}';$out=ob_get_clean();if($out!==''||class_exists('Boundary_Trap',false)||function_exists('boundary_scalar_tree')||isset($GLOBALS['getter_calls']))exit(1);echo 'inert';`],{encoding:'utf8',timeout:15000,maxBuffer:16384});
+    assert.equal(result.error,undefined);assert.equal(result.status,0,result.stderr+result.stdout);assert.equal(result.stdout,'inert');
+  }
+  const direct=spawnSync(process.env.PHP_BINARY??'php',['-n',file,'positive'],{encoding:'utf8',timeout:15000,maxBuffer:16384});
+  assert.equal(direct.status,0,direct.stderr);assert.equal(direct.stdout,'');
+});
 
 const available=row=>{
   assert.equal(row.first.unavailable,undefined,'An always-unavailable owner is not a positive');
