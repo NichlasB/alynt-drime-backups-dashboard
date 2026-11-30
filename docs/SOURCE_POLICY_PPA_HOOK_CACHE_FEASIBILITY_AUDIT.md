@@ -1,5 +1,13 @@
 # PPA Stock Hook Lifetime and Passive Cache Projection Feasibility Audit
 
+## Design successor complete, assurance acceptance pending — 2026-11-30
+
+[Decision](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) recommends distinct
+named-boundary functional evidence and one fixed stock getter exception. Neither
+continuous lifetime closure nor zero-invocation observation is claimed. Explicit
+contract/aggregate-visibility acceptance is needed before dormant adapter work;
+current source/tests/UNKNOWN refusal/native gates and production wiring unchanged.
+
 ## Approval, baseline and source-only scope — 2026-11-29
 
 Approved the preceding recommended repository-only source audit. R0 source

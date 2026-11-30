@@ -1,5 +1,13 @@
 # PPA Stock Charset Hook and Anchor-Projection DATA Safety Foundation
 
+## Boundary-observation successor proposed, no silent migration — 2026-11-30
+
+[Assurance decision](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) proposes
+separately named boundary evidence, not synthetic before-call/first-use proof.
+This DATA catalog/tests/false grants and UNKNOWN refusal stay unchanged. Fixed
+getter/private aggregate visibility requires explicit acceptance before isolated
+adapter implementation; no actual reader/core/native execution or wiring follows.
+
 ## Source feasibility successor completed, physical provider unavailable — 2026-11-29
 
 [Audit](SOURCE_POLICY_PPA_HOOK_CACHE_FEASIBILITY_AUDIT.md) confirms current early/

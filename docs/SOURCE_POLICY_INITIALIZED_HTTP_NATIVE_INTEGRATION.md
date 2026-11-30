@@ -1,5 +1,14 @@
 # Initialized-Fixture Native Loader/Controller Integration
 
+## Named-boundary assurance route designed, not enabled — 2026-11-30
+
+[Proposed contract](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) names genuine
+post-bootstrap/shutdown points without claiming continuous hook/cache state.
+Fixed literal getter/aggregate visibility is pending explicit acceptance; no
+worker/query/catalog/guard/budget/receipt/wiring change or native attempt. Next
+gated dormant boundary-projection adapter with isolated API tests only after that
+acceptance;native46/product4/10 and all remaining physical prerequisites retained.
+
 ## Source-only hook/cache audit retains physical admission block — 2026-11-29
 
 [Audit findings](SOURCE_POLICY_PPA_HOOK_CACHE_FEASIBILITY_AUDIT.md) identify early/

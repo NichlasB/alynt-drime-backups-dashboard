@@ -1,5 +1,14 @@
 # L Authentication Recovery — Authorized Development/Qualification Campaign
 
+## Boundary/getter assurance design completed — 2026-11-30
+
+[Decision owner](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) recommends a
+limited functional boundary route and explicit literal-getter/aggregate-visibility
+exception for user acceptance,not applied runtime permission. Old DATA/UNKNOWN/
+native gates,source/guards/budgets/wiring and native46/product4/10 remain unchanged.
+Next gated contract acceptance plus dormant fixed boundary-projection adapter,
+isolated API tests only; actual core/cache/native proof remains separate.
+
 ## PPA hook/cache feasibility audit completed with concrete limit — 2026-11-29
 
 [Owning audit](SOURCE_POLICY_PPA_HOOK_CACHE_FEASIBILITY_AUDIT.md) found no admitted

@@ -1,5 +1,15 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## PPA boundary-observation/getter assurance decision designed — 2026-11-30
+
+[Decision record](SOURCE_POLICY_PPA_BOUNDARY_ASSURANCE_DECISION.md) recommends a
+separate named-boundary trusted-host functional route, not continuous call-time
+evidence. One exact stock literal getter/private aggregate exposure is a proposed
+exception, NOT accepted/applied by design approval. No source/guard/budget/attempt/
+wiring changes;native46/product4/10. Next gate: explicit contract/exception acceptance
+and dormant Fixed Core Cache-Getter Boundary-Projection Safety Foundation with
+isolated API tests only; no actual core/cache/native operations or wiring.
+
 ## PPA stock-hook/passive-cache source feasibility audited — 2026-11-29
 
 [Audit/evidence](SOURCE_POLICY_PPA_HOOK_CACHE_FEASIBILITY_AUDIT.md) finds current
