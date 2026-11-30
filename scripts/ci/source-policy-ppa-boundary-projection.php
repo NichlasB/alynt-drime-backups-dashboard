@@ -110,7 +110,7 @@ final class ADBP_Fixed_Boundary_Projection {
 				'origin'                         => $this->origin,
 				'phase'                          => $phase,
 				'at'                             => $at,
-				'source_identity'                => hash( 'sha256', json_encode( $sources ) ),
+				'source_identity'                => hash( 'sha256', "ppa-fixed-boundary-source-api-v1\0" . implode( "\0", $sources ) ),
 				'cache'                          => $cache_fields,
 				'hooks'                          => $hooks,
 				'physical_boundary_verified'     => false,

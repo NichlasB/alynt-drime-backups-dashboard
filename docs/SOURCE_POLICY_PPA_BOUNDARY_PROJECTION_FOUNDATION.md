@@ -88,9 +88,9 @@ kills. Every owned test image is removed in finally and its exact absence checke
 shipped helper bytes are verified unchanged. No native resources were created.
 
 Actual initial targeted42/42 tests pass (new8 plus unchanged34 predecessor tests).
-After the discovery repair below, all9 new API tests pass, zero failures/skips;
+After the discovery and PHP7.4 repairs below, all10 new API tests pass, zero failures/skips;
 existing25/18/11 stock/condition/catalog semantic controls remain effective.
-Final full local Node/API353/353 pass, zero failures/skips. PHP syntax and
+Final full local Node/API354/354 pass, zero failures/skips. PHP syntax and
 scoped PHPCS pass for all new source files;453 local links across six current
 owning records resolve. Exact-head ordinary CI completion is recorded in toolkit
 scoped evidence after publication. No local full PHP or genuine core/native test claimed.
@@ -107,21 +107,36 @@ this is not a full local PHP test run. Adapter/source pins/guards/budgets unchan
 The original full local PHPCS308/308 and final scoped3/3 pass. Exact-head recovery
 CI must complete before recording overall publication verification.
 
+Recoveryf01e1ff ordinary [CI46495480862](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46495480862)
+passed PHPUnit7.4=3081/25425 and8.3=3081/25430, plain OK. PHP8.3 completed/success,
+Node353/353 and PHPCS308/308. Overall run FAILED: PHP7.4 Node345/353,8 failures,
+0 skips because `-n` omits its optional JSON extension; its downstream PHPCS skipped.
+No step-only success substituted. Compatibility repair removes JSON from the new
+adapter's source-identity digest: a fixed domain tag and NUL-separated nine fixed
+source/helper identity strings, not a constant/fake hash or old receipt migration.
+The test runner uses a small ASCII scalar/array wire encoder; unsupported objects
+are never invoked/serialized and the independent scalar_only=false oracle fails
+the positive test. No production transport/codec changes or JSON shim. Every API
+child now explicitly disables json_encode/json_decode even where built in, while
+retaining -n and no database extensions. Quoting/control/scalar transport has an
+independent positive test. No acceptance guard/budget/pin/module/trust weakening.
+
 ## Canonical source-scoped reviews
 
 Feature Light: six current code/test files, six current owning records, two
 historical direct design/foundation records in the explicit baseline (14 files),
 plus unchanged direct caller/catalog context. File operations are fixed read-only
 source admission and owned isolated test images only; no UI/AJAX/REST/DB/cron/API.
-Four corrections: use the actual protected fixture keys, reject unset declared
+Five corrections: use the actual protected fixture keys, reject unset declared
 counters before PHP magic access, bound helper hashing before IO and isolate the
-API fixture runner/declarations from PHPUnit discovery. All fixed and regression-tested;
+API fixture runner/declarations from PHPUnit discovery, and remove optional JSON
+dependence under PHP7.4 -n. All fixed and regression-tested;
 zero unresolved findings/manual decisions in the approved dormant scope.
 
 Feature Bloat/Structure Phase1 and verification: canonical helper with explicit
-e5df3df baseline reports four PHP files, TOTAL144/142/92/94, none over300. Its
+e5df3df baseline reports four PHP files, TOTAL144/142/92/110, none over300. Its
 CODE heuristic reports1 each and is not used as a reliable code-size claim.
-The helper excludes .mjs; supplementary measured image/test lengths77/91, below250.
+The helper excludes .mjs; supplementary measured image/test lengths77/96, below250.
 Each file classified Consolidate/retain intact: cohesive source, field, lifecycle,
 synthetic runner/image and behavioral assertions; no duplicate fallback or stale
 debug branch. References exist only in the definition/test family; WordPress hook,

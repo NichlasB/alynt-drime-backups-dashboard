@@ -65,7 +65,7 @@ class Boundary_Subclass extends WP_Object_Cache {}
     for(let i=0;i<names.length;i++)writeFileSync(join(proof,`source-policy-ppa-boundary-${names[i]}.php`),copies[i]);
     const runner=join(owned,'runner.php');writeFileSync(runner,readFileSync(join(root,'tests/support/ppa-boundary-api-runner.php')));
     return run(scenario=>{
-      const result=spawnSync(process.env.PHP_BINARY??'php',['-n',runner,scenario],{encoding:'utf8',timeout:15000,maxBuffer:16384});
+      const result=spawnSync(process.env.PHP_BINARY??'php',['-n','-d','disable_functions=json_encode,json_decode',runner,scenario],{encoding:'utf8',timeout:15000,maxBuffer:16384});
       if(result.error||result.status!==0)throw new Error('API child execution failed: '+result.stderr+result.stdout);
       return JSON.parse(result.stdout);
     });

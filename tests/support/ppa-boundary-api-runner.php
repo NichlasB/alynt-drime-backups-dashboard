@@ -90,5 +90,21 @@ function boundary_scalar_tree($value,$depth=0){
  if(is_array($value)){if(count($value)>64)return false;foreach($value as $item)if(!boundary_scalar_tree($item,$depth+1))return false;}
  return true;
 }
-echo json_encode(array('first'=>$first,'second'=>$second,'third'=>$third,'calls'=>$GLOBALS['getter_calls'],'selector'=>$GLOBALS['getter_selector']??null,'traps'=>$GLOBALS['traps'],'scalar_only'=>boundary_scalar_tree(array($first,$second,$third))));
+// Test-only scalar transport, like the existing JSON-free isolated fixture packets.
+// Unsupported values become null WITHOUT invoking them; scalar_only still flags the defect.
+function boundary_json($value){
+ if(is_array($value)){
+  $list=$value===array()||array_keys($value)===range(0,count($value)-1);$parts=array();
+  foreach($value as $key=>$item)$parts[]=($list?'':boundary_json((string)$key).':').boundary_json($item);
+  return ($list?'[':'{').implode(',',$parts).($list?']':'}');
+ }
+ if(is_string($value)){
+  $out='"';for($i=0;$i<strlen($value);++$i){$c=$value[$i];$n=ord($c);if($n>127)throw new RuntimeException('fixture ASCII only');$out.=$n<32?sprintf('\\u%04x',$n):(('"'===$c||'\\'===$c)?'\\'.$c:$c);}return $out.'"';
+ }
+ if(is_int($value))return (string)$value;
+ return true===$value?'true':(false===$value?'false':'null');
+}
+$packet=array('first'=>$first,'second'=>$second,'third'=>$third,'calls'=>$GLOBALS['getter_calls'],'selector'=>$GLOBALS['getter_selector']??null,'traps'=>$GLOBALS['traps'],'scalar_only'=>boundary_scalar_tree(array($first,$second,$third)),'json_available'=>function_exists('json_encode'));
+if($scenario==='transport')$packet['transport']=array("quote'\"",'back\\slash',"line\nfeed","nul\0",null,false,7,'7');
+echo boundary_json($packet);
 }

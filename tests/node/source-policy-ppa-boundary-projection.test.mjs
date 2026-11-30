@@ -19,6 +19,7 @@ const available=row=>{
   assert.equal(row.first.model,'ppa-private-boundary-api-v1');assert.equal(row.first.evidence_kind,'isolated-api');
   assert.deepEqual(Object.keys(row.first),['model','evidence_kind','origin','phase','at','source_identity','cache','hooks','physical_boundary_verified','registration_lifetime_verified','effective_charset_observed','consumer_closure_verified','dependency_closure_verified','native_execution_enabled','production_eligible']);
   assert.equal(row.scalar_only,true,'PHP output has no objects/resources before JSON encoding');
+  assert.equal(row.json_available,false,'JSON-free PHP 7.4 child compatibility is exercised on every runtime');
   assert.equal(row.second.unavailable,undefined);assert.equal(row.third.unavailable,true);
   assert.equal(row.calls,2);assert.equal(row.selector,'cache');assert.equal(row.traps,0);
   assert.equal(row.first.hooks.length,9);
@@ -28,6 +29,10 @@ const available=row=>{
   scalarTree(row.first);assert.doesNotMatch(JSON.stringify(row),/DO-NOT-EXPORT|protected magic|Reflection|Boundary_Trap/);
 };
 const refused=(row,calls)=>{assert.equal(row.first.unavailable,true);assert.equal(row.second.unavailable,true,'Refusal poisons owner');assert.equal(row.calls,calls);assert.equal(row.traps,0);assert.equal(row.scalar_only,true);};
+
+test('JSON-free test transport preserves fixed ASCII quotes, slashes, controls and scalar types',()=>boundaryImage(run=>{
+  const row=run('transport');available(row);assert.deepEqual(row.transport,[`quote'"`,'back\\slash','line\nfeed','nul\0',null,false,7,'7']);
+}));
 
 test('real adapter API positives for all roles, narrow results and exact single literal getter per snapshot',()=>boundaryImage(run=>{
   for(const scenario of ['positive','installer','initializer','empty']){const row=run(scenario);available(row);assert.deepEqual(row.first.cache,{alloptions:scenario==='empty'?null:'UTF-8',options:scenario==='empty'?null:'UTF-8',notoptions:false,protected_cache:false});}
