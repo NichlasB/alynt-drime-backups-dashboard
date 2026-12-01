@@ -26,7 +26,11 @@ Audit found no existing physical supervisor in the DATA controller. A new small
 Python supervisor therefore owns the actual acquisition/process/cleanup joins;
 the existing JS validator remains preparation/isolated-controller DATA, never an
 execution ticket. No old API admission, PHP capture/source/owner code, catalog pin,
-acceptance criterion, compatibility or default production caller was changed.
+acceptance criterion, compatibility or default production caller was weakened.
+Final audit identified one missing designed refusal:other multisite selectors
+were not explicitly denied. Added seven fixed selector-absence checks before
+any source load,seven zero-getter negatives and one assertion-killed guard control.
+This strengthens the admitted context;old API guard/pins/receipts are unchanged.
 
 - [Protocol](../scripts/ci/source_policy_definition_protocol.py): exact manual
   repo/actor/master/first-attempt/head/workflow context, unchanged nine source rows,
@@ -77,11 +81,13 @@ availability, strict kinds/identity/cache/hook/clock/flags, exact-head CI gate,
 fixed launch, shared credit, EOF/reap and refused foreign/inode cleanup are covered.
 Initial Windows test failure used Windows Path formatting to model Linux argv;
 corrected the TEST model to PurePosixPath, not the production fixed Linux argv.
+The definition context now has nine PHP semantic controls (previous eight plus
+the required selector guard);six controller controls and old30/25/18/11 remain.
 Node cross-language fixture parity exercises the existing strict JS packet
 validator without claiming a physical receipt. Full local Node/API365/365 and
 focused55/55 pass,0 failures/skips; old30/25/18/11 controls still pass.
 
-Feature Light SOURCE-SCOPED: seven executable/workflow/test files plus directly
+Feature Light SOURCE-SCOPED: nine executable/workflow/test files plus directly
 owning records and unchanged PHP owners. Fixed-file/remote-public-DATA/process/
 cleanup risks only; no UI/AJAX/REST/application DB/cron. Corrections: selector
 creation/Popen failure cleanup, exit/kill race handling, pipe closure on reap
@@ -93,9 +99,9 @@ Feature Bloat SOURCE-SCOPED: canonical helper at7435e23 plus supplementary Pytho
 .mjs measurements (the helper excludes these). Retain cohesive protocol/owned IO/
 supervision/test boundaries; no duplicated private cache projection, generic
 executor, fallback, stale diagnostic layer or forced mechanical split. Final
-canonical eight PHP TOTAL173/130/92/29/166/133/28/110,none over300;CODE=1 heuristic
+canonical eight PHP TOTAL173/130/92/29/171/133/28/110,none over300;CODE=1 heuristic
 not reliable. Supplement Python supervisor213/protocol111/IO166/test255 and JS
-test118. All Consolidate/retain,no Phase2 cleanup/split or deferred structure task.
+test119/API image106. All Consolidate/retain,no Phase2 cleanup/split or deferred structure task.
 Full312-file PHPCS,structure,whitespace and381 local links across four owning
 records pass. Built-in trusted local PHP hash-only check confirms exact-executable
 open_basedir read semantics,not Linux runtime/resource or genuine-core proof.
@@ -112,6 +118,12 @@ native46/product4/10 and all old campaign counters are retained. The source/code
 publication itself is not a physical product milestone. Exact-head ordinary CI
 must succeed before dispatch, and actual outcome/cleanup evidence must be recorded
 before calling this proof complete.
+
+Initial integration9ed4f1ad8b619d6cf552b7967799af4d762a9f72 ordinary
+[CI46668500139](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46668500139)
+completed/success. No proof dispatched there;final selector-absence audit correction
+changes the helper identity and requires its own ordinary exact-head CI before
+the ONE approved batch. This is a pre-dispatch safety correction,not a native retry.
 
 Success may establish ONLY actual admitted definitions and two owned prepared
 fixture projections on the observed test build. It does NOT prove genuine

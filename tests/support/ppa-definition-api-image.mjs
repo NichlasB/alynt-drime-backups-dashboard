@@ -78,6 +78,7 @@ export function definitionImage(check,{scenario='',mutation=null,rebind=true}={}
     if(scenario==='ABSPATH')prelude+="define('ABSPATH','unused');";
     if(scenario==='WPINC')prelude+="define('WPINC','wp-includes');";
     if(scenario==='MULTISITE')prelude+="define('MULTISITE',false);";
+    if(['SUBDOMAIN_INSTALL','VHOST','SUNRISE','DOMAIN_CURRENT_SITE','PATH_CURRENT_SITE','SITE_ID_CURRENT_SITE','BLOG_ID_CURRENT_SITE'].includes(scenario))prelude+=`define('${scenario}',false);`;
     if(scenario==='prior-include'){writeFileSync(join(owned,'prior.php'),'<?php /* deliberately inert */');prelude+="require dirname(__DIR__,3).'/prior.php';";}
     if(scenario==='expiry')copies['definition-context']=copies['definition-context'].replace('$this->started = hrtime( true );','$this->started = hrtime( true ) - 60000000000;');
     copies['definition-worker']=copies['definition-worker'].replace('<?php','<?php '+prelude);

@@ -41,6 +41,11 @@ trait ADBP_Definition_Context {
 			|| defined( 'ABSPATH' ) || defined( 'WPINC' ) || defined( 'MULTISITE' ) ) {
 			throw new RuntimeException( 'definition-context' );
 		}
+		foreach ( array( 'SUBDOMAIN_INSTALL', 'VHOST', 'SUNRISE', 'DOMAIN_CURRENT_SITE', 'PATH_CURRENT_SITE', 'SITE_ID_CURRENT_SITE', 'BLOG_ID_CURRENT_SITE' ) as $selector ) {
+			if ( defined( $selector ) ) {
+				throw new RuntimeException( 'definition-multisite-selector' );
+			}
+		}
 		foreach ( array( 'wp_filter', 'wp_actions', 'wp_filters', 'wp_current_filter', 'wp_object_cache', 'wpdb' ) as $key ) {
 			if ( array_key_exists( $key, $GLOBALS ) ) {
 				throw new RuntimeException( 'definition-registry' );

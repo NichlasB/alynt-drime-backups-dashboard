@@ -36,7 +36,7 @@ test('default CI test interpreter resolves to its actual binary before hashing, 
   try{definitionImage(positive);}finally{if(previous===undefined)delete process.env.PHP_BINARY;else process.env.PHP_BINARY=previous;}
 });
 test('closed context and complete source gate refuse BEFORE any synthetic source/getter executes',()=>{
-  for(const scenario of ['registry','symbol','function','autoload','ABSPATH','WPINC','MULTISITE','prior-include','job','head','runtime','marker','helper-drift','source-tamper','extra-member'])definitionImage((row,status)=>{refused(row,status);assert.equal(row.calls,0);assert.deepEqual(row.trace,[]);},{scenario});
+  for(const scenario of ['registry','symbol','function','autoload','ABSPATH','WPINC','MULTISITE','SUBDOMAIN_INSTALL','VHOST','SUNRISE','DOMAIN_CURRENT_SITE','PATH_CURRENT_SITE','SITE_ID_CURRENT_SITE','BLOG_ID_CURRENT_SITE','prior-include','job','head','runtime','marker','helper-drift','source-tamper','extra-member'])definitionImage((row,status)=>{refused(row,status);assert.equal(row.calls,0);assert.deepEqual(row.trace,[]);},{scenario});
   definitionImage((row,status)=>{refused(row,status);assert.deepEqual(row.trace,[]);},{rebind:false});
 });
 test('ordered include, normal registration, literal fixture writes and original shared expiry are enforced',()=>{
@@ -81,6 +81,7 @@ test('new PHP guards have assertion-killed source-backed controls, not parser fa
   const controls=[
     ['definition-context',"getenv( $key ) !== $value",'false','job', (row,status)=>{refused(row,status);assert.deepEqual(row.trace,[]);}],
     ['definition-context',"getenv( 'ADBP_EXPECTED_HEAD' ) !== $head",'false','head',refused],
+    ['definition-context',"defined( $selector )",'false','SUBDOMAIN_INSTALL',refused],
     ['definition-context',"array_key_exists( $key, $GLOBALS )",'false','registry',refused],
     ['definition-context',"|| spl_autoload_functions()",'|| false','autoload',refused],
     ['definition-context',"hash_file( 'sha256', $file ) !== $pin[1]",'false','source-tamper',refused],
@@ -90,7 +91,7 @@ test('new PHP guards have assertion-killed source-backed controls, not parser fa
   ];
   let killed=0;
   for(const [part,before,after,scenario,check]of controls){assert.throws(()=>definitionImage(check,{scenario,mutation:[part,before,after]}),error=>error.code==='ERR_ASSERTION',part+': '+before);++killed;}
-  assert.equal(killed,8);
+  assert.equal(killed,9);
 });
 
 test('controller schema, shared output/phase credit, cleanup and replay guards are assertion-killed',async()=>{
