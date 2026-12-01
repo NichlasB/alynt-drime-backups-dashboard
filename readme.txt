@@ -91,6 +91,7 @@ See `docs/IMPLEMENTATION_PLAN.md` for the implementation sequence, `docs/PROTOCO
 * Prevented stale status checks from overwriting dashboard-local revocation or credential changes.
 * Paused dashboard initialization when local storage setup cannot be verified, so it can be retried.
 * Reported scheduled local history cleanup failures in opt-in diagnostics without exposing database error details.
+* Aligned Site Detail and action-capability checks with the fleet's current report when observation timestamps arrive out of order. History remains chronological.
 * No database schema, client protocol, or remote-action capability changes.
 
 = 0.1.77 =
