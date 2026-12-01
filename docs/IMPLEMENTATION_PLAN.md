@@ -1,5 +1,20 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Conditional-save delivery reset: application path and disposable FPM acceptance
+
+The approved development path replaces the whole-map writer with one conditional
+writer on the existing option, guarded by the actual admin form's revision,
+capability, nonce and record checks. Platform/patch names are evidence identities,
+not writer admission. The private owner requires stock routing, an admitted
+MySQL/MariaDB session, unique InnoDB option identity, bounded waits, and coherent
+opt-in hooks and stock cache semantics. Unsafe or uncertain conditions never
+fall back to the old writer.
+
+[Owning acceptance record](SOURCE_POLICY_APPLICATION_FPM_ACCEPTANCE.md) tracks
+the exact L/M application-path evidence. No historical qualification is promoted
+or rerun; PPA and definition expansion are frozen. Release and installed-profile
+verification remain separate gates.
+
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 
 [Audit owner](SOURCE_POLICY_PPA_READ_ONLY_ADMISSION_AUDIT.md) adds a separate

@@ -8,12 +8,13 @@ class SourcePolicyHandlerResultTest extends TestCase {
 
 	private function handle( $value ) {
 		$this->set_valid_nonce( 'alynt_drime_backups_dashboard_update_source_policy' );
-		$_POST = array( 'alynt_drime_backups_dashboard_action' => 'update_source_policy', '_wpnonce' => 'valid', 'dashboard_site_id' => '42', 'source_key' => 'wpvivid', 'source_mode' => 'required' );
+		$_POST = array( 'alynt_drime_backups_dashboard_action' => 'update_source_policy', '_wpnonce' => 'valid', 'dashboard_site_id' => '42', 'source_key' => 'wpvivid', 'source_mode' => 'required', 'source_policy_revision' => str_repeat( 'a', 64 ) );
 		$harness = $this->admin_action_harness();
 		$harness->source_policy = new class( $value ) {
 			public $calls = array(); private $value;
 			public function __construct( $value ) { $this->value = $value; }
-			public function set_source_mode( $site, $source, $mode ) { $this->calls[] = array( $site, $source, $mode ); return $this->value; }
+			public function application_entry() { return $this; }
+			public function submit( $request ) { $this->calls[] = $request; return $this->value; }
 		};
 		return array( $harness->handle_for_test(), $harness );
 	}
@@ -26,7 +27,7 @@ class SourcePolicyHandlerResultTest extends TestCase {
 		$this->assertStringNotContainsString( 'owned-private-map', serialize( $result ) );
 		$this->assertSame( 'failed', $harness->event_log->audit_calls[0]['outcome'] );
 		$this->assertStringNotContainsString( 'owned-private-map', serialize( $harness->event_log->audit_calls ) );
-		$this->assertSame( array( array( 42, 'wpvivid', 'required' ) ), $harness->source_policy->calls );
+		$this->assertSame( array( $_POST ), $harness->source_policy->calls );
 		if ( 'source_policy_conflict' === $code ) $this->assertStringContainsString( 'not saved', $result->get_error_message() );
 		if ( 'source_policy_write_uncertain' === $code ) {
 			$this->assertStringContainsString( 'may have been saved', $result->get_error_message() );
@@ -50,15 +51,15 @@ class SourcePolicyHandlerResultTest extends TestCase {
 	}
 
 	public static function invalid_results() {
-		return array( array( 1 ), array( '1' ), array( 'false' ), array( array( 'status' => 'saved' ) ), array( new stdClass() ), array( null ) );
+		return array( array( true ), array( false ), array( 1 ), array( '1' ), array( 'false' ), array( array( 'status' => 'saved' ) ), array( new stdClass() ), array( null ) );
 	}
 
-	/** @dataProvider boolean_results */
-	public function test_legacy_literal_booleans_preserve_the_original_result( $value, $outcome ) {
+	/** @dataProvider successful_results */
+	public function test_literal_conditional_results_are_success( $value ) {
 		list( $result, $harness ) = $this->handle( $value );
-		$this->assertSame( array( 'action' => 'update_source_policy', 'success' => $value, 'source_key' => 'wpvivid', 'mode' => 'required' ), $result );
-		$this->assertSame( $outcome, $harness->event_log->audit_calls[0]['outcome'] );
+		$this->assertSame( array( 'action' => 'update_source_policy', 'success' => true, 'source_key' => 'wpvivid', 'mode' => 'required' ), $result );
+		$this->assertSame( 'succeeded', $harness->event_log->audit_calls[0]['outcome'] );
 	}
 
-	public static function boolean_results() { return array( array( true, 'succeeded' ), array( false, 'failed' ) ); }
+	public static function successful_results() { return array( array( 'saved' ), array( 'unchanged' ) ); }
 }

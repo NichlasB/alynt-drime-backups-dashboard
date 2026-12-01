@@ -1,0 +1,9 @@
+services:
+  db:
+    command: ['--require-secure-transport=ON', '--ssl-ca=/adb-tls/ca.crt', '--ssl-cert=/adb-tls/db.crt', '--ssl-key=/adb-tls/db.key', '--collation-server=utf8mb4_unicode_520_ci', '--character-set-server=utf8mb4']
+    volumes:
+      - ${ADB_FIXTURE:?}/server-tls:/adb-tls:ro
+  wordpress:
+    volumes:
+      - ${ADB_FIXTURE:?}/client-tls/ca.crt:/adb-tls/ca.crt:ro
+      - ${ADB_FIXTURE:?}/client-tls/ca.ini:/usr/local/etc/php/conf.d/zz-adb-fixture-tls.ini:ro

@@ -47,7 +47,7 @@ class AdminPageCompoundRequestIdTest extends TestCase {
 		$this->set_valid_nonce( 'alynt_drime_backups_dashboard_' . $action );
 		$this->request( $action, $id );
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'delegate:' . $method . ':42' );
+		$this->expectExceptionMessage( 'application_entry' === $method ? 'delegate:application_entry:' : 'delegate:' . $method . ':42' );
 		$this->guarded_harness( true )->handle_for_test();
 	}
 
@@ -76,7 +76,7 @@ class AdminPageCompoundRequestIdTest extends TestCase {
 	public static function routes() {
 		return array(
 			'revoke_local' => 'revoke_local', 'pause_polling' => 'get', 'resume_polling' => 'get',
-			'check_status_now' => 'check_status_now', 'update_source_policy' => 'set_source_mode',
+			'check_status_now' => 'check_status_now', 'update_source_policy' => 'application_entry',
 			'archive_local' => 'get', 'unarchive_local' => 'get',
 			'generate_action_opt_in_token' => 'create_opt_in_token',
 			'request_backup_now' => 'request_scan_upload_now', 'cleanup_preview' => 'request_cleanup_preview',

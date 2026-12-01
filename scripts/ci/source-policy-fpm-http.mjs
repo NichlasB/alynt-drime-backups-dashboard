@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict';
+import {execFileSync, spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {readFileSync} from 'node:fs';
+import {setTimeout as delay} from 'node:timers/promises';
+import {performance} from 'node:perf_hooks';
+
+const profile = process.env.ADB_PROFILE;
+const fixture = process.env.ADB_FIXTURE;
+const files = ['-f', 'scripts/ci/source-policy-fpm-compose.yml'];
+if (profile === 'm') files.push('-f', 'scripts/ci/source-policy-fpm-mysql.yml');
+const compose = ['compose', '--env-file', fixture + '/credentials', ...files];
+const origin = 'http://127.0.0.1:18777';
+const login = '/wp-login.php';
+const option = 'alynt_drime_backups_dashboard_source_policies';
+const path = id => '/wp-admin/tools.php?page=alynt-drime-backups-dashboard&tab=site&site_id=' + id;
+const expected = profile === 'l' ? '7.1.4/8.5.12/fpm-fcgi' : '6.0/7.4.30/fpm-fcgi';
+let stage = 'setup';
+let deadline = performance.now() + 60000;
+let exchanges = 0;
+
+function command(args, input, timeout = 5000) {
+    try {
+        return execFileSync('docker', [...compose, ...args], {input, encoding: 'utf8', timeout, maxBuffer: 65536, stdio: ['pipe', 'pipe', 'pipe']}).trim();
+    } catch {
+        throw new Error('owned fixture command failed');
+    }
+}
+function sql(query) {
+    const client = profile === 'l' ? 'mariadb' : 'mysql';
+    return command(['exec', '-T', 'db', 'sh', '-ec', 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec ' + client + ' -uroot --protocol=socket -NB adb_owned'], query);
+}
+function readback() {
+    const rows = sql("SELECT HEX(option_value) FROM wp_options WHERE option_name='" + option + "';");
+    return Buffer.from(rows, 'hex').toString('utf8');
+}
+async function holdPolicyLock(callback) {
+    const client = profile === 'l' ? 'mariadb' : 'mysql';
+    const child = spawn('docker', [...compose, 'exec', '-T', 'db', 'sh', '-ec', 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec ' + client + ' -uroot --protocol=socket -NB --unbuffered adb_owned'], {stdio: ['pipe', 'pipe', 'ignore'], timeout: 5000});
+    const done = once(child, 'close');
+    let rows = '';
+    let ready;
+    const held = new Promise(resolve => { ready = resolve; });
+    child.stdout.on('data', data => {
+        rows += data;
+        if (rows.includes('held\n')) ready(true);
+    });
+    child.stdin.end("START TRANSACTION; SELECT 'held' FROM wp_options WHERE option_name='" + option + "' FOR UPDATE; DO SLEEP(3); ROLLBACK;");
+    try {
+        assert.equal(await Promise.race([held, done.then(() => false), delay(1000, false)]), true);
+        await callback();
+    } finally {
+        const [code] = await done;
+        assert.equal(code, 0);
+    }
+}
+function countEvents() {
+    try { return readFileSync(fixture + '/evidence/commits', 'utf8').trimEnd().split('\n').length; }
+    catch (error) { if (error.code === 'ENOENT') return 0; throw error; }
+}
+async function request(url, jar = new Map(), data, phase) {
+    assert.ok(++exchanges <= 64 && performance.now() < deadline);
+    const headers = {cookie: Array.from(jar.values()).join('; ')};
+    if (phase) headers['x-adb-fixture-phase'] = phase;
+    const response = await fetch(origin + url, {
+        method: data ? 'POST' : 'GET', body: data ? new URLSearchParams(data) : undefined,
+        headers, redirect: 'manual', signal: AbortSignal.timeout(5000),
+    });
+    for (const cookie of response.headers.getSetCookie()) {
+        const pair = cookie.split(';', 1)[0];
+        jar.set(pair.split('=', 1)[0], pair);
+    }
+    const chunks = [];
+    let length = 0;
+    for await (const chunk of response.body) {
+        length += chunk.length;
+        if (length > 65536) throw new Error('response bound');
+        chunks.push(chunk);
+    }
+    return {html: Buffer.concat(chunks).toString('utf8'), status: response.status, runtime: response.headers.get('x-adb-fixture-profile'), otherNonce: response.headers.get('x-adb-fixture-wrong-action')};
+}
+async function session(user) {
+    const jar = new Map();
+    await request(login, jar);
+    const signed = await request(login, jar, {
+        log: user, pwd: process.env.ADB_ADMIN_PASSWORD, 'wp-submit': 'Log In', testcookie: '1',
+        redirect_to: origin + path(1),
+    });
+    assert.equal(signed.status, 302);
+    assert.ok([...jar.keys()].some(key => /^wordpress_logged_in_/.test(key)));
+    return jar;
+}
+async function form(id, jar) {
+    const response = await request(path(id), jar);
+    assert.equal(response.status, 200);
+    assert.equal(response.runtime, expected);
+    const policy = [...response.html.matchAll(/<form\b[\s\S]*?<\/form>/g)].find(([html]) => html.includes('value="update_source_policy"'));
+    assert.ok(policy, 'real revision form is unavailable');
+    const data = Object.fromEntries([...policy[0].matchAll(/name="([a-z0-9_]+)" value="([^"]*)"/g)].map(([, key, value]) => [key, value]));
+    assert.match(data.source_policy_revision, /^[a-f0-9]{64}$/);
+    assert.ok(data._wpnonce);
+    assert.equal(data.dashboard_site_id, String(id));
+    return data;
+}
+async function post(jar, payload, phase) {
+    return request(path(Number(payload.dashboard_site_id) || 1), jar, payload, phase);
+}
+async function race(left, leftData, right, rightData, phase, count) {
+    stage = phase;
+    const [a, b] = await Promise.all([post(left, leftData, phase), post(right, rightData, phase)]);
+    const outcomes = [a, b].map(row => {
+        assert.equal(row.status, 200);
+        return row.html.includes('Your change was not saved');
+    });
+    assert.equal(outcomes.filter(Boolean).length, 1);
+    assert.equal(readFileSync(fixture + '/evidence/' + phase, 'utf8'), 'ready\nready\n');
+    assert.equal(countEvents(), count);
+    return outcomes[0] ? rightData : leftData;
+}
+try {
+    let ready = false;
+    for (let i = 0; i < 10 && !ready; ++i) {
+        try {
+            const r = await request(login);
+            ready = r.status === 302; // Empty WordPress redirects to its installer.
+        } catch { /* Wait for the owned stack only; no qualification retry. */ }
+        if (!ready) await delay(500);
+    }
+    assert.ok(ready);
+    assert.match(sql('SELECT VERSION();'), profile === 'l' ? /^10\.11\.18-MariaDB/ : /^8\.4\.8(?:$|[-+])/);
+    command(['exec', '-T', '-e', 'ADB_ADMIN_PASSWORD', 'wordpress', 'php', '/var/www/html/wp-content/plugins/alynt-drime-backups-dashboard/scripts/ci/source-policy-fpm-seed.php'], '', 20000);
+    deadline = performance.now() + 60000;
+    stage = 'genuine login and rendered form';
+    const a = await session('fixture-admin'), b = await session('fixture-second'), viewer = await session('fixture-viewer');
+    const a1 = await form(1, a), b1 = await form(1, b);
+    assert.equal(a1.source_policy_revision, b1.source_policy_revision);
+    assert.equal(readback(), '');
+    stage = 'auth and input denials';
+    const wrongAction = (await request(path(1), a)).otherNonce;
+    assert.match(wrongAction, /^[a-z0-9]{10}$/);
+    const otherSession = await session('fixture-admin');
+    for (const [jar, body, status] of [[new Map(), a1, 302], [viewer, a1, 403], [b, a1, 200], [otherSession, a1, 200], [a, {...a1, _wpnonce: wrongAction}, 200], [a, {...a1, source_policy_revision: 'invalid'}, 200], [a, {...a1, dashboard_site_id: '0'}, 200]]) {
+        const denial = await post(jar, body);
+        assert.equal(denial.status, status);
+        assert.equal(readback(), '');
+        assert.equal(countEvents(), 0);
+    }
+    await race(a, a1, b, b1, 'create', 1);
+    assert.match(readback(), /i:1;a:1:\{s:7:"wpvivid";s:17:"external_optional";\}/);
+    stage = 'stale and no-op';
+    assert.ok((await post(a, a1)).html.includes('Your change was not saved'));
+    const fresh = await form(1, a);
+    assert.notEqual(fresh.source_policy_revision, a1.source_policy_revision);
+    const bytes = readback();
+    await post(a, {...fresh, source_mode: 'external_optional'});
+    assert.equal(readback(), bytes);
+    assert.equal(countEvents(), 1);
+    stage = 'unrelated policy';
+    await post(a, await form(3, a));
+    assert.match(readback(), /i:3;a:1:/);
+    const actual1 = await form(1, a), actual2 = await form(2, b);
+    const winner = await race(a, actual1, b, actual2, 'cross', 3);
+    assert.match(readback(), /i:3;a:1:/);
+    assert.equal(readback().includes('i:1;a:1:'), winner.dashboard_site_id === '2');
+    assert.equal(readback().includes('i:2;a:1:'), winner.dashboard_site_id === '2');
+    const s1 = await form(1, a), s2 = await form(1, b);
+    await race(a, s1, b, s2, 'same', 4);
+    stage = 'bounded physical row lock';
+    const locked = await form(1, a);
+    const lockedBefore = readback();
+    await holdPolicyLock(async () => {
+        const result = await post(a, locked);
+        assert.equal(result.status, 200);
+        assert.ok(result.html.includes('monitoring policy could not be saved safely'));
+    });
+    assert.equal(readback(), lockedBefore);
+    assert.equal(countEvents(), 4);
+    stage = 'honest post-acknowledgement uncertainty';
+    const before = readback();
+    const uncertain = await post(a, await form(1, a), 'uncertain');
+    assert.ok(uncertain.html.includes('may have been saved'));
+    assert.notEqual(readback(), before);
+    assert.match(readback(), /i:3;a:1:/);
+    assert.equal(countEvents(), 5);
+    assert.equal(sql("SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE USER='adb_owned';"), '0');
+    console.log(JSON.stringify({profile, runtime: expected, exchanges, receipts: 5, application_http: true, production_ready: false}));
+} catch {
+    console.error('Owned acceptance refused at ' + stage);
+    process.exitCode = 1;
+}

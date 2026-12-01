@@ -96,6 +96,11 @@ class Alynt_Drime_Backups_Dashboard_Source_Policy {
 			return false;
 		}
 
+		if ( null === $this->policies ) {
+			require_once __DIR__ . '/class-source-policy-guarded-entry.php';
+			return Alynt_Drime_Backups_Dashboard_Source_Policy_Guarded_Entry::application_set( $site_id, $source_key, $mode );
+		}
+
 		$policies = $this->all_policies();
 		$key      = (string) $site_id;
 		$before   = $policies;
@@ -122,12 +127,18 @@ class Alynt_Drime_Backups_Dashboard_Source_Policy {
 			return true;
 		}
 
-		if ( ! function_exists( 'update_option' ) ) {
-			$this->policies = $policies;
-			return true;
-		}
+		$this->policies = $policies;
+		return true;
+	}
 
-		return update_option( self::OPTION_SOURCE_POLICIES, $policies, false );
+	/**
+	 * Loads the result-only application form entry lazily.
+	 *
+	 * @return object
+	 */
+	public function application_entry() {
+		require_once __DIR__ . '/class-source-policy-guarded-entry.php';
+		return Alynt_Drime_Backups_Dashboard_Source_Policy_Guarded_Entry::application();
 	}
 
 	/**

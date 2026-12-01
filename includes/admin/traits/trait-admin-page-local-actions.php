@@ -197,12 +197,13 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Local_Actions {
 		$site_id    = isset( $_POST['dashboard_site_id'] ) ? absint( wp_unslash( $_POST['dashboard_site_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Verified by verify_action_nonce() above.
 		$source_key = isset( $_POST['source_key'] ) ? sanitize_key( wp_unslash( $_POST['source_key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Verified by verify_action_nonce() above.
 		$mode       = isset( $_POST['source_mode'] ) ? sanitize_key( wp_unslash( $_POST['source_mode'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Verified by verify_action_nonce() above.
-		$saved      = $site_id > 0 ? $this->source_policy->set_source_mode( $site_id, $source_key, $mode ) : false;
-		$error      = null;
-		if ( is_wp_error( $saved ) || ! is_bool( $saved ) ) {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- The guarded entry consumes raw slashed DATA, validates types and verifies its own nonce before opening the owner.
+		$saved = $this->source_policy->application_entry()->submit( $_POST );
+		$error = null;
+		if ( ! in_array( $saved, array( 'saved', 'unchanged' ), true ) ) {
 			$error = $this->source_policy_save_error( $saved );
 		}
-		$success = null === $error && true === $saved;
+		$success = null === $error;
 
 		$this->record_admin_audit_action(
 			'update_source_policy',

@@ -28,6 +28,33 @@ final class Alynt_Drime_Backups_Dashboard_Source_Policy_Guarded_Entry {
 	 */
 	private $sites = null;
 
+	/**
+	 * Builds the normal admin entry without opening the writer.
+	 *
+	 * @return self
+	 */
+	public static function application() {
+		require_once __DIR__ . '/class-source-policy-application-writer.php';
+		$entry        = new self();
+		$entry->sites = new Alynt_Drime_Backups_Dashboard_Site_Repository();
+		$entry->owner = new Alynt_Drime_Backups_Dashboard_Source_Policy_Application_Writer();
+		return $entry;
+	}
+
+	/**
+	 * Retains a boolean PHP setter using the same conditional writer.
+	 *
+	 * @param int    $site Canonical site ID.
+	 * @param string $source Admitted source.
+	 * @param string $mode Desired mode.
+	 * @return bool
+	 */
+	public static function application_set( $site, $source, $mode ) {
+		$entry = self::application();
+		return current_user_can( 'manage_options' ) && $entry->valid_site_id( $site ) && $entry->record_matches( $site )
+			&& in_array( $entry->owner->save_source_mode_if_current( null, $site, $source, $mode ), array( 'saved', 'unchanged' ), true );
+	}
+
 	/** Opens/constructs nothing. */
 	private function __construct() {}
 
