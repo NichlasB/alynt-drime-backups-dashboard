@@ -4,8 +4,9 @@
 
 [Audit contract](SOURCE_POLICY_PPA_READ_ONLY_ADMISSION_AUDIT.md) stops after
 checkout/seal/public CI metadata, before runtime/fixtures/acquisition/execution.
-ONE audit is approved,not another genuine proof. Original failed dispatch and
-consumed allowance below remain historical;no physical success is inferred.
+ONE audit46681493040 passed at ccd774e after ordinaryCI46680883268,with runtime
+setup/execution skipped. No concrete current admission blocker observed;old cause
+unknown. Audit and original proof allowances consumed;physical success not inferred.
 
 ## Source-only classification successor; no retry — 2026-12-01
 

@@ -2,10 +2,11 @@
 
 ## Approved read-only observation successor — 2026-12-01
 
-[Separate audit](SOURCE_POLICY_PPA_READ_ONLY_ADMISSION_AUDIT.md) implements ONE
-approved checkout/seal/public CI-metadata observation, with PHP setup and runtime/
-fixture/acquisition/execution paths disabled. Its result is pending fresh ordinary
-CI and one dispatch;the original historical cause/consumed proof remain unchanged.
+[Separate audit](SOURCE_POLICY_PPA_READ_ONLY_ADMISSION_AUDIT.md) records ONE
+successful checkout/seal/public CI-metadata observation46681493040 at ccd774e,
+after ordinaryCI46680883268. PHP setup and runtime/fixture/acquisition/execution
+paths skipped;no current refusal observed. Historical cause remains unknown and
+the original proof allowance consumed;no genuine success or retry inferred.
 
 ## Approved source-only scope and verified baseline — 2026-12-01
 

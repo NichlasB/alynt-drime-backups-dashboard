@@ -85,6 +85,43 @@ does not refresh historical whole-plugin or release-readiness evidence.
 
 ## Publication and observation
 
-Ordinary exact-head CI and the ONE audit are pending at implementation publication.
-No audit has run yet. Its actual run, receipt or concrete refusal and proof limits
-must be recorded before claiming completion. No genuine retry is authorized.
+Implementation published at ccd774e1e5cc21a301528c1aabfc65a044e7e768,clean/synced
+and exact remote verified. [Ordinary CI46680883268](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46680883268)
+and both7.4/8.3 jobs/check contexts completed/success at that head. Actual logs:
+PHP7.4=3081/25425,PHP8.3=3081/25430,plain OK;Node365/365 each,0 failures/skips;
+Python descriptor32/controller15/supervisor21/classification14/audit9 each,
+0 failures/errors/skips;PHPCS312/312,build/structure pass;Composer no advisories,
+npm0 vulnerabilities. Legacy status pending with total_count0/statuses[] is not
+an unfinished configured check. Local381 owning-record links also pass.
+
+Exactly ONE [read-only audit46681493040](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46681493040)
+at that same head completed/success,including its definitions check context.
+Actual audit receipt:checked_files11,ordinary_ci_run46680883268,completed checks
+checkout-head/checkout-status/checkout-files/ci-prerequisite;checkout identity
+3790b21802ca9abd181554f59601471906627baf83dd2433869f9eb559c74f4d.
+Runtime admission/root/acquisition/genuine execution and all seven flags false.
+Observed step conclusions confirm PHP setup,Node setup,PHP binding,preparation,
+genuine proof and genuine cleanup reconciliation all skipped. Checkout/post-job
+cleanup completed. No qualification fixtures,journal or genuine process existed;
+there was no qualification resource to remove. Audit allowance1/1 consumed.
+
+The current checkout/seal/public metadata lane is available;NO concrete refusal
+was observed. Historical failure cause remains unknown,not retrospectively fixed
+or blamed on a transient service. Fresh runner/no-PHP-setup evidence cannot
+establish original environment parity,test-runtime admission or physical success.
+No new native attempt/product milestone is counted;native46/product4/10,genuine
+dispatch1/acquired core0/genuine children0 retained. Production wiring disabled.
+
+Evidence closeout is docs-only;its ordinary exact-head CI is tracked separately
+in the toolkit scoped completion record. It does not rerun this consumed audit.
+
+## Implementation-plan advancement and exact next gate
+
+The plan now has an actually observed read-only admission pass,not merely isolated
+API availability. Genuine nine-file qualification remains Blocked pending a new
+explicit execution allowance. Recommended next gated slice: **ONE New-Head Owned
+Ephemeral-CI Genuine Nine-File Definition Requalification and Cleanup Attempt**,
+with fresh ordinary exact-head CI and existing fixed guards/pins/budgets,owned
+source materialization/three-child batch/exact cleanup only. The original genuine
+allowance and this audit allowance are consumed;no retry is authorized here.
+No candidate/module,bootstrap/authentication/HTTP/SQL/site or production wiring.
