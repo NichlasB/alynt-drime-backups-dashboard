@@ -1,5 +1,13 @@
 # Initialized-Fixture Native Loader/Controller Integration
 
+## Definition-only dormant owner/loader prepared, not native wiring — 2026-12-01
+
+[Foundation](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FOUNDATION.md) adds independent
+context/source admission and shares guarded projection mechanics in isolated tests.
+Manual preparation is not a physical launcher;actual definition qualification/
+cleanup is still gated. Current HTTP/SQL/anchor/production callers remain unchanged;
+native46/product4/10 retained, no genuine source acquisition/load or dispatch.
+
 ## Definition-only context/entry designed, not native integration — 2026-12-01
 
 [Design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md) binds a nine-file

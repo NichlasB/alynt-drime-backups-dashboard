@@ -1,5 +1,14 @@
 # PPA Fixed Core Cache-Getter Boundary-Projection Safety Foundation
 
+## Private capture mechanism shared with a separate dormant owner — 2026-12-01
+
+[Successor foundation](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FOUNDATION.md) factors
+the unchanged class/counter/hook/cache capture sequence into this fields trait,
+behind independent admissions. This API owner's ABSPATH/wpdb guard, six source
+pins, origins/phases/receipt and all30 controls remain effective. Mutation targets
+follow the moved code;helper bytes/identities necessarily change. No genuine load,
+old receipt migration, native/production call or grant;native46/product4/10 retained.
+
 ## Distinct genuine-definition owner designed, API guard retained — 2026-12-01
 
 [Design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md) specifies shared

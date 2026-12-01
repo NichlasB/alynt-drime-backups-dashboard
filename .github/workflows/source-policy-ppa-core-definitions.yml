@@ -1,0 +1,40 @@
+name: Definition-only preparation (no qualification)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact approved checkout SHA
+        required: true
+      contract:
+        description: definition-preparation-only-v1
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: source-policy-ppa-core-definitions
+  cancel-in-progress: false
+jobs:
+  definitions:
+    if: github.repository == 'NichlasB/alynt-drime-backups-dashboard' && github.ref == 'refs/heads/master' && github.actor == 'NichlasB' && github.run_attempt == 1 && inputs.expected_sha == github.sha && inputs.contract == 'definition-preparation-only-v1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Bind observed test interpreter (not a pinned candidate)
+        run: |
+          php -n -r '$p=realpath(PHP_BINARY);echo "ADBP_TEST_PHP=$p\nADBP_TEST_BUILD=".PHP_VERSION."\nADBP_TEST_SHA256=".hash_file("sha256",$p)."\n";' >> "$GITHUB_ENV"
+      - name: Prepare closed source/runtime descriptor only
+        env:
+          ADBP_EXPECTED_HEAD: ${{ inputs.expected_sha }}
+        run: node scripts/ci/source-policy-ppa-definition-controller.mjs --prepare-only
+      # No acquisition, child launch or genuine source include in this foundation.
+      # Physical launcher/resource admission and one owned proof require later approval.

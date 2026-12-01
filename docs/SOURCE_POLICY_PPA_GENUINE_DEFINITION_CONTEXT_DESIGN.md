@@ -1,5 +1,14 @@
 # Genuine Definition Context, Fixed Include Closure and Definition-Only CI Entry Design
 
+## Dormant foundation implemented; physical entry still gated — 2026-12-01
+
+[Owning foundation](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FOUNDATION.md) adds the
+private owner/context/catalog/ordered loader and shares the existing private
+capture mechanism without bypassing the API guard. Isolated API/IO tests only.
+Manual entry invokes --prepare-only;physical materializer/launcher/source-budget/
+EOF/reap/cleanup integration remains part of the next separately approved proof.
+No acquisition/core/native operation/dispatch/wiring;native46/product4/10 unchanged.
+
 ## Approved scope and exact baseline — 2026-12-01
 
 Approved the recommended repository-only DESIGN through validation, commit/push

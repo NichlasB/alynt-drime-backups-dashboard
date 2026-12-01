@@ -55,7 +55,7 @@ test('replay, time reversal and helper-byte drift poison terminal completion wit
 test('shipped pins cannot accept the synthetic source image without explicit API-only rebinding',()=>boundaryImage(run=>refused(run('positive'),0),{rebind:false}));
 
 const mutants=[
- ['always-unavailable','projection',"$cache_fields = $this->cache_fields( $cache->__get( 'cache' ) );","throw new RuntimeException( 'control' );",'positive',available],
+ ['always-unavailable','fields',"$cache_fields = $this->cache_fields( $cache->__get( 'cache' ) );","throw new RuntimeException( 'control' );",'positive',available],
  ['origin-head','projection',"$origin['head'] !== $origin['expected_head']","false",'wrong-head',row=>refused(row,0)],
  ['origin-domain','projection',"'ppa-boundary-api-origin-v1' !== $origin['model']","false",'old-origin',row=>refused(row,0)],
  ['budget','projection',"$origin['deadline'] - $origin['start'] > 60000","false",'over-budget',row=>refused(row,0)],
@@ -72,7 +72,7 @@ const mutants=[
  ['initialized-counter','source',"$class->getProperty( 'cache_hits' )->isInitialized( $cache )","true",'counter-unset',row=>refused(row,0)],
  // PHP7.4 also denies private isInitialized metadata: remove BOTH barriers only in this negative image.
  ['public-counter','source',["$this->public_property( $class, 'cache_hits' )","$class->getProperty( 'cache_hits' )->isInitialized( $cache )"],['true','true'],'private-counter',row=>refused(row,0),'private-counter'],
- ['typed-counter','projection',"! is_int( $hits )","false",'counter-string',row=>refused(row,0)],
+ ['typed-counter','fields',"! is_int( $hits )","false",'counter-string',row=>refused(row,0)],
  ['hook-order','fields',"array( '_wp_specialchars', '_canonical_charset' ) !== array_keys( $entries[10] )","false",'hook-order',row=>refused(row,0)],
  ['hook-arity','fields',"1 !== $entry['accepted_args']","false",'hook-arity',row=>refused(row,0)],
  ['empty-hooks','fields',"0 !== count( $entries )","false",'hook-extra',row=>refused(row,0)],
@@ -81,10 +81,10 @@ const mutants=[
  ['protected','fields',"array_key_exists( $key, $selected )","false",'protected',row=>refused(row,1)],
  ['negative-cache','fields',"array_key_exists( 'blog_charset', $not )","false",'negative-cache',row=>refused(row,1)],
  ['null-not-absence','fields',"! is_array( $backing['options'] )","false",'options-null',row=>refused(row,1)],
- ['literal-selector','projection',"$cache->__get( 'cache' )","$cache->__get( 'options' )",'positive',available],
- ['no-object-output','projection',"'cache'                          => $cache_fields,","'cache'                          => $cache,",'positive',available],
- ['counter-drift','projection',"$cache->cache_hits !== $hits","false",'counter-drift',row=>refused(row,1)],
- ['object-drift','projection',"( $GLOBALS['wp_object_cache'] ?? null ) !== $cache","false",'object-drift',row=>refused(row,1)],
+ ['literal-selector','fields',"$cache->__get( 'cache' )","$cache->__get( 'options' )",'positive',available],
+ ['no-object-output','fields',"'cache' => $cache_fields","'cache' => $cache",'positive',available],
+ ['counter-drift','fields',"$cache->cache_hits !== $hits","false",'counter-drift',row=>refused(row,1)],
+ ['object-drift','fields',"( $GLOBALS['wp_object_cache'] ?? null ) !== $cache","false",'object-drift',row=>refused(row,1)],
  ['source-drift','projection',"null !== $this->sources && $this->sources !== $sources","false",'source-drift',row=>{assert.equal(row.second.unavailable,true);assert.equal(row.calls,1);}],
 ];
 test('source-backed semantic controls must be assertion-killed, never parser/import failures',()=>{

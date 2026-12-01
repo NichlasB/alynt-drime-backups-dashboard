@@ -1,5 +1,13 @@
 # Genuine Pinned-Core Definition/Boundary-Reader Feasibility Audit
 
+## Separate dormant context/loader implemented — 2026-12-01
+
+[Foundation](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FOUNDATION.md) implements the
+design's distinct owner and fixed nine-file loader, with shared guarded projection
+and isolated tests. It does not rerun this audit's physical proof:manual entry
+prepares only, no acquisition/load/dispatch. Next gated one owned definition proof
+with physical launcher/resource/cleanup integration;native46/product4/10 unchanged.
+
 ## Design successor specifies the separate lane — 2026-12-01
 
 [Context/closure/entry design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md)

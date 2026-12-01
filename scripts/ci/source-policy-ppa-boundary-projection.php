@@ -86,21 +86,9 @@ final class ADBP_Fixed_Boundary_Projection {
 			if ( null !== $this->sources && $this->sources !== $sources ) {
 				throw new RuntimeException( 'boundary-source-drift' );
 			}
-			$cache = $GLOBALS['wp_object_cache'] ?? null;
-			if ( ! $this->cache_class( $cache, $sources ) ) {
-				throw new RuntimeException( 'boundary-cache-class' );
-			}
-			$hits   = $cache->cache_hits;
-			$misses = $cache->cache_misses;
-			if ( ! is_int( $hits ) || ! is_int( $misses ) || $hits < 0 || $misses < 0 ) {
-				throw new RuntimeException( 'boundary-counters' );
-			}
-			$hooks = $this->hook_fields( $sources );
-			// The sole approved selector/invocation; backing aggregate stays in this call.
-			$cache_fields = $this->cache_fields( $cache->__get( 'cache' ) );
-			if ( ( $GLOBALS['wp_object_cache'] ?? null ) !== $cache || $cache->cache_hits !== $hits || $cache->cache_misses !== $misses ) {
-				throw new RuntimeException( 'boundary-observation-drift' );
-			}
+			$fields        = $this->capture_fields( $sources );
+			$cache_fields  = $fields['cache'];
+			$hooks         = $fields['hooks'];
 			$this->sources = $sources;
 			$this->last    = $at;
 			++$this->point;

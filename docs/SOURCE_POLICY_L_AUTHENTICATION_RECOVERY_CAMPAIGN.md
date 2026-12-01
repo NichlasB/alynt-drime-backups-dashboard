@@ -1,5 +1,14 @@
 # L Authentication Recovery — Authorized Development/Qualification Campaign
 
+## Separate private definition foundation implemented, API-only evidence — 2026-12-01
+
+[Foundation](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FOUNDATION.md) implements the
+closed owner/ordered loader/shared capture with meaningful isolated positives and
+guard controls. Manual entry remains preparation-only, no native/HTTP/workflow
+dispatch or production wiring. Native46/product4/10 and allowances unchanged.
+Next gated Owned Ephemeral-CI Genuine Nine-File Definition Qualification/Launcher
+Integration and Cleanup Proof, audit first with physical resource/source/cleanup joins.
+
 ## Genuine-definition context/include/entry design completed — 2026-12-01
 
 [Design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md) closes the proposed

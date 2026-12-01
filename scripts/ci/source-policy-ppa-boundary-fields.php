@@ -9,6 +9,35 @@
 trait ADBP_Boundary_Fields {
 
 	/**
+	 * Shared private mechanism; each owner must independently admit its sources.
+	 *
+	 * @param array $sources Admitted defining files, not a caller-owned accessor.
+	 * @return array
+	 * @throws RuntimeException Invalid metadata or observation drift.
+	 */
+	private function capture_fields( array $sources ) {
+		$cache = $GLOBALS['wp_object_cache'] ?? null;
+		if ( ! $this->cache_class( $cache, $sources ) ) {
+			throw new RuntimeException( 'boundary-cache-class' );
+		}
+		$hits   = $cache->cache_hits;
+		$misses = $cache->cache_misses;
+		if ( ! is_int( $hits ) || ! is_int( $misses ) || $hits < 0 || $misses < 0 ) {
+			throw new RuntimeException( 'boundary-counters' );
+		}
+		$hooks = $this->hook_fields( $sources );
+		// The sole approved selector/invocation; backing aggregate stays in this call.
+		$cache_fields = $this->cache_fields( $cache->__get( 'cache' ) );
+		if ( ( $GLOBALS['wp_object_cache'] ?? null ) !== $cache || $cache->cache_hits !== $hits || $cache->cache_misses !== $misses ) {
+			throw new RuntimeException( 'boundary-observation-drift' );
+		}
+		return array(
+			'cache' => $cache_fields,
+			'hooks' => $hooks,
+		);
+	}
+
+	/**
 	 * Reject selected aliases before indexing; absent is distinct from null.
 	 *
 	 * @param array  $map Selected container.

@@ -1,5 +1,16 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Genuine definition owner/loader/preparation foundation — 2026-12-01
+
+[Foundation/evidence](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FOUNDATION.md) implements
+separate closed context/nine-file loader, shared private capture and isolated
+availability/guard controls. API guard/old contracts remain intact. Manual entry
+is preparation-only, not a physical launcher or qualification grant. No acquisition,
+genuine core/site/native execution or dispatch;native46/product4/10 unchanged.
+Next gated Owned Ephemeral-CI Genuine Nine-File Definition Qualification/Launcher
+Integration and Cleanup Proof, audit first;actual materialization/launch/resource/
+EOF/reap/cleanup joins must qualify before any genuine-definition success claim.
+
 ## Genuine definition context/closure/manual-entry design completed — 2026-12-01
 
 [Design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md) preserves the API
