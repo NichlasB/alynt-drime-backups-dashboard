@@ -1,13 +1,24 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,rmSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join,resolve,sep} from 'node:path';
+import {join,resolve,sep,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {DEFINITION_HELPERS,definitionHash} from '../../scripts/ci/source-policy-ppa-definition-controller.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const source=part=>readFileSync(join(root,'scripts/ci/source-policy-ppa-'+part+'.php'),'utf8');
+const interpreters=new Map();
+function testInterpreter(){
+  const command=process.env.PHP_BINARY??'php';
+  if(!interpreters.has(command)){
+    // Resolve the existing trusted TEST tool once; no candidate selection/fallback.
+    const probe=spawnSync(command,['-n','-r','echo PHP_BINARY;'],{encoding:'utf8',timeout:5000,maxBuffer:4096});
+    if(probe.error||probe.status!==0||probe.stderr||!isAbsolute(probe.stdout))throw new Error('Test interpreter identity unavailable');
+    interpreters.set(command,probe.stdout);
+  }
+  return interpreters.get(command);
+}
 
 // Test-only decoder for PHP serialize's bounded scalar/array subset. Never eval/unserialize.
 function scalarPacket(wire){
@@ -76,7 +87,7 @@ export function definitionImage(check,{scenario='',mutation=null,rebind=true}={}
     if(scenario==='extra-member')writeFileSync(join(core,'extra.php'),'<?php throw new RuntimeException("never load");');
     for(const [part,bytes]of Object.entries(copies))writeFileSync(join(proof,'source-policy-ppa-'+part+'.php'),bytes);
     const helper=definitionHash(DEFINITION_HELPERS.map(part=>definitionHash(copies[part])).join('\n'));
-    const php=process.env.PHP_BINARY??'php';const runtime=definitionHash(readFileSync(php));
+    const php=testInterpreter();const runtime=definitionHash(readFileSync(php));
     const head='a'.repeat(40),run='123';
     writeFileSync(join(owned,'.definition-owner'),`genuine-core-definitions-hosttest-v1\n${run}\n${head}\n${runtime}\n${helper}\n`);
     if(scenario==='marker')writeFileSync(join(owned,'.definition-owner'),'wrong');

@@ -113,8 +113,8 @@ only moved capture mutation targets track the shared field mechanism.
 All exact owned image/control roots are removed in finally and absence checked;
 all shipped helper bytes remain unchanged by the test image machinery.
 
-Actual targeted53/53 tests pass,0 failures/skips (new9 plus unchanged44).
-Full local Node/API363/363 pass,0 failures/skips. All four new PHP files pass
+Actual targeted54/54 tests pass,0 failures/skips (new10 plus unchanged44).
+Full local Node/API364/364 pass,0 failures/skips. All four new PHP files pass
 syntax checks; scoped six-file and full312-file PHPCS, structure and whitespace
 checks pass;477 local links across seven owning records resolve. Exact-head
 ordinary CI results belong in the toolkit's scoped publication closeout;
@@ -134,12 +134,22 @@ runtime issue within this dormant scope; physical integration is a declared gate
 Feature Bloat/Structure Phase1 used the canonical helper at7435e23366ca8ce4c29266134473033fbcdeaff4:
 eight PHP files with TOTAL173/130/92/29/166/133/28/110, none above300.
 CODE=1 heuristic is not useful size evidence. Supplement .mjs measurement because
-that helper omits them: controller93,new image94/new test107,legacy test97/image81.
+that helper omits them: controller93,new image105/new test111,legacy test97/image81.
 All classified Consolidate/retain: cohesive source, projection, context/loader,
 private entry and isolated test/transport responsibility boundaries; shared capture
 removes duplication instead of adding a second permissive checker. Reference
 searches find no production hook/AJAX/REST/cron/shortcode registrations/callers.
 No cleanup/split-now/deferred architecture task identified, no Phase2 restructure.
+
+Initial a7c507c [CI46642263955](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46642263955)
+completed/FAILED on both PHP jobs at Node tests with ENOENT/open 'php'. This is a
+test-harness portability issue under CI's unset PHP_BINARY environment: hashing
+the literal command name php looked
+for a repository file. Reproduced locally, then the owned image helper resolves
+the existing trusted TEST interpreter's actual PHP_BINARY once before hashing.
+A dedicated unset-override positive regression protects this. No candidate/PATH
+fallback, source/admission/budget change or native attempt; ordinary recovery CI
+must verify the new head. Earlier successful local runs used an absolute override.
 
 Final Feature Security after fixes/validation: closed typed inputs, fixed sources
 and path confinement, source-before-include ordering, separate admissions, immutable

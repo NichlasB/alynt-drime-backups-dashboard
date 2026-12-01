@@ -31,6 +31,10 @@ test('fixed nine-file catalog retains exact order, byte sum and old six pin iden
   assert.throws(()=>definitionRows(''));assert.throws(()=>definitionRows(readFileSync(new URL('../../scripts/ci/source-policy-ppa-definition-catalog.php',import.meta.url),'utf8').replace('901357','1').replace('56475','56476')));
 });
 test('synthetic-only normal fixture programme is available, source-bound and scalar',()=>definitionImage(positive));
+test('default CI test interpreter resolves to its actual binary before hashing, without PHP_BINARY override',()=>{
+  const previous=process.env.PHP_BINARY;delete process.env.PHP_BINARY;
+  try{definitionImage(positive);}finally{if(previous===undefined)delete process.env.PHP_BINARY;else process.env.PHP_BINARY=previous;}
+});
 test('closed context and complete source gate refuse BEFORE any synthetic source/getter executes',()=>{
   for(const scenario of ['registry','symbol','function','autoload','ABSPATH','WPINC','MULTISITE','prior-include','job','head','runtime','marker','helper-drift','source-tamper','extra-member'])definitionImage((row,status)=>{refused(row,status);assert.equal(row.calls,0);assert.deepEqual(row.trace,[]);},{scenario});
   definitionImage((row,status)=>{refused(row,status);assert.deepEqual(row.trace,[]);},{rebind:false});
