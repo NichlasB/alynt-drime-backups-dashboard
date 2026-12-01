@@ -65,6 +65,29 @@ initial attempt and one requalification are consumed. No third run or extra
 diagnostic work is authorized. This is a working-tree implementation with
 ordinary validation, not a qualified product milestone or a release candidate.
 
-Next action: keep release blocked and review only the existing shared
-login/form evidence before any narrowly scoped repair or new authority.
-Historical PPA/definition results and counters remain untouched.
+## Separately approved L-only login/form checkpoint
+
+[Exact ordinary CI 46716407947](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46716407947)
+passed at `3223ed3d0b0caf3d690a0b149fe13c7a63aa1c7b`. PHP 7.4 ran
+3,083 tests/25,434 assertions and PHP 8.3 ran 3,083/25,439; each job ran
+365 Node tests with zero failures or skips and cleared dependency audits.
+Local checks passed: 15 isolated checkpoint cases, 74 focused PHPUnit
+tests/341 assertions, Node/Bash syntax, structure and whitespace. The local
+Windows Node suite had 362 passes and three failures in unchanged legacy
+tests; the exact Linux CI runs passed those tests.
+
+[One L-only checkpoint 46716789256](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46716789256)
+ran on that same head and refused at `first-admin:dashboard-get`. The explicit
+seed marker and all three login redirect/cookie checks passed. The first
+authenticated dashboard request did not return a bounded response to the
+controller; the label does not distinguish request I/O, deadline, response
+header/body limits or another response-read failure. The controller did not
+reach dashboard status/runtime checks, form assertions, initial policy-row
+readback, or any policy save or concurrency test. The independent job step
+reported `Verified cleanup: l`. No M job ran.
+
+This separately approved checkpoint is consumed; it does not extend the
+exhausted full-acceptance allowances. Keep release blocked. The next step is a
+read-only audit of the first authenticated dashboard response path and its
+existing bounds; require a source-backed correction before seeking another
+run. Historical PPA/definition results and counters remain untouched.
