@@ -1,5 +1,13 @@
 # Initialized-Fixture Native Loader/Controller Integration
 
+## Definition-only context/entry designed, not native integration — 2026-12-01
+
+[Design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md) binds a nine-file
+normal-API fixture programme on trusted test PHP,not PPA/bootstrap/HTTP evidence.
+Current worker/SQL/anchor/guard/workflow/wiring unchanged;native46/product4/10.
+Next gated repository-only sealed owner/loader/manual-CI preparation foundation,
+isolated tests only;no actual source acquisition/loading or dispatch.
+
 ## Definition qualification blocked before execution — 2026-11-30
 
 [Genuine-definition audit](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md)

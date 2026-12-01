@@ -1,5 +1,13 @@
 # PPA Fixed Core Cache-Getter Boundary-Projection Safety Foundation
 
+## Distinct genuine-definition owner designed, API guard retained — 2026-12-01
+
+[Design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md) specifies shared
+projection mechanics behind separate API/definition admissions, with nine-file
+closure and normal owned fixture APIs. This API source/guard/receipt/tests remain
+unchanged;no core/native attempt. Next gated isolated owner/loader/manual-CI
+preparation foundation;actual loading and production integration remain separate.
+
 ## Genuine-definition audit stopped before a broader loader — 2026-11-30
 
 [Audit/evidence](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md) identifies

@@ -1,5 +1,15 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Genuine definition context/closure/manual-entry design completed — 2026-12-01
+
+[Design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md) preserves the API
+guard and specifies a separate private definition owner, nine pinned whole files,
+normal hook/cache fixture APIs and a dedicated trusted-test-PHP manual entry.
+Source reasoning is conditional,not actual loading/bootstrap/PPA qualification.
+Docs only;native46/product4/10/attempts/wiring unchanged. Next gated repository-only
+Genuine Definition Owner, Fixed Nine-File Loader and Manual-CI Preparation Safety
+Foundation,isolated API/IO tests only;no acquisition/core execution/dispatch.
+
 ## Genuine definition proof audit found a context/include gate — 2026-11-30
 
 [Audit](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md) verifies pinned

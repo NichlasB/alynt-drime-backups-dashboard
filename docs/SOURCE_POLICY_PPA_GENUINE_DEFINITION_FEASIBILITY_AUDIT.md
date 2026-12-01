@@ -1,5 +1,13 @@
 # Genuine Pinned-Core Definition/Boundary-Reader Feasibility Audit
 
+## Design successor specifies the separate lane — 2026-12-01
+
+[Context/closure/entry design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md)
+uses nine pinned files for normal registration, a distinct private admission and
+trusted test PHP—not the candidate workflow. It preserves this audit's block until
+implementation and separately approved execution;no guard/source/attempt/wiring
+change. Next gated repository-only owner/loader/manual-entry preparation foundation.
+
 ## Approved audit-first proof and outcome — 2026-11-30
 
 Approved Owned Ephemeral-CI Genuine Pinned-Core Cache/Hook Definition and Fixed

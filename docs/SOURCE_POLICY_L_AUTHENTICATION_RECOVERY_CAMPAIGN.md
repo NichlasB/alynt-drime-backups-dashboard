@@ -1,5 +1,14 @@
 # L Authentication Recovery — Authorized Development/Qualification Campaign
 
+## Genuine-definition context/include/entry design completed — 2026-12-01
+
+[Design](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md) closes the proposed
+finite source/fixture path conditionally and separates host-test definition facts
+from actual PPA/HTTP/lifetime readiness. No source/guard/workflow/attempt/wiring
+change;native46/product4/10 retained. Next gated repository-only Genuine Definition
+Owner, Fixed Nine-File Loader and Manual-CI Preparation Safety Foundation,isolated
+API/IO only;genuine source execution remains a later explicit approval.
+
 ## Audit-first genuine definition proof reached a real gate — 2026-11-30
 
 [Audit](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FEASIBILITY_AUDIT.md) verifies the
