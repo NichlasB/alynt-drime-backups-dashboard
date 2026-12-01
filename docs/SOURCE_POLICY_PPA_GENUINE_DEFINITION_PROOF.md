@@ -99,7 +99,7 @@ Feature Bloat SOURCE-SCOPED: canonical helper at7435e23 plus supplementary Pytho
 .mjs measurements (the helper excludes these). Retain cohesive protocol/owned IO/
 supervision/test boundaries; no duplicated private cache projection, generic
 executor, fallback, stale diagnostic layer or forced mechanical split. Final
-canonical eight PHP TOTAL173/130/92/29/171/133/28/110,none over300;CODE=1 heuristic
+canonical eight PHP TOTAL173/130/92/29/172/133/28/110,none over300;CODE=1 heuristic
 not reliable. Supplement Python supervisor213/protocol111/IO166/test255 and JS
 test119/API image106. All Consolidate/retain,no Phase2 cleanup/split or deferred structure task.
 Full312-file PHPCS,structure,whitespace and381 local links across four owning
@@ -130,3 +130,49 @@ fixture projections on the observed test build. It does NOT prove genuine
 bootstrap/HTTP/lifetime/effective charset/consumer/dependency/PPA/native/production
 eligibility. All seven existing grant flags remain false; no old DATA receipt is
 migrated. Failure/resource/ownership uncertainty stops this one attempt.
+
+## Actual ONE dispatch outcome — BLOCKED before source/child execution
+
+Final pre-proof head03a5f43c7462919dac03a5b3eba50ae193905bd2 ordinary
+[CI46669147443](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46669147443)
+completed/success,with both exact-head check contexts completed/success before
+dispatch. Actual logs:PHP7.4=3081/25425;PHP8.3=3081/25430,plain OK. Node365/365
+each,0 failures/skips. Descriptor32/controller15/new supervisor21 tests on each,
+0 failures/errors/skips;PHPCS312/312,build/structure and Composer/npm audits pass,
+no advisories/0 vulnerabilities. This is ordinary CI,not genuine source proof.
+
+Exactly ONE manual dispatch:
+[46669660694](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46669660694),
+head03a5f43c7462919dac03a5b3eba50ae193905bd2,definitions job completed/FAILURE.
+Setup and prepared-data-only descriptor succeeded;the owned-proof step emitted
+model ppa-owned-definition-proof-v1,unavailable=true,stage=admission,
+reason=owned-supervisor-refused. The always reconciliation step independently
+succeeded with definition_cleanup_verified=true. No second dispatch or native
+retry was performed. The failed definitions context must not be called green
+merely because the same head's ordinary CI passed.
+
+Source control flow places this stage before runtime-admission/materialization,
+journal/root creation,core acquisition and child launch:actual acquired source
+files0,genuine children0,ordered batch entered0. One approved dispatch allowance
+is consumed;do not silently recycle it. No owned lab resources were created in
+this attempt,consistent with the successful no-retained-journal reconciliation.
+Native46/product4/10 and all historical counters remain unchanged. Actual test
+build/resource fit/core loading/projection/exit joins are NOT qualified;no actual
+positive packet or physical milestone exists.
+
+The exact underlying admission IO operation is NOT observable from this fixed
+diagnostic. Admission includes checkout reads/Git and the public ordinary-CI
+prerequisite read. Do not infer a network/rate-limit,TLS,Git,ownership or pin cause.
+Confirmed error-handling limitation:non-Refusal admission exceptions collapse to
+one safe but insufficiently discriminating reason. No extra diagnostic layer,
+acceptance relaxation,source repin,broader permission or new native attempt was
+added after this failure. Follow-up regression layer is isolated API/IO classification,
+not WordPress/database/native proof. Whole-plugin readiness remains pending.
+
+Implementation-plan progress:fixed owned supervisor and guard-preserving context
+correction are implemented/published and ordinary-CI verified;physical genuine
+definition qualification remains Blocked before execution. Recommended next gated
+slice: **Repository-Only Admission Failure Classification and Existing-Evidence
+Diagnosis**, with narrowly fixed privacy-safe IO error mapping/regressions if
+justified,validation/commit/push/CI,NO new acquisition/native rerun. Identify the
+concrete admission blocker before proposing another explicitly approved proof.

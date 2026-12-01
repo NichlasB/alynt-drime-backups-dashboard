@@ -1,5 +1,13 @@
 # Genuine Definition Owner, Fixed Loader and Manual-CI Preparation Foundation
 
+## Separately approved proof failed before execution — 2026-12-01
+
+[Actual proof record](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) records one
+03a5f43 dispatch,ordinary CI successful,manual proof failed at admission before
+acquisition/children and no-retained-journal cleanup verified. The foundation's
+isolated positives remain valid,but no genuine availability/resource fit is proved.
+No retry/wiring;next gated source-only admission classification/evidence diagnosis.
+
 ## Physical supervisor integration approved separately — 2026-12-01
 
 [Owned proof record](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) implements the

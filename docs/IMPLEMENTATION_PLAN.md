@@ -1,5 +1,15 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## One definition proof stopped during admission; cleanup verified — 2026-12-01
+
+[Actual outcome](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) records ONE
+dispatch46669660694 at03a5f43 after successful ordinaryCI46669147443. The proof
+failed at admission with a generic safe reason before source acquisition/children;
+independent cleanup reconciliation passed. No retry;native46/product4/10 unchanged.
+Physical qualification Blocked,not Complete. Next gated repository-only Admission
+Failure Classification and Existing-Evidence Diagnosis,isolated API/IO only;no
+new acquisition/native rerun or production wiring.
+
 ## Owned genuine definition qualification integration — 2026-12-01
 
 [Owning proof/audit record](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) implements

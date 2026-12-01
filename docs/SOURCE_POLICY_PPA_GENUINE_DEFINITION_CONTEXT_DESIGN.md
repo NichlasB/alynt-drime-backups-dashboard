@@ -1,5 +1,13 @@
 # Genuine Definition Context, Fixed Include Closure and Definition-Only CI Entry Design
 
+## One approved dispatch reached an admission blocker — 2026-12-01
+
+[Proof outcome](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) keeps genuine
+qualification Blocked:one dispatch failed before acquisition/children,with safe
+generic admission reason and successful cleanup reconciliation. No contract,
+budget or production gate was relaxed. Next gated source-only admission failure
+classification/evidence diagnosis;no native retry authorized by this closeout.
+
 ## Approved physical joins integrated for one owned proof — 2026-12-01
 
 [Integration/audit/evidence](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) retains
