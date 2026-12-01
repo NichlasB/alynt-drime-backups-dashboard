@@ -7,6 +7,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {performance} from 'node:perf_hooks';
 
 const profile = process.env.ADB_PROFILE;
+const checkpoint = process.env.ADB_LOGIN_FORM_CHECKPOINT === '1';
 const fixture = process.env.ADB_FIXTURE;
 const files = ['-f', 'scripts/ci/source-policy-fpm-compose.yml'];
 if (profile === 'm') files.push('-f', 'scripts/ci/source-policy-fpm-mysql.yml');
@@ -86,26 +87,37 @@ async function request(url, jar = new Map(), data, phase) {
     }
     return {html: Buffer.concat(chunks).toString('utf8'), status: response.statusCode, runtime: response.headers['x-adb-fixture-profile'], otherNonce: response.headers['x-adb-fixture-wrong-action']};
 }
-async function session(user) {
+async function session(user, mark = () => {}) {
     const jar = new Map();
+    mark('login-get');
     await request(login, jar);
+    mark('login-post');
     const signed = await request(login, jar, {
         log: user, pwd: process.env.ADB_ADMIN_PASSWORD, 'wp-submit': 'Log In', testcookie: '1',
         redirect_to: origin + path(1),
     });
+    mark('login-redirect');
     assert.equal(signed.status, 302);
+    mark('login-session-cookie');
     assert.ok([...jar.keys()].some(key => /^wordpress_logged_in_/.test(key)));
     return jar;
 }
-async function form(id, jar) {
+async function form(id, jar, mark = () => {}) {
+    mark('dashboard-get');
     const response = await request(path(id), jar);
+    mark('dashboard-status');
     assert.equal(response.status, 200);
+    mark('dashboard-runtime');
     assert.equal(response.runtime, expected);
+    mark('policy-form-present');
     const policy = [...response.html.matchAll(/<form\b[\s\S]*?<\/form>/g)].find(([html]) => html.includes('value="update_source_policy"'));
     assert.ok(policy, 'real revision form is unavailable');
     const data = Object.fromEntries([...policy[0].matchAll(/name="([a-z0-9_]+)" value="([^"]*)"/g)].map(([, key, value]) => [key, value]));
+    mark('policy-form-revision');
     assert.match(data.source_policy_revision, /^[a-f0-9]{64}$/);
+    mark('policy-form-nonce');
     assert.ok(data._wpnonce);
+    mark('policy-form-site');
     assert.equal(data.dashboard_site_id, String(id));
     return data;
 }
@@ -124,7 +136,8 @@ async function race(left, leftData, right, rightData, phase, count) {
     assert.equal(countEvents(), count);
     return outcomes[0] ? rightData : leftData;
 }
-try {
+async function run() {
+    assert.ok(!checkpoint || profile === 'l');
     let ready = false;
     stage = 'private proxy and pre-install HTTP';
     const bootDeadline = deadline - 25000; // Preserve install time in the single setup budget.
@@ -139,14 +152,26 @@ try {
     stage = 'owned database version';
     assert.match(sql('SELECT VERSION();'), profile === 'l' ? /^10\.11\.18-MariaDB/ : /^8\.4\.8(?:$|[-+])/);
     stage = 'empty installation and seeded records';
-    command(['exec', '-T', '-e', 'ADB_ADMIN_PASSWORD', 'wordpress', 'php', '/var/www/html/wp-content/plugins/alynt-drime-backups-dashboard/scripts/ci/source-policy-fpm-seed.php'], '', 20000);
+    const seeded = command(['exec', '-T', '-e', 'ADB_ADMIN_PASSWORD', 'wordpress', 'php', '/var/www/html/wp-content/plugins/alynt-drime-backups-dashboard/scripts/ci/source-policy-fpm-seed.php'], '', 20000);
+    stage = 'seed-completion-marker';
+    assert.equal(seeded.split(/\r?\n/).at(-1), 'owned fixtures ready');
+    stage = 'setup-time-budget';
     assert.ok(performance.now() < deadline);
     deadline = performance.now() + 60000;
-    stage = 'genuine login and rendered form';
-    const a = await session('fixture-admin'), b = await session('fixture-second'), viewer = await session('fixture-viewer');
-    const a1 = await form(1, a), b1 = await form(1, b);
+    const mark = role => step => { stage = role + ':' + step; };
+    const a = await session('fixture-admin', mark('first-admin'));
+    const b = await session('fixture-second', mark('second-admin'));
+    const viewer = await session('fixture-viewer', mark('viewer'));
+    const a1 = await form(1, a, mark('first-admin'));
+    const b1 = await form(1, b, mark('second-admin'));
+    stage = 'shared-policy-revision';
     assert.equal(a1.source_policy_revision, b1.source_policy_revision);
-    assert.equal(readback(), '');
+    stage = 'initial-policy-row-absent';
+    assert.equal(sql("SELECT COUNT(*) FROM wp_options WHERE option_name='" + option + "';"), '0');
+    if (checkpoint) {
+        console.log(JSON.stringify({profile, runtime: expected, exchanges, login_form_checkpoint: true, policy_row_absent: true, application_save_tested: false}));
+        return;
+    }
     stage = 'auth and input denials';
     const wrongAction = (await request(path(1), a)).otherNonce;
     assert.match(wrongAction, /^[a-z0-9]{10}$/);
@@ -196,6 +221,10 @@ try {
     assert.equal(countEvents(), 5);
     assert.equal(sql("SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE USER='adb_owned';"), '0');
     console.log(JSON.stringify({profile, runtime: expected, exchanges, receipts: 5, application_http: true, production_ready: false}));
+}
+
+try {
+    await run();
 } catch {
     console.error('Owned acceptance refused at ' + stage);
     process.exitCode = 1;

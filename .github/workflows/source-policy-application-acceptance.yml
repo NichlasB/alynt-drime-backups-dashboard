@@ -6,10 +6,10 @@ on:
         description: Exact reviewed development commit with successful ordinary CI
         required: true
       profile:
-        description: One initial batch, or the exact affected profile after a correction
+        description: Full acceptance profile, or the L-only login/form checkpoint
         required: true
         type: choice
-        options: [both, l, m]
+        options: [both, l, m, l-checkpoint]
 permissions:
   contents: read
 concurrency:
@@ -23,9 +23,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: ${{ fromJSON(inputs.profile == 'both' && '["l","m"]' || format('["{0}"]', inputs.profile)) }}
+        profile: ${{ fromJSON(inputs.profile == 'both' && '["l","m"]' || inputs.profile == 'l-checkpoint' && '["l"]' || format('["{0}"]', inputs.profile)) }}
     env:
       ADB_PROFILE: ${{ matrix.profile }}
+      ADB_LOGIN_FORM_CHECKPOINT: ${{ inputs.profile == 'l-checkpoint' && '1' || '0' }}
       ADB_EXPECTED_SHA: ${{ inputs.expected_sha }}
       COMPOSE_PROJECT_NAME: adb-source-policy-acceptance-${{ matrix.profile }}-${{ github.run_id }}
     steps:

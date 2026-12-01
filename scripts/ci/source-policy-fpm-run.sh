@@ -9,6 +9,8 @@ umask 077
    "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$ADB_EXPECTED_SHA" &&
    "$GITHUB_SHA" == "$(git rev-parse HEAD)" && "$(uname -m)" == x86_64 ]]
 [[ -z "${DOCKER_HOST:-}" && -z "${DOCKER_CONTEXT:-}" ]]
+checkpoint="${ADB_LOGIN_FORM_CHECKPOINT:-0}"
+[[ "$checkpoint" == 0 || ( "$checkpoint" == 1 && "$ADB_PROFILE" == l ) ]]
 [[ "$(docker context inspect --format '{{.Endpoints.docker.Host}}')" == unix:///var/run/docker.sock ]]
 name="adb-source-policy-acceptance-${ADB_PROFILE}-${GITHUB_RUN_ID}"
 export ADB_FIXTURE="$RUNNER_TEMP/$name"
