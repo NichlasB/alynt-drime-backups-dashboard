@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Alynt Drime Backups Dashboard 0.1.77\n"
+"Project-Id-Version: Alynt Drime Backups Dashboard 0.1.78\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/alynt-drime-backups-dashboard\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3658,6 +3658,7 @@ msgstr ""
 msgid "The dashboard could not store the remote action request."
 msgstr ""
 
+#: includes/class-plugin.php:149
 #: includes/traits/trait-remote-action-repository-summary.php:121
 msgid "The dashboard could not clean up old remote action records."
 msgstr ""
@@ -3666,8 +3667,14 @@ msgstr ""
 msgid "The status check was not applied because the site enrollment or polling credentials changed. Please refresh the site before trying again."
 msgstr ""
 
+#: includes/class-plugin.php:148
 #: includes/traits/trait-snapshot-repository-retention.php:57
 msgid "The dashboard could not clean up old status snapshots."
+msgstr ""
+
+#: includes/class-plugin.php:112
+#: includes/class-storage.php:243
+msgid "The dashboard could not finish its storage update. Please retry activation or contact support. Dashboard operations are paused until the update succeeds."
 msgstr ""
 
 #: includes/traits/trait-status-classifier-helpers.php:77

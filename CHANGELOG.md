@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Fixed
+
+- Prevent a status check that began before local revocation or a polling credential change from applying stale results to the dashboard's site record.
+- Keep failed storage setup retryable and pause dashboard initialization until it succeeds.
+- Report scheduled local history cleanup failures through opt-in diagnostics without exposing database error details.
+
 ## 0.1.77 - 2026-10-13
 
 ### Changed

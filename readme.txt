@@ -4,7 +4,7 @@ Tags: backups, monitoring, dashboard
 Requires at least: 6.0
 Tested up to: 6.0
 Requires PHP: 7.4
-Stable tag: 0.1.77
+Stable tag: 0.1.78
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Read-only central monitoring dashboard for Alynt Drime backup uploader sites.
 == Description ==
 
 Alynt Drime Backups Dashboard is planned as a read-only central status dashboard for client sites running Alynt Drime Backups Uploader.
+
+Version 0.1.78 prevents an in-flight status check from marking a locally revoked record active again. If enrollment or polling credentials change during a check, the dashboard rejects the stale completion. It also keeps failed storage setup retryable and reports scheduled local history cleanup failures in opt-in diagnostics.
 
 Version 0.1.77 adds a CI structure guard for root-level PHPUnit test-class names and continues safe focused test-class splits without changing runtime behavior. It also backfills the WordPress readme changelog with the already-published 0.1.76 release notes.
 
@@ -83,6 +85,13 @@ No, not by default. Standard uninstall clears dashboard scheduler and transient 
 See `docs/IMPLEMENTATION_PLAN.md` for the implementation sequence, `docs/PROTOCOL_V1.md` for the read-only dashboard/uploader contract, `docs/THREAT_MODEL_V1.md` for the security model, `docs/SETTINGS.md` for stored options, and `docs/HOOKS.md` for hook ownership.
 
 == Changelog ==
+
+= 0.1.78 =
+
+* Prevented stale status checks from overwriting dashboard-local revocation or credential changes.
+* Paused dashboard initialization when local storage setup cannot be verified, so it can be retried.
+* Reported scheduled local history cleanup failures in opt-in diagnostics without exposing database error details.
+* No database schema, client protocol, or remote-action capability changes.
 
 = 0.1.77 =
 
