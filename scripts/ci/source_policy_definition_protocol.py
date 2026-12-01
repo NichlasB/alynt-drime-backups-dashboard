@@ -15,6 +15,14 @@ FLAGS = ('physical_boundary_verified', 'registration_lifetime_verified', 'effect
 SLOTS = ('option_blog_charset', 'pre_option_blog_charset', 'pre_option', 'default_option_blog_charset',
          'pre_wp_load_alloptions', 'pre_cache_alloptions', 'alloptions', 'all', 'wp_autoload_values_to_autoload')
 LIMITS = {'job': 600, 'phase': 60, 'cleanup': 30, 'child': 15, 'stdout': 8192, 'stderr': 65536}
+SAFE_REFUSALS = frozenset('''catalog-bound catalog-shape job-context exact-head workflow-origin
+ci-response-bound ci-runs ordinary-ci-required ci-run-id duplicate-key packet-bound packet-json
+packet-keys packet-origin packet-identity packet-time-points packet-phase packet-cache packet-hooks
+packet-slot packet-callback checkout-head checkout-path source-redirect acquisition-deadline
+source-response source-pin ci-response owned-source-pin owned-helper-pin owned-marker context-control
+source-control genuine-positive batch-terminal runner-temp host-platform job-clock job-reserve
+cleanup-retained-journal one-owned-entry test-runtime checkout-runtime-drift journal-ownership
+completion-reserve total-receipt-bound fixed-argv'''.split())
 
 
 class Refusal(Exception):

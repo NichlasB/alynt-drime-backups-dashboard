@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import urllib.error
 
 
 def sibling(name):
@@ -23,6 +24,10 @@ P = sibling('source_policy_definition_protocol')
 IO = sibling('source_policy_definition_io')
 ROOT = Path(__file__).resolve().parents[2]
 STAGE = 'admission'
+STAGES = frozenset(('admission', 'checkout-head', 'checkout-status', 'checkout-files', 'ci-prerequisite',
+                    'completion-checkout-head', 'completion-checkout-status', 'completion-checkout-files',
+                    'runtime-admission', 'owned-materialization', 'source-acquisition', 'context-control',
+                    'source-control', 'genuine-positive'))
 SEAL = ('.github/workflows/source-policy-ppa-core-definitions.yml',
         'scripts/ci/source-policy-ppa-definition-controller.mjs',
         'scripts/ci/source-policy-ppa-definition-proof.py',
@@ -34,8 +39,14 @@ def git(*args):
                                    env={'PATH': '/usr/bin:/bin', 'LANG': 'C'}, stderr=subprocess.DEVNULL).decode().strip()
 
 
-def checkout(job):
-    P.require(git('rev-parse', 'HEAD') == job['head'] and not git('status', '--porcelain'), 'checkout-head')
+def checkout(job, completion=False):
+    global STAGE
+    prefix = 'completion-' if completion else ''
+    STAGE = prefix + 'checkout-head'
+    P.require(git('rev-parse', 'HEAD') == job['head'], 'checkout-head')
+    STAGE = prefix + 'checkout-status'
+    P.require(not git('status', '--porcelain'), 'checkout-head')
+    STAGE = prefix + 'checkout-files'
     files = SEAL + tuple('scripts/ci/source-policy-ppa-' + part + '.php' for part in P.HELPERS)
     values = {}
     for relative in files:
@@ -66,6 +77,8 @@ def fetch(name, size, sha, end):
 
 
 def prerequisite(job):
+    global STAGE
+    STAGE = 'ci-prerequisite'
     # Public read-only metadata; no token/permission increase or inherited secret.
     url = ('https://api.github.com/repos/NichlasB/alynt-drime-backups-dashboard/actions/workflows/ci.yml/runs'
            '?head_sha=' + job['head'] + '&status=completed&per_page=1')
@@ -75,6 +88,35 @@ def prerequisite(job):
         P.require(response.status == 200 and response.geturl() == url, 'ci-response')
         raw = response.read(65537)
     return P.ordinary_ci(raw, job)
+
+
+def failure_packet(error, stage):
+    """Fixed failure-only facts. Never format exception text, args, URLs or headers."""
+    reason, category, status = 'owned-supervisor-refused', 'unclassified', None
+    kind = type(error)
+    if kind is P.Refusal:
+        category = 'guard'
+        if len(error.args) == 1 and type(error.args[0]) is str and error.args[0] in P.SAFE_REFUSALS:
+            reason = error.args[0]
+    elif kind is urllib.error.HTTPError:
+        category = 'http'
+        if type(error.code) is int and 400 <= error.code <= 599:
+            status = error.code
+    elif kind is urllib.error.URLError:
+        nested = type(error.reason)
+        category = 'tls-verification' if nested is ssl.SSLCertVerificationError else (
+            'tls' if nested is ssl.SSLError else 'timeout' if nested is TimeoutError else 'network')
+    else:
+        category = {ssl.SSLCertVerificationError: 'tls-verification', ssl.SSLError: 'tls',
+                    TimeoutError: 'timeout', subprocess.TimeoutExpired: 'timeout',
+                    subprocess.CalledProcessError: 'process-exit', FileNotFoundError: 'missing-file',
+                    PermissionError: 'permission', IsADirectoryError: 'file-type', OSError: 'io',
+                    json.JSONDecodeError: 'json', UnicodeDecodeError: 'encoding', MemoryError: 'memory'}.get(kind, 'unclassified')
+        if kind is RuntimeError and len(error.args) == 1 and type(error.args[0]) is str and error.args[0] == 'regular-file':
+            category = 'file-shape-or-ownership'
+    return {'model': 'ppa-owned-definition-proof-v1', 'unavailable': True,
+            'stage': stage if type(stage) is str and stage in STAGES else 'unknown',
+            'reason': reason, 'category': category, 'http_status': status}
 
 
 def verify_image(image, pins, helpers, marker):
@@ -177,7 +219,7 @@ def main(mode):
         env.update({'LANG': 'C', 'LC_ALL': 'C', 'PHP_INI_SCAN_DIR': '',
                     'ADBP_HELPER_IDENTITY': helper, 'ADBP_RUNTIME_HASH': runtime})
         result = batch(image, pins, helpers, marker, php, runtime, env, job, phase_end, credit)
-        P.require(checkout(job) == seal and IO.hash_file(php) == runtime, 'checkout-runtime-drift')
+        P.require(checkout(job, completion=True) == seal and IO.hash_file(php) == runtime, 'checkout-runtime-drift')
     finally:
         if image is not None:
             image.cleanup()
@@ -206,7 +248,5 @@ if __name__ == '__main__':
             raise P.Refusal('fixed-argv')
         main(sys.argv[1])
     except Exception as error:
-        # Only code-owned fixed reasons; never dump SSL/native/path/exception messages.
-        reason = str(error) if isinstance(error, P.Refusal) else 'owned-supervisor-refused'
-        print(json.dumps({'model': 'ppa-owned-definition-proof-v1', 'unavailable': True, 'stage': STAGE, 'reason': reason}))
+        print(json.dumps(failure_packet(error, STAGE)))
         sys.exit(1)

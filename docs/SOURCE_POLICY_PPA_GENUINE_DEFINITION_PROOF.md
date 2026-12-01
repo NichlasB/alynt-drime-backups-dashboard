@@ -1,5 +1,14 @@
 # Owned Genuine Nine-File Definition Qualification and Cleanup Proof
 
+## Source-only classification successor; no retry — 2026-12-01
+
+[Existing-evidence diagnosis](SOURCE_POLICY_PPA_ADMISSION_FAILURE_CLASSIFICATION.md)
+confirms the old generic packet cannot establish a unique IO cause. Fixed operation
+labels/typed privacy-safe categories and isolated regressions are added without
+changing admission,source pins,budgets or success grants. No new acquisition/native
+attempt. Next gated one READ-ONLY admission audit only,not another genuine proof;
+the failed dispatch and consumed allowance below remain historical facts.
+
 ## Approved scope and audit-first baseline — 2026-12-01
 
 Explicit approval covers ONE owned ephemeral-CI definition qualification, including

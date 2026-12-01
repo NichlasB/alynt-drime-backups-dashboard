@@ -1,5 +1,15 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Admission-only failure classification repaired; old cause unknown — 2026-12-01
+
+[Owning diagnosis/repair](SOURCE_POLICY_PPA_ADMISSION_FAILURE_CLASSIFICATION.md)
+separates checkout/Git/file/CI-metadata operations and exports only fixed typed
+failure facts,with isolated positive/guard/privacy controls. No acquisition,
+runner probe or native rerun;old failure cause cannot be recovered from its generic
+packet. Genuine qualification stays Blocked;native46/product4/10 unchanged.
+Next gated ONE Existing-Runner Read-Only Admission Audit,stopping before runtime/
+materialization/acquisition/children,to identify the concrete admission blocker.
+
 ## One definition proof stopped during admission; cleanup verified — 2026-12-01
 
 [Actual outcome](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) records ONE
