@@ -22,7 +22,7 @@ displaying a fabricated authoritative revision.
 The conventional manual job binds reviewed exact source and the pinned
 WordPress 7.1.4/PHP 8.5.12 FPM/MariaDB 10.11.18 Unix-socket profile and
 WordPress 6.0/PHP 7.4.30 FPM/MySQL 8.4.8 private-TCP TLS profile. Both use a
-loopback-only Nginx 1.30.8 proxy, empty owned database and WordPress files,
+runner-private Nginx 1.30.8 proxy, empty owned database and WordPress files,
 synthetic dashboard records, real login and the real dashboard form. Test-only
 observers coordinate two forms and verify post-commit core option reads; they
 cannot open another application endpoint or replace authorization/persistence.
@@ -36,5 +36,15 @@ Neither FPM row qualifies an installed deployment or Windows web request.
 
 ## Status
 
-Ordinary CI and actual L/M results are pending until their exact-head jobs
-complete. No production eligibility or additional delivered milestone inferred.
+[Exact ordinary CI 46705140489](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46705140489)
+passed at b82d4e980222310e71315caba68b86fa0a5aa055. The single initial
+[L/M attempt 46705623324](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46705623324)
+pulled both profiles, then both reported setup refusal; no application receipt.
+Both independent cleanup steps succeeded. The single permitted correction
+removes an identified fixture fault: an internal-only Docker bridge is not a
+reliable published-port path. The same Nginx proxy now accepts genuine HTTP
+through its run-owned Unix socket without publishing any port. No extra image,
+network permission, budget, or product/acceptance-guard change. The old setup
+packet does not independently establish a narrower cause. Exact-head ordinary
+CI and one requalification per affected profile remain pending. No production
+eligibility or completed delivery milestone is inferred.

@@ -51,8 +51,9 @@ if [[ "${1:-}" == --cleanup ]]; then clean; exit; fi
    -z "$(docker network ls -q --filter "label=com.docker.compose.project=$name")" ]]
 mkdir -- "$ADB_FIXTURE"
 printf '%s\n' "$name:$GITHUB_SHA" > "$ADB_FIXTURE/owner"
-mkdir -- "$ADB_FIXTURE"/{mu,evidence}
+mkdir -- "$ADB_FIXTURE"/{mu,evidence,proxy}
 chmod 755 "$ADB_FIXTURE/mu"
+chmod 755 "$ADB_FIXTURE/proxy"
 chmod 777 "$ADB_FIXTURE/evidence" # Only this owned root is mounted; mode-independent FPM uid.
 cp scripts/ci/source-policy-fpm-observers.php "$ADB_FIXTURE/mu/adb-fixture.php"
 chmod 644 "$ADB_FIXTURE/mu/adb-fixture.php"
@@ -73,4 +74,5 @@ if [[ "$ADB_PROFILE" == m ]]; then
 fi
 timeout 300s docker compose --env-file "$ADB_FIXTURE/credentials" "${files[@]}" pull --quiet
 compose up --detach --no-build --pull never >/dev/null 2>&1
+[[ -z "$(compose port proxy 80 2>/dev/null || true)" ]]
 timeout 150s node scripts/ci/source-policy-fpm-http.mjs

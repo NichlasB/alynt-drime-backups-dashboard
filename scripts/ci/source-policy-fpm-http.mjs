@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync, spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
+import {request as httpRequest} from 'node:http';
 import {setTimeout as delay} from 'node:timers/promises';
 import {performance} from 'node:perf_hooks';
 
@@ -60,24 +61,30 @@ function countEvents() {
 }
 async function request(url, jar = new Map(), data, phase) {
     assert.ok(++exchanges <= 64 && performance.now() < deadline);
-    const headers = {cookie: Array.from(jar.values()).join('; ')};
+    assert.ok(url.startsWith('/') && !url.startsWith('//'));
+    const body = data ? new URLSearchParams(data).toString() : '';
+    assert.ok(Buffer.byteLength(body) <= 16384);
+    const headers = {host: '127.0.0.1:18777', cookie: Array.from(jar.values()).join('; ')};
     if (phase) headers['x-adb-fixture-phase'] = phase;
-    const response = await fetch(origin + url, {
-        method: data ? 'POST' : 'GET', body: data ? new URLSearchParams(data) : undefined,
-        headers, redirect: 'manual', signal: AbortSignal.timeout(5000),
+    if (data) Object.assign(headers, {'content-type': 'application/x-www-form-urlencoded', 'content-length': Buffer.byteLength(body)});
+    const response = await new Promise((resolve, reject) => {
+        const client = httpRequest({socketPath: fixture + '/proxy/http.sock', path: url, method: data ? 'POST' : 'GET',
+            headers, maxHeaderSize: 32768, signal: AbortSignal.timeout(5000)}, resolve);
+        client.on('error', reject);
+        client.end(body);
     });
-    for (const cookie of response.headers.getSetCookie()) {
+    for (const cookie of response.headers['set-cookie'] ?? []) {
         const pair = cookie.split(';', 1)[0];
         jar.set(pair.split('=', 1)[0], pair);
     }
     const chunks = [];
     let length = 0;
-    for await (const chunk of response.body) {
+    for await (const chunk of response) {
         length += chunk.length;
         if (length > 65536) throw new Error('response bound');
         chunks.push(chunk);
     }
-    return {html: Buffer.concat(chunks).toString('utf8'), status: response.status, runtime: response.headers.get('x-adb-fixture-profile'), otherNonce: response.headers.get('x-adb-fixture-wrong-action')};
+    return {html: Buffer.concat(chunks).toString('utf8'), status: response.statusCode, runtime: response.headers['x-adb-fixture-profile'], otherNonce: response.headers['x-adb-fixture-wrong-action']};
 }
 async function session(user) {
     const jar = new Map();
@@ -119,6 +126,7 @@ async function race(left, leftData, right, rightData, phase, count) {
 }
 try {
     let ready = false;
+    stage = 'private proxy and pre-install HTTP';
     const bootDeadline = deadline - 25000; // Preserve install time in the single setup budget.
     for (let i = 0; i < 10 && !ready && performance.now() + 5000 < bootDeadline; ++i) {
         try {
@@ -128,7 +136,9 @@ try {
         if (!ready) await delay(3000);
     }
     assert.ok(ready);
+    stage = 'owned database version';
     assert.match(sql('SELECT VERSION();'), profile === 'l' ? /^10\.11\.18-MariaDB/ : /^8\.4\.8(?:$|[-+])/);
+    stage = 'empty installation and seeded records';
     command(['exec', '-T', '-e', 'ADB_ADMIN_PASSWORD', 'wordpress', 'php', '/var/www/html/wp-content/plugins/alynt-drime-backups-dashboard/scripts/ci/source-policy-fpm-seed.php'], '', 20000);
     assert.ok(performance.now() < deadline);
     deadline = performance.now() + 60000;

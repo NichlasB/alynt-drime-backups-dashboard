@@ -29,9 +29,9 @@ services:
   proxy:
     image: nginx@sha256:0616b208d25086f7a903e993626c56193787307fec4423bf7d3ce77194d2b1c5
     depends_on: [wordpress]
-    ports: ['127.0.0.1:18777:80']
     volumes:
       - web:/var/www/html:ro
+      - ${ADB_FIXTURE:?}/proxy:/adb-proxy
       - ./source-policy-fpm-nginx.conf:/etc/nginx/conf.d/default.conf:ro
     networks: [private]
 networks:
