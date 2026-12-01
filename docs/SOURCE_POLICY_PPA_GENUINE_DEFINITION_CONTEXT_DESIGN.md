@@ -1,5 +1,13 @@
 # Genuine Definition Context, Fixed Include Closure and Definition-Only CI Entry Design
 
+## Approved physical joins integrated for one owned proof — 2026-12-01
+
+[Integration/audit/evidence](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) retains
+this design's fixed definitions/fixture programme and false-grant scope. Separate
+Python supervisor supplies bounded source/launch/EOF/reap/cleanup joins,not a public
+DATA authority factory. ONE exact-head owned batch remains subject to ordinary CI
+and physical fit;no bootstrap/HTTP/SQL/PPA or production wiring permission.
+
 ## Dormant foundation implemented; physical entry still gated — 2026-12-01
 
 [Owning foundation](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FOUNDATION.md) adds the

@@ -55,6 +55,13 @@ test('preparation has no execution grant; job, exact-head and runtime descriptio
   for(const [key,value]of [['repository','foreign'],['job','test'],['head','d'.repeat(40)],['attempt','2'],['run','0'],['extra','ready']])assert.throws(()=>prepareDefinition({...context,[key]:value},rows,hashes,runtime));
   for(const change of [{path:'php'},{build:'8.5.12'},{sha256:'bad'},{extra:true}])assert.throws(()=>prepareDefinition(context,rows,hashes,{...runtime,...change}));
 });
+test('independent Python supervisor packet fixture agrees with the existing strict JS DATA validator',()=>{
+  const file=fileURLToPath(new URL('../support/source_policy_definition_proof_test.py',import.meta.url));
+  const child=spawnSync(process.env.ADBP_PYTHON??'python3',['-I','-S','-B',file,'--emit-packet'],{encoding:'utf8',timeout:15000,maxBuffer:16384});
+  assert.equal(child.error,undefined);assert.equal(child.status,0,child.stderr);assert.equal(child.stderr,'');
+  assert.equal(validateDefinitionPacket(child.stdout,prepared(),rows).evidence_kind,DEFINITION_KIND);
+  const row=JSON.parse(child.stdout);row.production_eligible=true;assert.throws(()=>validateDefinitionPacket(JSON.stringify(row),prepared(),rows));
+});
 
 // Distinct DATA-only controller fixture, NOT a materialized-source or physical observation.
 function packet(){

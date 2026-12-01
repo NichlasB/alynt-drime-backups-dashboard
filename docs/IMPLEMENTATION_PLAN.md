@@ -1,5 +1,14 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Owned genuine definition qualification integration — 2026-12-01
+
+[Owning proof/audit record](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) implements
+the approved exact-head ephemeral supervisor, fixed source acquisition, resource/
+exit/EOF/reap/cleanup joins and isolated controls. ONE ordered genuine batch is
+authorized after fresh ordinary CI;not yet dispatched at integration publication.
+Old PHP owners/pins/guards/default production callers unchanged. Native46/product4/10
+retained; no physical success or bootstrap/HTTP/production eligibility inferred.
+
 ## Genuine definition owner/loader/preparation foundation — 2026-12-01
 
 [Foundation/evidence](SOURCE_POLICY_PPA_GENUINE_DEFINITION_FOUNDATION.md) implements

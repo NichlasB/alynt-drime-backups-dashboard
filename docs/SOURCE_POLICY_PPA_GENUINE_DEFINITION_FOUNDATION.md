@@ -1,5 +1,13 @@
 # Genuine Definition Owner, Fixed Loader and Manual-CI Preparation Foundation
 
+## Physical supervisor integration approved separately — 2026-12-01
+
+[Owned proof record](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md) implements the
+separately approved fixed supervisor/acquisition/resource/cleanup joins. Default
+manual contract still prepares only;one explicit proof contract is now available
+after exact-head ordinary CI. This foundation's isolated receipts remain DATA,
+not physical qualification;PHP owner/source/guard/pin behavior is unchanged.
+
 ## Approved scope and verified starting point — 2026-12-01
 
 The user's approval covers the [design's](SOURCE_POLICY_PPA_GENUINE_DEFINITION_CONTEXT_DESIGN.md)

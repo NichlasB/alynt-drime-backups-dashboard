@@ -67,6 +67,7 @@ jobs:
         run: |
           python3 -I -S -B tests/support/source_policy_deb_sources_test.py
           python3 -I -S -B tests/support/source_policy_descriptor_controller_test.py
+          python3 -I -S -B tests/support/source_policy_definition_proof_test.py
 
       - name: Run admin interaction regressions
         run: npm run test:admin

@@ -1,4 +1,4 @@
-name: Definition-only preparation (no qualification)
+name: Owned definition-only host-test qualification
 on:
   workflow_dispatch:
     inputs:
@@ -6,8 +6,13 @@ on:
         description: Exact approved checkout SHA
         required: true
       contract:
-        description: definition-preparation-only-v1
+        description: Explicit approved definition-only contract
         required: true
+        type: choice
+        default: definition-preparation-only-v1
+        options:
+          - definition-preparation-only-v1
+          - genuine-nine-file-definitions-proof-v1
 permissions:
   contents: read
 concurrency:
@@ -15,10 +20,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   definitions:
-    if: github.repository == 'NichlasB/alynt-drime-backups-dashboard' && github.ref == 'refs/heads/master' && github.actor == 'NichlasB' && github.run_attempt == 1 && inputs.expected_sha == github.sha && inputs.contract == 'definition-preparation-only-v1'
+    if: github.repository == 'NichlasB/alynt-drime-backups-dashboard' && github.ref == 'refs/heads/master' && github.actor == 'NichlasB' && github.run_attempt == 1 && inputs.expected_sha == github.sha && (inputs.contract == 'definition-preparation-only-v1' || inputs.contract == 'genuine-nine-file-definitions-proof-v1')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      ADBP_EXPECTED_HEAD: ${{ inputs.expected_sha }}
+      ADBP_DEFINITION_CONTRACT: ${{ inputs.contract }}
     steps:
+      - name: Retain original job clock and admit fixed manual request
+        run: |
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_RUN_ATTEMPT" == 1 && "$ADBP_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ && "$ADBP_EXPECTED_HEAD" == "$GITHUB_SHA" ]]
+          python3 -I -S -B -c 'import time;print("ADBP_JOB_STARTED_NS="+str(time.monotonic_ns()))' >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
@@ -33,8 +45,11 @@ jobs:
         run: |
           php -n -r '$p=realpath(PHP_BINARY);echo "ADBP_TEST_PHP=$p\nADBP_TEST_BUILD=".PHP_VERSION."\nADBP_TEST_SHA256=".hash_file("sha256",$p)."\n";' >> "$GITHUB_ENV"
       - name: Prepare closed source/runtime descriptor only
-        env:
-          ADBP_EXPECTED_HEAD: ${{ inputs.expected_sha }}
         run: node scripts/ci/source-policy-ppa-definition-controller.mjs --prepare-only
-      # No acquisition, child launch or genuine source include in this foundation.
-      # Physical launcher/resource admission and one owned proof require later approval.
+      - name: ONE owned ordered definition qualification and cleanup
+        id: proof
+        if: inputs.contract == 'genuine-nine-file-definitions-proof-v1'
+        run: python3 -I -S -B scripts/ci/source-policy-ppa-definition-proof.py --approved-definition-proof
+      - name: Always verify no retained owned cleanup journal
+        if: always() && inputs.contract == 'genuine-nine-file-definitions-proof-v1' && steps.proof.outcome != 'skipped'
+        run: python3 -I -S -B scripts/ci/source-policy-ppa-definition-proof.py --reconcile
