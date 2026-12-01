@@ -45,6 +45,26 @@ removes an identified fixture fault: an internal-only Docker bridge is not a
 reliable published-port path. The same Nginx proxy now accepts genuine HTTP
 through its run-owned Unix socket without publishing any port. No extra image,
 network permission, budget, or product/acceptance-guard change. The old setup
-packet does not independently establish a narrower cause. Exact-head ordinary
-CI and one requalification per affected profile remain pending. No production
-eligibility or completed delivery milestone is inferred.
+packet does not independently establish a narrower cause.
+
+[Exact ordinary CI 46706232010](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46706232010)
+passed at ingress correction 282f29b441ee9b852fce9a71f10b691041142527:
+PHP 7.4 3,083 tests/25,434 assertions, PHP 8.3 3,083/25,439, 365 Node
+tests and 317 PHPCS files on each job; Composer/npm audits clear. Local scoped
+handler, guard and stored-map suite: 231 tests/655 assertions; changed PHP
+lint, structure, Bash/Node syntax and whitespace passed.
+
+[Final L/M requalification 46706716820](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/46706716820)
+failed on both profiles at `genuine login and rendered form`. Control flow
+establishes private pre-install HTTP, database-version check and disposable
+seed command completed. The retained failure line does not distinguish an
+authentication/cookie assertion from a runtime/header/form assertion. No
+positive application HTTP receipt or subsequent save/denial/concurrency
+case was recorded. Both independent cleanup steps succeeded. Each profile's
+initial attempt and one requalification are consumed. No third run or extra
+diagnostic work is authorized. This is a working-tree implementation with
+ordinary validation, not a qualified product milestone or a release candidate.
+
+Next action: keep release blocked and review only the existing shared
+login/form evidence before any narrowly scoped repair or new authority.
+Historical PPA/definition results and counters remain untouched.

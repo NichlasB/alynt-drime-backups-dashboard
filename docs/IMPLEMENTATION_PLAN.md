@@ -11,9 +11,12 @@ opt-in hooks and stock cache semantics. Unsafe or uncertain conditions never
 fall back to the old writer.
 
 [Owning acceptance record](SOURCE_POLICY_APPLICATION_FPM_ACCEPTANCE.md) tracks
-the exact L/M application-path evidence. No historical qualification is promoted
-or rerun; PPA and definition expansion are frozen. Release and installed-profile
-verification remain separate gates.
+the exact L/M application-path evidence. Both profiles passed fixture setup
+after the ingress repair but stopped at genuine login/rendered form; cleanup
+passed and both attempt allowances are exhausted. The application path is
+implemented in the repository but not FPM-qualified. Review the existing
+shared login/form evidence before any repair or new run. Historical PPA
+and definition work stays frozen; release and installed-profile gates remain.
 
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 
