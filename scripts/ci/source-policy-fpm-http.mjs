@@ -119,16 +119,18 @@ async function race(left, leftData, right, rightData, phase, count) {
 }
 try {
     let ready = false;
-    for (let i = 0; i < 10 && !ready; ++i) {
+    const bootDeadline = deadline - 25000; // Preserve install time in the single setup budget.
+    for (let i = 0; i < 10 && !ready && performance.now() + 5000 < bootDeadline; ++i) {
         try {
             const r = await request(login);
             ready = r.status === 302; // Empty WordPress redirects to its installer.
         } catch { /* Wait for the owned stack only; no qualification retry. */ }
-        if (!ready) await delay(500);
+        if (!ready) await delay(3000);
     }
     assert.ok(ready);
     assert.match(sql('SELECT VERSION();'), profile === 'l' ? /^10\.11\.18-MariaDB/ : /^8\.4\.8(?:$|[-+])/);
     command(['exec', '-T', '-e', 'ADB_ADMIN_PASSWORD', 'wordpress', 'php', '/var/www/html/wp-content/plugins/alynt-drime-backups-dashboard/scripts/ci/source-policy-fpm-seed.php'], '', 20000);
+    assert.ok(performance.now() < deadline);
     deadline = performance.now() + 60000;
     stage = 'genuine login and rendered form';
     const a = await session('fixture-admin'), b = await session('fixture-second'), viewer = await session('fixture-viewer');

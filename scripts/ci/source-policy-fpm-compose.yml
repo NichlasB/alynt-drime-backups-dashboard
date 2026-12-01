@@ -12,6 +12,7 @@ services:
     networks: [private]
   wordpress:
     image: ${ADB_WP_IMAGE:?}
+    depends_on: [db]
     environment:
       WORDPRESS_DB_HOST: ${ADB_DB_HOST:?}
       WORDPRESS_DB_NAME: adb_owned
@@ -27,6 +28,7 @@ services:
     networks: [private]
   proxy:
     image: nginx@sha256:0616b208d25086f7a903e993626c56193787307fec4423bf7d3ce77194d2b1c5
+    depends_on: [wordpress]
     ports: ['127.0.0.1:18777:80']
     volumes:
       - web:/var/www/html:ro
