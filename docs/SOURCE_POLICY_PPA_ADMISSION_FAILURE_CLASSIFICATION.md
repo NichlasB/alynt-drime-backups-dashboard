@@ -1,5 +1,12 @@
 # Admission Failure Classification and Existing-Evidence Diagnosis
 
+## Approved read-only observation successor — 2026-12-01
+
+[Separate audit](SOURCE_POLICY_PPA_READ_ONLY_ADMISSION_AUDIT.md) implements ONE
+approved checkout/seal/public CI-metadata observation, with PHP setup and runtime/
+fixture/acquisition/execution paths disabled. Its result is pending fresh ordinary
+CI and one dispatch;the original historical cause/consumed proof remain unchanged.
+
 ## Approved source-only scope and verified baseline — 2026-12-01
 
 Approval accepts the [blocked proof's](SOURCE_POLICY_PPA_GENUINE_DEFINITION_PROOF.md)

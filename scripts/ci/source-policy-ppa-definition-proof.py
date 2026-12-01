@@ -24,6 +24,7 @@ P = sibling('source_policy_definition_protocol')
 IO = sibling('source_policy_definition_io')
 ROOT = Path(__file__).resolve().parents[2]
 STAGE = 'admission'
+AUDIT_MODE = '--read-only-admission-audit'
 STAGES = frozenset(('admission', 'checkout-head', 'checkout-status', 'checkout-files', 'ci-prerequisite',
                     'completion-checkout-head', 'completion-checkout-status', 'completion-checkout-files',
                     'runtime-admission', 'owned-materialization', 'source-acquisition', 'context-control',
@@ -35,7 +36,7 @@ SEAL = ('.github/workflows/source-policy-ppa-core-definitions.yml',
 
 
 def git(*args):
-    return subprocess.check_output(['/usr/bin/git', *args], cwd=ROOT, timeout=5,
+    return subprocess.check_output(['/usr/bin/git', '--no-optional-locks', *args], cwd=ROOT, timeout=5,
                                    env={'PATH': '/usr/bin:/bin', 'LANG': 'C'}, stderr=subprocess.DEVNULL).decode().strip()
 
 
@@ -90,7 +91,7 @@ def prerequisite(job):
     return P.ordinary_ci(raw, job)
 
 
-def failure_packet(error, stage):
+def failure_packet(error, stage, audit=False):
     """Fixed failure-only facts. Never format exception text, args, URLs or headers."""
     reason, category, status = 'owned-supervisor-refused', 'unclassified', None
     kind = type(error)
@@ -114,7 +115,7 @@ def failure_packet(error, stage):
                     json.JSONDecodeError: 'json', UnicodeDecodeError: 'encoding', MemoryError: 'memory'}.get(kind, 'unclassified')
         if kind is RuntimeError and len(error.args) == 1 and type(error.args[0]) is str and error.args[0] == 'regular-file':
             category = 'file-shape-or-ownership'
-    return {'model': 'ppa-owned-definition-proof-v1', 'unavailable': True,
+    return {'model': 'ppa-definition-admission-audit-v1' if audit else 'ppa-owned-definition-proof-v1', 'unavailable': True,
             'stage': stage if type(stage) is str and stage in STAGES else 'unknown',
             'reason': reason, 'category': category, 'http_status': status}
 
@@ -168,14 +169,36 @@ def paths(job):
     return temp, temp / ('adb-definition-' + job['run'] + '-' + job['head'] + '.journal')
 
 
+def admission_audit(job, started):
+    """Only existing checkout/seal and public CI metadata reads. No runtime entry."""
+    begin = time.monotonic()
+    seal = checkout(job)
+    ci_run = prerequisite(job)
+    P.require(0 <= time.monotonic() - begin < 60 and time.monotonic() - started < 570, 'audit-deadline')
+    result = {'model': 'ppa-definition-admission-audit-v1', 'evidence_kind': 'read-only-admission-audit',
+              'job': job, 'checkout_identity': P.digest(json.dumps(seal, sort_keys=True).encode()),
+              'checked_files': len(seal), 'ordinary_ci_run': ci_run,
+              'completed_checks': ['checkout-head', 'checkout-status', 'checkout-files', 'ci-prerequisite'],
+              'runtime_admission_performed': False, 'qualification_root_created': False,
+              'source_acquisition_performed': False, 'genuine_execution_performed': False,
+              **{key: False for key in P.FLAGS}}
+    wire = json.dumps(result, separators=(',', ':'))
+    P.require(len(wire.encode()) <= 8192, 'total-receipt-bound')
+    return wire
+
+
 def main(mode):
     global STAGE
-    job = P.admit(os.environ)
+    P.require(mode in ('--approved-definition-proof', '--reconcile', AUDIT_MODE), 'fixed-argv')
+    job = P.admit(os.environ, P.AUDIT_CONTRACT if mode == AUDIT_MODE else P.CONTRACT)
     P.require(sys.platform == 'linux' and sys.maxsize > 2**32, 'host-platform')
     job_start = os.environ.get('ADBP_JOB_STARTED_NS', '')
     P.require(re.fullmatch('[0-9]{1,20}', job_start), 'job-clock')
     started = int(job_start) / 1e9
     P.require(0 <= time.monotonic() - started < (600 if mode == '--reconcile' else 570), 'job-reserve')
+    if mode == AUDIT_MODE:
+        print(admission_audit(job, started))
+        return
     temp, journal = paths(job)
     if mode == '--reconcile':
         # A retained journal means ownership/process cleanup is unresolved. Never guess/delete.
@@ -248,5 +271,5 @@ if __name__ == '__main__':
             raise P.Refusal('fixed-argv')
         main(sys.argv[1])
     except Exception as error:
-        print(json.dumps(failure_packet(error, STAGE)))
+        print(json.dumps(failure_packet(error, STAGE, audit=sys.argv[1:] == [AUDIT_MODE])))
         sys.exit(1)

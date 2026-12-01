@@ -13,6 +13,7 @@ on:
         options:
           - definition-preparation-only-v1
           - genuine-nine-file-definitions-proof-v1
+          - definition-read-only-admission-audit-v1
 permissions:
   contents: read
 concurrency:
@@ -20,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   definitions:
-    if: github.repository == 'NichlasB/alynt-drime-backups-dashboard' && github.ref == 'refs/heads/master' && github.actor == 'NichlasB' && github.run_attempt == 1 && inputs.expected_sha == github.sha && (inputs.contract == 'definition-preparation-only-v1' || inputs.contract == 'genuine-nine-file-definitions-proof-v1')
+    if: github.repository == 'NichlasB/alynt-drime-backups-dashboard' && github.ref == 'refs/heads/master' && github.actor == 'NichlasB' && github.run_attempt == 1 && inputs.expected_sha == github.sha && (inputs.contract == 'definition-preparation-only-v1' || inputs.contract == 'genuine-nine-file-definitions-proof-v1' || inputs.contract == 'definition-read-only-admission-audit-v1')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -35,17 +36,24 @@ jobs:
         with:
           persist-credentials: false
       - uses: shivammathur/setup-php@v2
+        if: inputs.contract != 'definition-read-only-admission-audit-v1'
         with:
           php-version: '8.3'
           coverage: none
       - uses: actions/setup-node@v5
+        if: inputs.contract != 'definition-read-only-admission-audit-v1'
         with:
           node-version: '20'
       - name: Bind observed test interpreter (not a pinned candidate)
+        if: inputs.contract != 'definition-read-only-admission-audit-v1'
         run: |
           php -n -r '$p=realpath(PHP_BINARY);echo "ADBP_TEST_PHP=$p\nADBP_TEST_BUILD=".PHP_VERSION."\nADBP_TEST_SHA256=".hash_file("sha256",$p)."\n";' >> "$GITHUB_ENV"
       - name: Prepare closed source/runtime descriptor only
+        if: inputs.contract != 'definition-read-only-admission-audit-v1'
         run: node scripts/ci/source-policy-ppa-definition-controller.mjs --prepare-only
+      - name: ONE read-only admission audit (no materialization or execution)
+        if: inputs.contract == 'definition-read-only-admission-audit-v1'
+        run: python3 -I -S -B scripts/ci/source-policy-ppa-definition-proof.py --read-only-admission-audit
       - name: ONE owned ordered definition qualification and cleanup
         id: proof
         if: inputs.contract == 'genuine-nine-file-definitions-proof-v1'

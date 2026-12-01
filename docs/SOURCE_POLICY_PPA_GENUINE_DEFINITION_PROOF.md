@@ -1,5 +1,12 @@
 # Owned Genuine Nine-File Definition Qualification and Cleanup Proof
 
+## Separate read-only admission audit successor — 2026-12-01
+
+[Audit contract](SOURCE_POLICY_PPA_READ_ONLY_ADMISSION_AUDIT.md) stops after
+checkout/seal/public CI metadata, before runtime/fixtures/acquisition/execution.
+ONE audit is approved,not another genuine proof. Original failed dispatch and
+consumed allowance below remain historical;no physical success is inferred.
+
 ## Source-only classification successor; no retry — 2026-12-01
 
 [Existing-evidence diagnosis](SOURCE_POLICY_PPA_ADMISSION_FAILURE_CLASSIFICATION.md)

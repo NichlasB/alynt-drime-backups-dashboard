@@ -5,6 +5,7 @@ import re
 
 KIND = 'genuine-core-definitions-hosttest-v1'
 CONTRACT = 'genuine-nine-file-definitions-proof-v1'
+AUDIT_CONTRACT = 'definition-read-only-admission-audit-v1'
 COMMIT = 'db96f5eaa77a8d3e8eec8923a518fa2326f0d46a'
 HELPERS = ('boundary-source', 'boundary-fields', 'definition-catalog',
            'definition-context', 'definition-owner', 'definition-worker')
@@ -22,7 +23,7 @@ packet-slot packet-callback checkout-head checkout-path source-redirect acquisit
 source-response source-pin ci-response owned-source-pin owned-helper-pin owned-marker context-control
 source-control genuine-positive batch-terminal runner-temp host-platform job-clock job-reserve
 cleanup-retained-journal one-owned-entry test-runtime checkout-runtime-drift journal-ownership
-completion-reserve total-receipt-bound fixed-argv'''.split())
+completion-reserve total-receipt-bound fixed-argv audit-deadline'''.split())
 
 
 class Refusal(Exception):
@@ -46,11 +47,12 @@ def rows(catalog):
     return result
 
 
-def admit(env):
+def admit(env, expected_contract=CONTRACT):
+    require(expected_contract in (CONTRACT, AUDIT_CONTRACT), 'job-context')
     expected = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'workflow_dispatch',
                 'GITHUB_REPOSITORY': 'NichlasB/alynt-drime-backups-dashboard', 'GITHUB_REF': 'refs/heads/master',
                 'GITHUB_ACTOR': 'NichlasB', 'GITHUB_JOB': 'definitions', 'GITHUB_RUN_ATTEMPT': '1',
-                'ADBP_DEFINITION_CONTRACT': CONTRACT, 'RUNNER_OS': 'Linux'}
+                'ADBP_DEFINITION_CONTRACT': expected_contract, 'RUNNER_OS': 'Linux'}
     require(all(env.get(key) == value for key, value in expected.items()), 'job-context')
     head, run = env.get('GITHUB_SHA', ''), env.get('GITHUB_RUN_ID', '')
     require(re.fullmatch('[a-f0-9]{40}', head) and head == env.get('ADBP_EXPECTED_HEAD')

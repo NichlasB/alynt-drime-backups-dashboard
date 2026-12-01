@@ -1,5 +1,14 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Approved read-only admission audit integration — 2026-12-01
+
+[Audit owner](SOURCE_POLICY_PPA_READ_ONLY_ADMISSION_AUDIT.md) adds a separate
+manual contract and tested early return after checkout/seal/public CI metadata.
+PHP setup/binding, runtime admission, materialization/acquisition and genuine
+execution are skipped. ONE audit pending fresh exact-head ordinary CI;no genuine
+retry or product/native counter advancement. Historical cause remains unknown;
+qualification stays Blocked and production wiring disabled.
+
 ## Admission-only failure classification repaired; old cause unknown — 2026-12-01
 
 [Owning diagnosis/repair](SOURCE_POLICY_PPA_ADMISSION_FAILURE_CLASSIFICATION.md)
