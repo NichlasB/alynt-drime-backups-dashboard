@@ -92,6 +92,9 @@ See `docs/IMPLEMENTATION_PLAN.md` for the implementation sequence, `docs/PROTOCO
 * Paused dashboard initialization when local storage setup cannot be verified, so it can be retried.
 * Reported scheduled local history cleanup failures in opt-in diagnostics without exposing database error details.
 * Aligned Site Detail and action-capability checks with the fleet's current report when observation timestamps arrive out of order. History remains chronological.
+* Rejected malformed site IDs before admin actions reach a dashboard record.
+* Stopped invalid or future timestamps from making a report appear fresh.
+* Showed when the site list is unavailable rather than displaying a misleading empty state.
 * No database schema, client protocol, or remote-action capability changes.
 
 = 0.1.77 =

@@ -10,6 +10,9 @@ All notable changes to this project will be documented in this file.
 - Keep failed storage setup retryable and pause dashboard initialization until it succeeds.
 - Report scheduled local history cleanup failures through opt-in diagnostics without exposing database error details.
 - Use the same current report for Site Detail, the fleet, and capability checks when observation timestamps arrive out of order. Keep history in observation-time order.
+- Reject malformed site IDs before routing an admin action to a dashboard record.
+- Treat invalid and future snapshot timestamps as unavailable freshness evidence.
+- Distinguish an unavailable site list from a successfully read empty fleet.
 
 ## 0.1.77 - 2026-10-13
 
