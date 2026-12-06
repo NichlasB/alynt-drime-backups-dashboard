@@ -19,9 +19,13 @@ preserves L's declarations and allowed M to pass the same full suite at
 `6237805`, including genuine save and stale conflict. Cleanup passed on both
 profiles; L was not rerun and M's optional repair-and-rerun was not used. These
 are disposable application qualification results, not installed-profile or
-release readiness. Historical PPA and definition work stays frozen. Next:
-repository-only conditional-save release-readiness review; installed-site
-checks, packaging, publication, and deployment remain separately gated.
+release readiness. The [repository-only release-readiness review](SOURCE_POLICY_RELEASE_READINESS_REVIEW.md)
+retains both exact-head proofs, fixes operator guidance and translation
+coverage, and restores the released tag-validation guard to development.
+Development `master` is not a scoped successor candidate to released 0.1.78.
+Next: repository-only candidate lineage and scope audit against that released
+base. Historical PPA and definition work stays frozen; installed-site checks,
+packaging, publication, and deployment remain separately gated.
 
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 

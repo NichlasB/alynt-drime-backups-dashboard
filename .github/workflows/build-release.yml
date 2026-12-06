@@ -21,10 +21,43 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
+      - name: Validate release tag
+        id: release_tag
+        shell: bash
+        env:
+          RAW_TAG: ${{ github.event.release.tag_name || inputs.tag_name }}
+          LC_ALL: C
+        run: |
+          if [[ ${#RAW_TAG} -gt 64 || ! "$RAW_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Expected a release tag in vX.Y.Z format.' >&2
+            exit 1
+          fi
+          printf 'tag=%s\nref=refs/tags/%s\nversion=%s\n' "$RAW_TAG" "$RAW_TAG" "${RAW_TAG#v}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout code
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.release.tag_name || inputs.tag_name }}
+          ref: ${{ steps.release_tag.outputs.ref }}
+          persist-credentials: false
+
+      - name: Verify checked-out release version
+        shell: bash
+        env:
+          RELEASE_REF: ${{ steps.release_tag.outputs.ref }}
+          VERSION: ${{ steps.release_tag.outputs.version }}
+        run: |
+          tag_commit=$(git rev-parse --verify "${RELEASE_REF}^{commit}")
+          if [[ "$(git rev-parse --verify HEAD)" != "$tag_commit" ]]; then
+            echo 'The checkout does not match the admitted release tag.' >&2
+            exit 1
+          fi
+
+          plugin_version=$(sed -nE '1,30s/^[[:space:]]*\*[[:space:]]*Version:[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' alynt-drime-backups-dashboard.php)
+          stable_tag=$(sed -nE '1,30s/^Stable tag:[[:space:]]*([^[:space:]]+)[[:space:]]*$/\1/p' readme.txt)
+          if [[ "$plugin_version" != "$VERSION" || "$stable_tag" != "$VERSION" ]]; then
+            echo 'Plugin header and readme stable tag must match the admitted release version.' >&2
+            exit 1
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
@@ -41,15 +74,10 @@ jobs:
 
       - name: Create plugin zip
         id: package
+        env:
+          VERSION: ${{ steps.release_tag.outputs.version }}
         run: |
           PLUGIN_SLUG="alynt-drime-backups-dashboard"
-          RAW_TAG="${{ github.event.release.tag_name || inputs.tag_name }}"
-          VERSION="${RAW_TAG#v}"
-
-          if [ -z "${RAW_TAG}" ] || [ -z "${VERSION}" ]; then
-            echo "Release tag is required." >&2
-            exit 1
-          fi
 
           mkdir -p "build/${PLUGIN_SLUG}"
 
@@ -109,7 +137,7 @@ jobs:
       - name: Upload release asset
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.event.release.tag_name || inputs.tag_name }}
+          tag_name: ${{ steps.release_tag.outputs.tag }}
           files: ${{ steps.package.outputs.zip_file }}
           overwrite_files: true
         env:

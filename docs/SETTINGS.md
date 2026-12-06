@@ -12,6 +12,23 @@ The plugin stores two administrator-configurable local policy/settings options a
 | `alynt_drime_backups_dashboard_diagnostics_events` | array | empty | Structured event normalizer and context redaction before persistence | Diagnostics | Bounded local diagnostics event ring buffer. Stored with autoload disabled. |
 | `alynt_drime_backups_dashboard_audit_events` | array | empty | Operator-action normalizer and context redaction before persistence | Diagnostics | Always-on bounded local operator action history for dashboard-local actions. Stored with autoload disabled. |
 
+### Conditional policy edits (development)
+
+The Site Detail form saves against the policy revision it displayed. If
+another edit changes the policy first, the stale submission is refused. Reload
+the Site Detail page and review the current policy before submitting a fresh
+edit. If a save could not be confirmed, it may already have taken effect:
+reload and check the current value before doing anything else. The dashboard
+does not automatically repeat an uncertain save.
+
+The development form is read-only when it cannot verify the policy. Editing
+requires an admitted single-site WordPress database connection, stock query
+routing and option cache, and the expected InnoDB option identity. Database or
+cache drop-ins and incompatible option filters can prevent editing; there is no
+unconditional fallback. This does not change the existing classification read
+path. See the [disposable FPM evidence and limits](SOURCE_POLICY_APPLICATION_FPM_ACCEPTANCE.md);
+the two tested profiles do not establish installed-site eligibility.
+
 ## Diagnostics Privacy
 
 Structured diagnostics logging is disabled by default. When enabled, events are stored locally and redacted before persistence/export. Pairing tokens, polling secrets, authorization headers, cookies, nonces, raw payloads, raw response bodies, filesystem paths, SQL, salts, and Drime credentials must not be stored.
