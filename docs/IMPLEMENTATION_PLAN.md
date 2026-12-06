@@ -14,11 +14,13 @@ fall back to the old writer.
 the exact L/M application-path evidence. Both profiles passed fixture setup
 after the ingress repair but stopped at genuine login/rendered form; cleanup
 passed and both attempt allowances are exhausted. One separately approved
-L-only checkpoint passed the seed and login checks but refused while reading
-the first dashboard response; cleanup passed. The application path is not
-FPM-qualified. Review the existing response path and bounds read-only before
-any source-backed repair or request for a new run. Historical PPA and
-definition work stays frozen; release and installed-profile gates remain.
+L-only checkpoint passed seed and login but refused during the first dashboard
+response. The final approved classification confirmed headers arrived and the
+response exceeded the existing body cap; cleanup passed. No policy save was
+attempted. The application path is not FPM-qualified and no further attempt
+is authorized. Any change to the test response budget and any new acceptance
+attempt require separate approval. Historical PPA and definition work stays
+frozen; release and installed-profile gates remain.
 
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 

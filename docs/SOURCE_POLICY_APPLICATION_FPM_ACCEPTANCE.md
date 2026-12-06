@@ -87,7 +87,22 @@ readback, or any policy save or concurrency test. The independent job step
 reported `Verified cleanup: l`. No M job ran.
 
 This separately approved checkpoint is consumed; it does not extend the
-exhausted full-acceptance allowances. Keep release blocked. The next step is a
-read-only audit of the first authenticated dashboard response path and its
-existing bounds; require a source-backed correction before seeking another
-run. Historical PPA/definition results and counters remain untouched.
+exhausted full-acceptance allowances. Historical PPA/definition results and
+counters remain untouched.
+
+## Final L-only first-response classification checkpoint
+
+[Ordinary exact-head CI 47645931429](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47645931429)
+passed at `92399933c423db3ee226db5a3690efd5534a80eb`. The 12 local isolated
+classification and control-flow tests passed; both CI jobs ran 377 Node tests
+without failures or skips.
+
+[Single L-only checkpoint 47646132873](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47646132873)
+on that same head returned `headers_arrived: true`, `failure_category: body_limit`.
+The existing 65,536-byte cap stopped the first authenticated admin response.
+No response content, form assertions, or save attempt was recorded. No retry
+or M run occurred. The independent job step reported `Verified cleanup: l`.
+The observed cap failure does not establish full response size, successful
+rendering, or the cause of the earlier unclassified failure. The checkpoint
+allowance is consumed. Keep conditional-save release blocked; any revised
+test-only response budget and fresh acceptance attempt require separate approval.
