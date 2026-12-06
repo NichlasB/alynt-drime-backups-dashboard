@@ -4,7 +4,7 @@ Tags: backups, monitoring, dashboard
 Requires at least: 6.0
 Tested up to: 6.0
 Requires PHP: 7.4
-Stable tag: 0.1.78
+Stable tag: 0.1.79
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Read-only central monitoring dashboard for Alynt Drime backup uploader sites.
 == Description ==
 
 Alynt Drime Backups Dashboard is planned as a read-only central status dashboard for client sites running Alynt Drime Backups Uploader.
+
+Version 0.1.79 prevents a stale Site Detail edit from overwriting a newer dashboard-local WPvivid monitoring policy. It also corrects the integer type spelling used during setup on modern MySQL with older WordPress versions, without changing the schema.
 
 Version 0.1.78 prevents an in-flight status check from marking a locally revoked record active again. If enrollment or polling credentials change during a check, the dashboard rejects the stale completion. It also keeps failed storage setup retryable and reports scheduled local history cleanup failures in opt-in diagnostics.
 
@@ -85,6 +87,12 @@ No, not by default. Standard uninstall clears dashboard scheduler and transient 
 See `docs/IMPLEMENTATION_PLAN.md` for the implementation sequence, `docs/PROTOCOL_V1.md` for the read-only dashboard/uploader contract, `docs/THREAT_MODEL_V1.md` for the security model, `docs/SETTINGS.md` for stored options, and `docs/HOOKS.md` for hook ownership.
 
 == Changelog ==
+
+= 0.1.79 =
+
+* Prevented stale or competing edits from overwriting newer dashboard-local WPvivid monitoring policies.
+* Withheld edits when the current policy cannot be verified and reported uncertain saves without retrying them.
+* Corrected modern MySQL integer type spelling for older WordPress setup checks without changing the schema.
 
 = 0.1.78 =
 

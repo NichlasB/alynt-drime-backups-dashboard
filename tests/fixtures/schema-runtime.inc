@@ -33,6 +33,8 @@ function dbDelta( $query, $execute = true ) {
 	if ( 'pending' === $schema_state['failure'] ) return array( 'Still needs ALTER' );
 	if ( 'pending2' === $schema_state['failure'] && false !== strpos( $table, 'snapshots' ) ) return array( 'Still needs ALTER' );
 	if ( 'pending3' === $schema_state['failure'] && false !== strpos( $table, 'actions' ) ) return array( 'Still needs ALTER' );
+	if ( $wpdb->widthless_metadata && preg_match( '/\b(?:bigint|smallint|int)\([0-9]+\)/', $query ) ) return array( 'Legacy comparator sees integer display-width drift' );
+	if ( $wpdb->widthless_metadata && false !== strpos( $table, 'snapshots' ) && false === strpos( $query, 'active_upload tinyint(1) NOT NULL DEFAULT 0' ) ) return array( 'Boolean metadata drift' );
 	return isset( $schema_state['tables'][ $table ] ) ? array() : array( 'Missing table' );
 }
 function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
@@ -58,6 +60,9 @@ class Schema_Fixture_Wpdb {
 	public $prefix = 'owned_';
 	public $last_error = '';
 	public $metadata_reads = 0;
+	public $server_info = '10.11.18-MariaDB';
+	public $widthless_metadata = false;
+	public function db_server_info() { return $this->server_info; }
 	public function get_charset_collate() { return 'DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'; }
 	public function esc_like( $value ) { return addcslashes( $value, '_%\\' ); }
 	public function prepare( $query, $value ) { return array( $query, $value ); }

@@ -17,6 +17,6 @@ class Alynt_Drime_Backups_Dashboard_Test_Request_ID_Tripwire {
 			PHPUnit\Framework\Assert::fail( 'Protected collaborator reached: ' . $method );
 		}
 		// Sentinel means entry was observed, not that the protected action succeeded.
-		throw new RuntimeException( 'delegate:' . $method . ':' . $arguments[0] );
+		throw new RuntimeException( 'delegate:' . $method . ':' . ( $arguments[0] ?? '' ) );
 	}
 }

@@ -63,5 +63,8 @@ jobs:
       - name: Run PHPUnit
         run: npm test
 
+      - name: Run FPM response checkpoint unit test
+        run: node --test tests/node/source-policy-fpm-response-checkpoint.test.mjs
+
       - name: Run PHPCS
         run: npm run lint

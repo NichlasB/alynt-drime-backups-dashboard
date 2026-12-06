@@ -11,18 +11,11 @@ if ( ! class_exists( 'WP_Error' ) ) {
 	 */
 	class WP_Error {
 		/**
-		 * Error code.
+		 * Previously recorded messages, keyed by error code as in WordPress core.
 		 *
-		 * @var string
+		 * @var array
 		 */
-		private $code;
-
-		/**
-		 * Error message.
-		 *
-		 * @var string
-		 */
-		private $message;
+		public $errors = array();
 
 		/**
 		 * Error data.
@@ -39,9 +32,10 @@ if ( ! class_exists( 'WP_Error' ) ) {
 		 * @param mixed  $data Data.
 		 */
 		public function __construct( $code = '', $message = '', $data = null ) {
-			$this->code    = $code;
-			$this->message = $message;
-			$this->data    = $data;
+			if ( ! empty( $code ) ) {
+				$this->errors[ $code ] = array( $message );
+			}
+			$this->data = $data;
 		}
 
 		/**
@@ -50,7 +44,7 @@ if ( ! class_exists( 'WP_Error' ) ) {
 		 * @return string
 		 */
 		public function get_error_code() {
-			return $this->code;
+			return array_key_first( $this->errors ) ?? '';
 		}
 
 		/**
@@ -59,7 +53,7 @@ if ( ! class_exists( 'WP_Error' ) ) {
 		 * @return string
 		 */
 		public function get_error_message() {
-			return $this->message;
+			return $this->errors[ $this->get_error_code() ][0] ?? '';
 		}
 
 		/**

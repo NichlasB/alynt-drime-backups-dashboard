@@ -81,9 +81,10 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers {
 	 *
 	 * @param array<string,mixed>      $site Site row.
 	 * @param array<string,mixed>|null $snapshot Snapshot row.
+	 * @param bool                     $allow_edit Whether to open an authoritative view.
 	 * @return void
 	 */
-	private function render_source_policy_panel( array $site, $snapshot ) {
+	private function render_source_policy_panel( array $site, $snapshot, $allow_edit = true ) {
 		$site_id              = isset( $site['id'] ) ? absint( $site['id'] ) : 0;
 		$payload              = is_array( $snapshot ) ? $this->decoded_snapshot_payload( $snapshot ) : array();
 		$sources              = $this->backup_sources_from_payload( $payload );
@@ -94,15 +95,21 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers {
 			return;
 		}
 
-		$next_mode   = $is_external_optional ? Alynt_Drime_Backups_Dashboard_Source_Policy::MODE_REQUIRED : Alynt_Drime_Backups_Dashboard_Source_Policy::MODE_EXTERNAL_OPTIONAL;
-		$button_text = $is_external_optional ? __( 'Require Alynt-uploaded WPvivid evidence', 'alynt-drime-backups-dashboard' ) : __( 'Treat WPvivid as external / optional', 'alynt-drime-backups-dashboard' );
-		$mode_label  = $is_external_optional ? __( 'External / optional', 'alynt-drime-backups-dashboard' ) : __( 'Alynt-uploaded evidence required', 'alynt-drime-backups-dashboard' );
+		$view                 = $allow_edit ? $this->source_policy->application_entry()->view( $site_id, 'wpvivid' ) : null;
+		$is_external_optional = is_array( $view ) ? 'external_optional' === $view['mode'] : $is_external_optional;
+		$next_mode            = $is_external_optional ? Alynt_Drime_Backups_Dashboard_Source_Policy::MODE_REQUIRED : Alynt_Drime_Backups_Dashboard_Source_Policy::MODE_EXTERNAL_OPTIONAL;
+		$button_text          = $is_external_optional ? __( 'Require Alynt-uploaded WPvivid evidence', 'alynt-drime-backups-dashboard' ) : __( 'Treat WPvivid as external / optional', 'alynt-drime-backups-dashboard' );
+		$mode_label           = $is_external_optional ? __( 'External / optional', 'alynt-drime-backups-dashboard' ) : __( 'Alynt-uploaded evidence required', 'alynt-drime-backups-dashboard' );
 
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Backup Source Monitoring Policy', 'alynt-drime-backups-dashboard' ) . '</h3><div class="adbd-panel-body">';
 		echo '<p>' . esc_html__( 'This dashboard-local policy controls whether WPvivid must have Alynt-uploaded evidence before the site is marked healthy. It does not change WPvivid, the client uploader, backups, or Drime.', 'alynt-drime-backups-dashboard' ) . '</p>';
 		echo '<dl class="adbd-detail-list">';
 		$this->render_detail_item( __( 'WPvivid monitoring mode', 'alynt-drime-backups-dashboard' ), $mode_label );
 		echo '</dl>';
+		if ( ! is_array( $view ) ) {
+			echo '<p>' . esc_html__( 'Editing is unavailable because the current policy could not be verified.', 'alynt-drime-backups-dashboard' ) . '</p></div></div>';
+			return;
+		}
 		?>
 		<form method="post" class="adbd-actions">
 			<?php wp_nonce_field( 'alynt_drime_backups_dashboard_update_source_policy' ); ?>
@@ -110,6 +117,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers {
 			<input type="hidden" name="dashboard_site_id" value="<?php echo esc_attr( (string) $site_id ); ?>">
 			<input type="hidden" name="source_key" value="wpvivid">
 			<input type="hidden" name="source_mode" value="<?php echo esc_attr( $next_mode ); ?>">
+			<input type="hidden" name="source_policy_revision" value="<?php echo esc_attr( $view['revision'] ); ?>">
 			<button type="submit" class="button" data-busy-label="<?php esc_attr_e( 'Saving…', 'alynt-drime-backups-dashboard' ); ?>"><?php echo esc_html( $button_text ); ?></button>
 			<span class="description"><?php esc_html_e( 'Use this only when WPvivid backups are intentionally handled outside Alynt-uploaded evidence for this site.', 'alynt-drime-backups-dashboard' ); ?></span>
 		</form>

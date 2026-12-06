@@ -12,6 +12,22 @@ The plugin stores two administrator-configurable local policy/settings options a
 | `alynt_drime_backups_dashboard_diagnostics_events` | array | empty | Structured event normalizer and context redaction before persistence | Diagnostics | Bounded local diagnostics event ring buffer. Stored with autoload disabled. |
 | `alynt_drime_backups_dashboard_audit_events` | array | empty | Operator-action normalizer and context redaction before persistence | Diagnostics | Always-on bounded local operator action history for dashboard-local actions. Stored with autoload disabled. |
 
+## Editing the WPvivid monitoring policy
+
+Site Detail shows a save control only when the dashboard can verify the current
+policy. A save is conditional on the revision shown with the form. If another
+edit has changed the policy, reload the page and review the current value
+before trying again. An uncertain result means the change may already have
+been saved; check the current value before making another edit. The dashboard
+does not retry the write automatically.
+
+If editing is unavailable, the dashboard remains usable for monitoring. Do
+not bypass the conflict check by editing the stored option directly. This
+policy changes dashboard classification only; it does not change WPvivid,
+the uploader, or any backup on the client site. See the [development
+acceptance record](https://github.com/NichlasB/alynt-drime-backups-dashboard/blob/346266cf780ff6d981ba8a41fca0cbcd966535fe/docs/SOURCE_POLICY_APPLICATION_FPM_ACCEPTANCE.md)
+for the tested profiles and evidence limits.
+
 ## Diagnostics Privacy
 
 Structured diagnostics logging is disabled by default. When enabled, events are stored locally and redacted before persistence/export. Pairing tokens, polling secrets, authorization headers, cookies, nonces, raw payloads, raw response bodies, filesystem paths, SQL, salts, and Drime credentials must not be stored.

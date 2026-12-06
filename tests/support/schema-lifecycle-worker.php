@@ -14,6 +14,15 @@ require __DIR__ . '/../bootstrap.php';
 $wpdb = new Schema_Fixture_Wpdb();
 $scenario = isset( $argv[1] ) ? $argv[1] : '';
 $schema_state['failure'] = $scenario;
+if ( in_array( $scenario, array( 'mysql_84', 'mysql_8019', 'mysql_84_pending' ), true ) ) {
+	$wpdb->server_info = 'mysql_8019' === $scenario ? '8.0.19' : '8.4.8';
+	$wpdb->widthless_metadata = true;
+	if ( 'mysql_84_pending' === $scenario ) $schema_state['failure'] = 'pending2';
+} elseif ( 'mysql_8018' === $scenario ) {
+	$wpdb->server_info = '8.0.18';
+} elseif ( 'unknown_server' === $scenario ) {
+	$wpdb->server_info = 'unclassified';
+}
 if ( in_array( $scenario, array( 'noop', 'reinstall', 'invalidate', 'bootstrap_ok', 'reinstall_failed' ), true ) ) $schema_state['version'] = '8';
 if ( 'numeric_reinstall' === $scenario ) $schema_state['version'] = 8;
 if ( 'corrupt' === $scenario ) $schema_state['version'] = array( 'invalid' );
