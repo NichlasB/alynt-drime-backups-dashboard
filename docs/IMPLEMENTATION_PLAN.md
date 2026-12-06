@@ -23,9 +23,12 @@ release readiness. The [repository-only release-readiness review](SOURCE_POLICY_
 retains both exact-head proofs, fixes operator guidance and translation
 coverage, and restores the released tag-validation guard to development.
 Development `master` is not a scoped successor candidate to released 0.1.78.
-Next: repository-only candidate lineage and scope audit against that released
-base. Historical PPA and definition work stays frozen; installed-site checks,
-packaging, publication, and deployment remain separately gated.
+The [0.1.79 candidate plan](SOURCE_POLICY_0179_CANDIDATE_PLAN.md) defines the
+released baseline, exact app-only seams and mandatory fresh L/M checks; no
+candidate was assembled. Next: approve assembly and verification on the
+separate candidate branch. Historical PPA and definition work stays frozen;
+installed-site checks, packaging, publication, and deployment remain separately
+gated.
 
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 
