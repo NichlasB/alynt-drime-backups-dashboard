@@ -142,3 +142,40 @@ This qualifies L only; it does not establish M, installed deployment
 compatibility, or production readiness. Keep release blocked. The next
 recommended slice is a bounded, source-backed M fixture-seed audit with no
 native rerun. Do not waive the marker or reopen the PPA/definition work.
+
+## M seed correction and genuine application acceptance
+
+The M-only Goal authorized one pinned attempt after a source-backed fix and
+one evidence-backed repair-and-rerun if needed. [WordPress 6.0 dbDelta](https://raw.githubusercontent.com/WordPress/WordPress/6.0/wp-admin/includes/upgrade.php)
+compares integer metadata text literally, whereas
+[MySQL 8.0.19 and later omit most integer display widths](https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-19.html).
+The Dashboard's strict dry-run convergence check could therefore reject
+equivalent declarations during fixture activation. No private output from the
+old failure was retained. The correction removes only the three obsolete
+display width spellings on recognized widthless MySQL. It preserves signedness,
+types, defaults, indexes, tinyint(1), schema marker, and the existing refusal
+on genuine pending changes. MariaDB declarations are byte-identical in the
+isolated test; the existing L acceptance at its original head is retained, not
+claimed as a rerun at the M head. No lab pins, limits, or policy guards changed.
+
+[Exact ordinary CI 47692817032](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47692817032)
+passed at `6237805321e94f69161afb576e00efdaa6fcd924`. Local focused checks
+passed 11 PHPUnit tests/119 assertions (including a regression that failed
+before the correction), PHP syntax and style, structure, and whitespace.
+CI PHP 7.4 ran 3,084 tests/25,447 assertions and PHP 8.3 ran 3,084/25,452;
+each ran 378 Node tests with no failures or skips and cleared dependency audits.
+
+[M-only FPM acceptance 47693075570](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47693075570)
+passed on that same head on attempt 1: WordPress 6.0 / PHP 7.4.30 FPM /
+MySQL 8.4.8 private TCP/TLS. It passed the required seed marker and recorded
+both genuine HTTP save and stale-edit conflict, with unchanged committed bytes
+and no second write receipt for the stale edit. The full suite completed 40
+HTTP exchanges and five commit receipts, including authorization denials,
+no-op, concurrent changes, unrelated-policy preservation, the physical lock,
+and honest uncertainty checks. Independent cleanup reported
+`Verified cleanup: m`. L was not dispatched; the optional repair-and-rerun
+was not used. No existing site, packaging, release, or deployment was involved.
+
+The two pinned disposable profiles now have genuine application evidence.
+This does not qualify an installed host or make the change release-ready.
+Next: repository-only conditional-save release-readiness review.

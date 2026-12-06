@@ -13,12 +13,15 @@ fall back to the old writer.
 [Owning acceptance record](SOURCE_POLICY_APPLICATION_FPM_ACCEPTANCE.md) tracks
 the exact L/M application-path evidence. The separately approved 128 KiB
 test-only response cap applies only to seeded Dashboard detail routes in full
-acceptance. The one fresh batch qualified L's genuine HTTP policy save, stale
-conflict, and remaining cases. M stopped at the seed completion marker before
-login and remains unqualified. Both profiles verified cleanup. The batch is
-consumed; do not retry without a source-backed finding and fresh approval.
-Historical PPA and definition work stays frozen; release and installed-profile
-gates remain.
+acceptance. L passed genuine HTTP policy save, stale conflict, and remaining
+cases at `77f4a53`. The source-backed MySQL integer display-width correction
+preserves L's declarations and allowed M to pass the same full suite at
+`6237805`, including genuine save and stale conflict. Cleanup passed on both
+profiles; L was not rerun and M's optional repair-and-rerun was not used. These
+are disposable application qualification results, not installed-profile or
+release readiness. Historical PPA and definition work stays frozen. Next:
+repository-only conditional-save release-readiness review; installed-site
+checks, packaging, publication, and deployment remain separately gated.
 
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 
