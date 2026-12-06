@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {request as httpRequest} from 'node:http';
 import {setTimeout as delay} from 'node:timers/promises';
 import {performance} from 'node:perf_hooks';
-import {classifyFirstResponse} from './source-policy-fpm-response-checkpoint.mjs';
+import {classifyFirstResponse, dashboardFixturePath as path, fixtureResponseBodyLimit} from './source-policy-fpm-response-checkpoint.mjs';
 
 const profile = process.env.ADB_PROFILE;
 const checkpoint = process.env.ADB_LOGIN_FORM_CHECKPOINT === '1';
@@ -16,7 +16,6 @@ const compose = ['compose', '--env-file', fixture + '/credentials', ...files];
 const origin = 'http://127.0.0.1:18777';
 const login = '/wp-login.php';
 const option = 'alynt_drime_backups_dashboard_source_policies';
-const path = id => '/wp-admin/tools.php?page=alynt-drime-backups-dashboard&tab=site&site_id=' + id;
 const expected = profile === 'l' ? '7.1.4/8.5.12/fpm-fcgi' : '6.0/7.4.30/fpm-fcgi';
 let stage = 'setup';
 let deadline = performance.now() + 60000;
@@ -87,10 +86,11 @@ async function request(url, jar = new Map(), data, phase, observer) {
         }
     }
     const chunks = [];
+    const bodyLimit = fixtureResponseBodyLimit(url, checkpoint);
     let length = 0;
     for await (const chunk of response) {
         length += chunk.length;
-        if (length > 65536) {
+        if (length > bodyLimit) {
             observer?.bodyLimit();
             throw new Error('response bound');
         }
@@ -197,9 +197,16 @@ async function run() {
         assert.equal(countEvents(), 0);
     }
     await race(a, a1, b, b1, 'create', 1);
-    assert.match(readback(), /i:1;a:1:\{s:7:"wpvivid";s:17:"external_optional";\}/);
-    stage = 'stale and no-op';
-    assert.ok((await post(a, a1)).html.includes('Your change was not saved'));
+    const committed = readback();
+    assert.match(committed, /i:1;a:1:\{s:7:"wpvivid";s:17:"external_optional";\}/);
+    stage = 'stale-edit conflict';
+    const stale = await post(a, a1);
+    assert.equal(stale.status, 200);
+    assert.ok(stale.html.includes('Your change was not saved'));
+    assert.equal(readback(), committed);
+    assert.equal(countEvents(), 1);
+    console.log(JSON.stringify({profile, genuine_save: true, stale_edit_conflict: true}));
+    stage = 'no-op';
     const fresh = await form(1, a);
     assert.notEqual(fresh.source_policy_revision, a1.source_policy_revision);
     const bytes = readback();

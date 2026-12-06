@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {classifyFirstResponse} from '../../scripts/ci/source-policy-fpm-response-checkpoint.mjs';
+import {classifyFirstResponse, dashboardFixturePath, fixtureResponseBodyLimit} from '../../scripts/ci/source-policy-fpm-response-checkpoint.mjs';
 
 const privateMarker = 'DO NOT RETAIN BODY, COOKIES OR ERROR DETAILS';
 const fail = code => { throw Object.assign(new Error(privateMarker), {code, rawPacket: privateMarker}); };
@@ -44,7 +44,19 @@ test('checkpoint uses one GET and returns before all form/save acceptance', () =
     assert.ok(checkpoint.index < source.indexOf('const a1 = await form('));
     assert.match(source, /AbortSignal\.timeout\(5000\)/);
     assert.match(source, /maxHeaderSize: 32768/);
-    assert.match(source, /length > 65536/);
+    assert.match(source, /const bodyLimit = fixtureResponseBodyLimit\(url, checkpoint\)/);
+    assert.match(source, /if \(length > bodyLimit\)/);
     assert.match(source, /if \(!observer\) chunks\.push\(chunk\)/);
     assert.match(source, /if \(observer\) return \{status: response\.statusCode\};/);
+});
+
+test('only exact seeded dashboard detail routes get 128 KiB in full acceptance', () => {
+    for (const id of [1, 2, 3]) {
+        assert.equal(fixtureResponseBodyLimit(dashboardFixturePath(id), false), 131072);
+        assert.equal(fixtureResponseBodyLimit(dashboardFixturePath(id), true), 65536);
+    }
+    for (const url of ['/wp-login.php', '/wp-admin/tools.php', dashboardFixturePath(4), dashboardFixturePath(1) + '&extra=1', '//' + dashboardFixturePath(1)]) {
+        assert.equal(fixtureResponseBodyLimit(url, false), 65536);
+        assert.equal(fixtureResponseBodyLimit(url, true), 65536);
+    }
 });

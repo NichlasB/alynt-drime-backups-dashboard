@@ -1,3 +1,12 @@
+export const dashboardFixturePath = id => '/wp-admin/tools.php?page=alynt-drime-backups-dashboard&tab=site&site_id=' + id;
+const fixtureDashboardPaths = new Set([1, 2, 3].map(dashboardFixturePath));
+
+export function fixtureResponseBodyLimit(url, checkpoint) {
+    // The full WordPress admin page can exceed the old cap. Only the exact
+    // seeded detail routes in full acceptance get the separate finite budget.
+    return !checkpoint && fixtureDashboardPaths.has(url) ? 131072 : 65536;
+}
+
 /**
  * Emit only fixed evidence from one owned admin response. Never retain the
  * exception text, response content, header values, or status number.
