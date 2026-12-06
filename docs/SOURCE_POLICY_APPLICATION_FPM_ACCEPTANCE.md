@@ -106,3 +106,39 @@ The observed cap failure does not establish full response size, successful
 rendering, or the cause of the earlier unclassified failure. The checkpoint
 allowance is consumed. Keep conditional-save release blocked; any revised
 test-only response budget and fresh acceptance attempt require separate approval.
+
+## Approved bounded response cap and one fresh L/M batch
+
+The approved cap is 131,072 bytes only on the three exact seeded Dashboard
+detail routes in full test acceptance. Login, other routes, the historical
+checkpoint, timeouts, header/request caps and production limits are unchanged.
+The stale-conflict assertion checks both stored bytes and commit-event count
+remain unchanged after the rejected genuine HTTP edit.
+
+[Exact ordinary CI 47677289274](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47677289274)
+passed at `77f4a532ed48584e713bd03e09eade4eff1633ca`. Local syntax, structure,
+whitespace and all 13 focused Node tests passed. CI PHP 7.4 ran 3,083
+tests/25,434 assertions and PHP 8.3 ran 3,083/25,439; each ran 378 Node
+tests with no failures or skips and cleared dependency audits.
+
+[One fresh L/M batch 47677537844](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47677537844)
+ran at that same head, attempt 1, with a split outcome:
+
+- **L passed:** WordPress 7.1.4 / PHP 8.5.12 FPM / MariaDB 10.11.18 Unix
+  socket. Genuine HTTP save and stale-edit conflict were explicitly recorded.
+  The full suite completed 39 HTTP exchanges and five commit receipts,
+  including the denial, concurrent creation/edit, unrelated-policy, no-op,
+  physical lock and post-acknowledgement uncertainty assertions.
+- **M refused:** WordPress 6.0 / PHP 7.4.30 FPM / MySQL 8.4.8 private TCP/TLS
+  fixture path, at `seed-completion-marker`. The seed subprocess returned
+  successfully, but its final output line did not match the fixed completion
+  marker. This does not distinguish an early core exit from unexpected output
+  after seeding. No genuine login, form, policy save, or stale conflict was
+  reached. The older M attempt only checked the command's exit before login;
+  that is not proof the marker would have passed.
+
+Independent cleanup succeeded for both profiles. No retry occurred.
+This qualifies L only; it does not establish M, installed deployment
+compatibility, or production readiness. Keep release blocked. The next
+recommended slice is a bounded, source-backed M fixture-seed audit with no
+native rerun. Do not waive the marker or reopen the PPA/definition work.

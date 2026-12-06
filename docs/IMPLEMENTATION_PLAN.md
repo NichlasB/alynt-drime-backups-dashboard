@@ -11,16 +11,14 @@ opt-in hooks and stock cache semantics. Unsafe or uncertain conditions never
 fall back to the old writer.
 
 [Owning acceptance record](SOURCE_POLICY_APPLICATION_FPM_ACCEPTANCE.md) tracks
-the exact L/M application-path evidence. Both profiles passed fixture setup
-after the ingress repair but stopped at genuine login/rendered form; cleanup
-passed and both attempt allowances are exhausted. One separately approved
-L-only checkpoint passed seed and login but refused during the first dashboard
-response. The final approved classification confirmed headers arrived and the
-response exceeded the existing body cap; cleanup passed. No policy save was
-attempted. The application path is not FPM-qualified and no further attempt
-is authorized. Any change to the test response budget and any new acceptance
-attempt require separate approval. Historical PPA and definition work stays
-frozen; release and installed-profile gates remain.
+the exact L/M application-path evidence. The separately approved 128 KiB
+test-only response cap applies only to seeded Dashboard detail routes in full
+acceptance. The one fresh batch qualified L's genuine HTTP policy save, stale
+conflict, and remaining cases. M stopped at the seed completion marker before
+login and remains unqualified. Both profiles verified cleanup. The batch is
+consumed; do not retry without a source-backed finding and fresh approval.
+Historical PPA and definition work stays frozen; release and installed-profile
+gates remain.
 
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 
