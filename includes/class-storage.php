@@ -175,6 +175,16 @@ class Alynt_Drime_Backups_Dashboard_Storage {
 		);
 
 		try {
+			// WordPress 6.0 dbDelta compares type text literally. MySQL 8.0.19+
+			// omits these integer display widths from DESCRIBE; their ranges,
+			// signedness and defaults are unchanged. Keep tinyint(1) as-is.
+			if ( self::uses_widthless_mysql_metadata( $wpdb ) ) {
+				$queries = str_replace(
+					array( ' bigint(20) ', ' smallint(5) ', ' int(10) ' ),
+					array( ' bigint ', ' smallint ', ' int ' ),
+					$queries
+				);
+			}
 			// Forced reinstallation must not leave a previously current marker on failure.
 			if ( self::SCHEMA_VERSION === self::installed_version() ) {
 				update_option( self::OPTION_SCHEMA_VERSION, '', false );
@@ -232,6 +242,21 @@ class Alynt_Drime_Backups_Dashboard_Storage {
 	private static function installed_version() {
 		$stored = function_exists( 'get_option' ) ? get_option( self::OPTION_SCHEMA_VERSION, '' ) : '';
 		return is_scalar( $stored ) ? (string) $stored : '';
+	}
+
+	/**
+	 * Selects MySQL's current type spelling, not MariaDB or ambiguous servers.
+	 *
+	 * @param wpdb $wpdb WordPress database connection.
+	 * @return bool
+	 */
+	private static function uses_widthless_mysql_metadata( $wpdb ) {
+		if ( ! method_exists( $wpdb, 'db_server_info' ) ) {
+			return false;
+		}
+		$server = $wpdb->db_server_info();
+		return is_string( $server ) && preg_match( '/\A([0-9]+\.[0-9]+\.[0-9]+)(?:-commercial)?(?:-log)?\z/', $server, $parts )
+			&& version_compare( $parts[1], '8.0.19', '>=' );
 	}
 
 	/**

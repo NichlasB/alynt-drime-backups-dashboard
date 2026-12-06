@@ -96,16 +96,39 @@ class StorageInstallFailureTest extends TestCase {
 	}
 
 	/**
-	 * The three actual DDL strings stay byte-identical to the approved baseline.
+	 * Servers with display widths retain the three approved DDL strings.
 	 *
 	 * @return void
 	 */
 	public function test_existing_schema_definitions_are_unchanged() {
-		$result = alynt_dashboard_schema_fixture( 'success' );
-		$this->assertSame( array(
+		$expected = array(
 			'68ad97607cc8da558a7bdba8de54b0ae2059c107739881ca0a4b29199a47574d',
 			'37f17065c7d45f0c1ec55806bb1c351a5c9bfb456e1a0b969bf7ca4e05dd1448',
 			'5e056fac11470a5b275e31654eab471642a9380e5e30ba8fd3d163ce8ebbe212',
-		), array_column( array_slice( $result['state']['delta'], 0, 3 ), 'hash' ) );
+		);
+		foreach ( array( 'success', 'mysql_8018', 'unknown_server' ) as $scenario ) {
+			$result = alynt_dashboard_schema_fixture( $scenario );
+			$this->assertSame( $expected, array_column( array_slice( $result['state']['delta'], 0, 3 ), 'hash' ), $scenario );
+		}
+	}
+
+	/**
+	 * Equivalent MySQL integer metadata converges; genuine remaining DDL does not.
+	 *
+	 * @return void
+	 */
+	public function test_legacy_core_converges_on_widthless_mysql_metadata() {
+		foreach ( array( 'mysql_84', 'mysql_8019' ) as $scenario ) {
+			$result = alynt_dashboard_schema_fixture( $scenario );
+			$this->assertTrue( $result['success'], $scenario );
+			$this->assertSame( '8', $result['state']['version'], $scenario );
+			$calls = $result['state']['delta'];
+			$this->assertSame( array( true, true, true, false, false, false ), array_column( $calls, 'execute' ) );
+			$this->assertSame( array_column( array_slice( $calls, 0, 3 ), 'hash' ), array_column( array_slice( $calls, 3 ), 'hash' ) );
+		}
+		$result = alynt_dashboard_schema_fixture( 'mysql_84_pending' );
+		$this->assertTrue( $result['error'] );
+		$this->assertSame( '7', $result['state']['version'] );
+		$this->assertSame( array(), $result['state']['writes'] );
 	}
 }
