@@ -6,7 +6,7 @@ on:
         description: Exact reviewed development commit with successful ordinary CI
         required: true
       profile:
-        description: Full acceptance profile, or the L-only login/form checkpoint
+        description: Full acceptance profile, or the L-only first-response classification checkpoint
         required: true
         type: choice
         options: [both, l, m, l-checkpoint]

@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {request as httpRequest} from 'node:http';
 import {setTimeout as delay} from 'node:timers/promises';
 import {performance} from 'node:perf_hooks';
+import {classifyFirstResponse} from './source-policy-fpm-response-checkpoint.mjs';
 
 const profile = process.env.ADB_PROFILE;
 const checkpoint = process.env.ADB_LOGIN_FORM_CHECKPOINT === '1';
@@ -60,7 +61,7 @@ function countEvents() {
     try { return readFileSync(fixture + '/evidence/commits', 'utf8').trimEnd().split('\n').length; }
     catch (error) { if (error.code === 'ENOENT') return 0; throw error; }
 }
-async function request(url, jar = new Map(), data, phase) {
+async function request(url, jar = new Map(), data, phase, observer) {
     assert.ok(++exchanges <= 64 && performance.now() < deadline);
     assert.ok(url.startsWith('/') && !url.startsWith('//'));
     const body = data ? new URLSearchParams(data).toString() : '';
@@ -68,23 +69,34 @@ async function request(url, jar = new Map(), data, phase) {
     const headers = {host: '127.0.0.1:18777', cookie: Array.from(jar.values()).join('; ')};
     if (phase) headers['x-adb-fixture-phase'] = phase;
     if (data) Object.assign(headers, {'content-type': 'application/x-www-form-urlencoded', 'content-length': Buffer.byteLength(body)});
+    const signal = AbortSignal.timeout(5000);
+    observer?.deadline(signal);
     const response = await new Promise((resolve, reject) => {
         const client = httpRequest({socketPath: fixture + '/proxy/http.sock', path: url, method: data ? 'POST' : 'GET',
-            headers, maxHeaderSize: 32768, signal: AbortSignal.timeout(5000)}, resolve);
+            headers, maxHeaderSize: 32768, signal}, message => {
+            observer?.headers();
+            resolve(message);
+        });
         client.on('error', reject);
         client.end(body);
     });
-    for (const cookie of response.headers['set-cookie'] ?? []) {
-        const pair = cookie.split(';', 1)[0];
-        jar.set(pair.split('=', 1)[0], pair);
+    if (!observer) {
+        for (const cookie of response.headers['set-cookie'] ?? []) {
+            const pair = cookie.split(';', 1)[0];
+            jar.set(pair.split('=', 1)[0], pair);
+        }
     }
     const chunks = [];
     let length = 0;
     for await (const chunk of response) {
         length += chunk.length;
-        if (length > 65536) throw new Error('response bound');
-        chunks.push(chunk);
+        if (length > 65536) {
+            observer?.bodyLimit();
+            throw new Error('response bound');
+        }
+        if (!observer) chunks.push(chunk);
     }
+    if (observer) return {status: response.statusCode};
     return {html: Buffer.concat(chunks).toString('utf8'), status: response.statusCode, runtime: response.headers['x-adb-fixture-profile'], otherNonce: response.headers['x-adb-fixture-wrong-action']};
 }
 async function session(user, mark = () => {}) {
@@ -162,16 +174,18 @@ async function run() {
     const a = await session('fixture-admin', mark('first-admin'));
     const b = await session('fixture-second', mark('second-admin'));
     const viewer = await session('fixture-viewer', mark('viewer'));
+    if (checkpoint) {
+        const receipt = await classifyFirstResponse(observer => request(path(1), a, undefined, undefined, observer));
+        console.log(JSON.stringify(receipt));
+        if (receipt.failure_category !== 'none') process.exitCode = 1;
+        return;
+    }
     const a1 = await form(1, a, mark('first-admin'));
     const b1 = await form(1, b, mark('second-admin'));
     stage = 'shared-policy-revision';
     assert.equal(a1.source_policy_revision, b1.source_policy_revision);
     stage = 'initial-policy-row-absent';
     assert.equal(sql("SELECT COUNT(*) FROM wp_options WHERE option_name='" + option + "';"), '0');
-    if (checkpoint) {
-        console.log(JSON.stringify({profile, runtime: expected, exchanges, login_form_checkpoint: true, policy_row_absent: true, application_save_tested: false}));
-        return;
-    }
     stage = 'auth and input denials';
     const wrongAction = (await request(path(1), a)).otherNonce;
     assert.match(wrongAction, /^[a-z0-9]{10}$/);
