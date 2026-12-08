@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show unavailable evidence, rather than zero counts, when the Sites list or Site Detail cannot read a stored snapshot summary.
+
+## 0.1.79 - 2026-12-06
+
+### Fixed
+
 - Prevent a stale Site Detail edit from overwriting a newer dashboard-local WPvivid monitoring policy.
 - Withhold edits when the current policy cannot be verified and report uncertain saves without retrying them.
 - Correct modern MySQL integer type spelling for older WordPress setup checks without changing the schema.
