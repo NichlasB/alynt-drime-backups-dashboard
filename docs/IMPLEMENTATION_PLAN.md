@@ -22,13 +22,72 @@ are disposable application qualification results, not installed-profile or
 release readiness. The [repository-only release-readiness review](SOURCE_POLICY_RELEASE_READINESS_REVIEW.md)
 retains both exact-head proofs, fixes operator guidance and translation
 coverage, and restores the released tag-validation guard to development.
-Development `master` is not a scoped successor candidate to released 0.1.78.
-The [0.1.79 candidate plan](SOURCE_POLICY_0179_CANDIDATE_PLAN.md) defines the
-released baseline, exact app-only seams and mandatory fresh L/M checks; no
-candidate was assembled. Next: approve assembly and verification on the
-separate candidate branch. Historical PPA and definition work stays frozen;
-installed-site checks, packaging, publication, and deployment remain separately
-gated.
+
+### v0.1.79 release and rollout closeout — 2026-12-07
+
+The [0.1.79 candidate plan](SOURCE_POLICY_0179_CANDIDATE_PLAN.md) was fulfilled
+on `release/0.1.79-conditional-save`, not by releasing development `master`.
+The [published v0.1.79 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.79)
+resolves to `8e37d28583a7eed462a95120af8f48847961ef61`. Ordinary
+[CI 47698867877](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47698867877)
+and the fresh pinned [L/M FPM run 47698994604](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47698994604)
+passed at that commit. Both FPM jobs verified a genuine authorized save and
+stale-edit refusal without overwrite, with owned cleanup. The separate
+[lifecycle run 47701113840](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47701113840)
+used a test-only harness pinned to the same candidate and released 0.1.78; it
+verified populated source upgrade, lifecycle and data preservation, not ZIP
+installation or production operation.
+
+[Build Release 47706869603](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/47706869603)
+published the 150-file runtime ZIP, SHA-256
+`6a334c09352547dd98db52b29a41234b93232bf8e91cee1c647b6c4039c2bfd0`.
+One owned Windows loopback proof (WordPress 7.1.5, PHP 8.2.29, MariaDB 10.11.18,
+Alynt Plugin Updater 1.1.5) verified discovery of 0.1.79 from active 0.1.78
+and installation by the native updater of that exact downloaded ZIP. All 150
+installed files matched; the three seeded records, four options, three cron
+events and active plugin list were preserved. The fixture and its listeners
+were removed. That updater run does not qualify Linux/FPM or production.
+
+On `control-sitesmanage`, deployment completed at `2026-12-07 16:57:43 UTC`
+after exact-target approval and user confirmation of a fresh files-and-database
+backup. The 150 installed files matched, Dashboard and Alynt Plugin Updater
+remained active, and schema 8, the source policy, active plugin list and daily
+cleanup schedule were unchanged. Read-only follow-up at `16:59:53 UTC` showed
+the existing 15-minute event advance from `16:53:19 UTC` to `17:08:19 UTC`
+and 14 fresh snapshots across 14 sites. The pre-existing 13 Working /
+1 Needs Attention split was unchanged, with zero consecutive failures.
+Staging was removed. No poll was forced, and neither an authenticated browser
+check nor a conditional policy write was performed on the live site.
+
+### Development reconciliation and next milestone
+
+Source comparison against development `7425f103863f35a92d7b3ebd2641d0dc4fc9a983`
+found no missing conditional-save runtime fix. The admin handler, revision
+field and Site Detail wiring match across relocated traits; the extra
+development Site Detail snapshot-summary guard is unrelated. The save
+planner, result projection, session/transport implementation and MySQL
+integer-type correction are shared, as are their focused planner, outcome,
+handler and schema regressions. The released writer instead calls a narrow
+hook-fingerprint helper with the same default framing, and its guarded entry
+omits the dormant request-composition trait and uses a direct record check.
+The local include of the save contract replaces development's root preload.
+These are release-scope differences, not permissions to merge the trees
+or reopen dormant graph, PPA, definition, snapshot batching or admin asset
+work. Both test shims read the public error map for code/message; their
+different test-only error-data and hook behavior is not a runtime fix.
+
+**Next milestone: Development application-entry regression parity (test-only).**
+Add the missing focused regression through the normal application factory
+and guarded entry on `master`, using recording in-memory collaborators. Prove
+that capability, nonce, malformed revision and record mismatch prevent
+delegation; that the valid view returns the revision and the valid save passes
+it to the owner unchanged; and that conflict remains a sanitized refusal. Carry over only
+uncovered literal hook-framing, callback-order and cap edges against the
+application writer's default fingerprint. Reuse existing stored-map, planner,
+handler, schema and refusal tests instead of duplicating them. No production
+PHP, runtime wiring, native/FPM rerun, site operation or change to frozen PPA
+and definition work. Future qualification, packaging and deployment remain
+separately gated.
 
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 
