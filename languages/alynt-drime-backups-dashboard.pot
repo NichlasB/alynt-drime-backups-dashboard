@@ -1066,6 +1066,11 @@ msgstr ""
 msgid "No redacted status snapshot has been stored for this site yet. This is expected while client opt-in or the first valid report is pending."
 msgstr ""
 
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:65
+#: includes/admin/traits/trait-admin-page-sites-table.php:77
+msgid "Stored snapshot summary is unavailable. Refresh after the next scheduled report; do not interpret missing evidence as zero counts."
+msgstr ""
+
 #: includes/admin/traits/trait-admin-page-attention-recovery-history-helpers.php:33
 #: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:70
 #: includes/admin/traits/trait-admin-page-status-history-detail-helpers.php:33

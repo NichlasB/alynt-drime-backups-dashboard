@@ -26,6 +26,9 @@ class AdminPageSnapshotAvailabilityTest extends TestCase {
 				$this->assertStringContainsString( 'Stored snapshot summary is unavailable', $html );
 				$this->assertStringNotContainsString( '<strong>0</strong>', $html );
 				$this->assertStringNotContainsString( '<dt>Active upload</dt>', $html );
+				if ( 'detail' === $view ) {
+					$this->assertStringNotContainsString( '<dt>Queue</dt><dd>0</dd>', $html, 'An unreadable snapshot must not show a zero queue count in Site Detail.' );
+				}
 			}
 		}
 	}
