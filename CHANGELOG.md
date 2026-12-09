@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show a retry message instead of treating a failed Site Detail lookup as a missing record. Do not display action controls after a failed read.
+
+## 0.1.80 - 2026-12-08
+
+### Fixed
+
 - Show unavailable evidence, rather than zero counts, when the Sites list or Site Detail cannot read a stored snapshot summary.
 
 ## 0.1.79 - 2026-12-06
