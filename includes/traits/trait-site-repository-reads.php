@@ -24,6 +24,22 @@ trait Alynt_Drime_Backups_Dashboard_Site_Repository_Reads {
 	private $last_list_read_failed = false;
 
 	/**
+	 * Captured failure of this repository's most recent get() lookup.
+	 *
+	 * @var bool
+	 */
+	private $last_site_lookup_failed = false;
+
+	/**
+	 * Returns the outcome of the last get(), independent of later wpdb queries.
+	 *
+	 * @return bool Whether that lookup encountered a database error.
+	 */
+	public function last_site_lookup_failed() {
+		return $this->last_site_lookup_failed;
+	}
+
+	/**
 	 * Returns captured list availability, independent of subsequent wpdb queries.
 	 *
 	 * @return bool Inspect immediately after all(); no SQL details are exposed.
@@ -123,6 +139,8 @@ trait Alynt_Drime_Backups_Dashboard_Site_Repository_Reads {
 			ARRAY_A
 		);
 
+		// A failed get_row() and a genuine miss can both return null.
+		$this->last_site_lookup_failed = ! empty( $wpdb->last_error );
 		return $row ? $row : null;
 	}
 

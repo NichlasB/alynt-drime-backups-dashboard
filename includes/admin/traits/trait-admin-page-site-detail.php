@@ -23,10 +23,10 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 	 * @return void
 	 */
 	private function render_site_detail_shell( $result = null ) {
-		$site_id   = isset( $_GET['site_id'] ) ? absint( wp_unslash( $_GET['site_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$site      = $site_id > 0 ? $this->sites->get( $site_id ) : null;
-		$snapshot  = $site ? $this->snapshots->latest_for_site( $site_id ) : null;
-		$sites_url = add_query_arg(
+		$site_id     = isset( $_GET['site_id'] ) ? absint( wp_unslash( $_GET['site_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$site        = $site_id > 0 ? $this->sites->get( $site_id ) : null;
+		$unavailable = $site_id > 0 && $this->sites->last_site_lookup_failed();
+		$sites_url   = add_query_arg(
 			array(
 				'page' => self::MENU_SLUG,
 				'tab'  => 'sites',
@@ -37,12 +37,16 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 		echo '<section aria-labelledby="adbd-site-detail-heading">';
 		echo '<p class="adbd-back-link"><a href="' . esc_url( $sites_url ) . '">&larr; ' . esc_html__( 'Back to Sites', 'alynt-drime-backups-dashboard' ) . '</a></p>';
 
-		if ( ! $site ) {
+		if ( $unavailable || ! $site ) {
 			echo '<h2 id="adbd-site-detail-heading">' . esc_html__( 'Site Detail', 'alynt-drime-backups-dashboard' ) . '</h2>';
-			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'No dashboard site record was found. Return to Sites and choose an existing record.', 'alynt-drime-backups-dashboard' ) . '</p></div></section>';
+			$message = $unavailable
+				? __( 'The dashboard could not read this site record. Reload this page to try again.', 'alynt-drime-backups-dashboard' )
+				: __( 'No dashboard site record was found. Return to Sites and choose an existing record.', 'alynt-drime-backups-dashboard' );
+			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html( $message ) . '</p></div></section>';
 			return;
 		}
 
+		$snapshot       = $this->snapshots->latest_for_site( $site_id );
 		$status         = $this->classifier->classify( $site, $snapshot );
 		$endpoint       = rtrim( isset( $site['expected_origin'] ) ? (string) $site['expected_origin'] : '', '/' ) . '/wp-json/alynt-drime-backups-uploader/v1/status';
 		$history        = $this->snapshots->recent_for_site( $site_id, 10 );
