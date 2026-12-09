@@ -2954,6 +2954,10 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
+#: includes/admin/traits/trait-admin-page-shell.php:35
+msgid "This field is no longer available. Refresh the page and try again."
+msgstr ""
+
 #: includes/admin/traits/trait-admin-page-shell.php:41
 msgid "Read-only dashboard. This page shows what paired client sites report about their own backup uploads. It cannot create, restore, delete, or clean up backups, and it cannot change client-site settings, credentials, or Drime data. Its actions are limited to polling the fixed status endpoint and managing this dashboard's local records."
 msgstr ""
@@ -3042,16 +3046,6 @@ msgstr ""
 
 #: includes/admin/traits/trait-admin-page-site-detail-local-record-panels.php:89
 msgid "Retained snapshots"
-msgstr ""
-
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:91
-#: includes/admin/traits/trait-admin-page-site-detail-local-record-panels.php:90
-msgid "Retained action history rows"
-msgstr ""
-
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:92
-#: includes/admin/traits/trait-admin-page-site-detail-local-record-panels.php:91
-msgid "Non-terminal action rows"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-site-detail-local-removal-preview.php:34
@@ -3672,6 +3666,11 @@ msgstr ""
 msgid "The dashboard could not store the remote action request."
 msgstr ""
 
+#: includes/class-plugin.php:112
+#: includes/class-storage.php:268
+msgid "The dashboard could not finish its storage update. Please retry activation or contact support. Dashboard operations are paused until the update succeeds."
+msgstr ""
+
 #: includes/class-plugin.php:149
 #: includes/traits/trait-remote-action-repository-summary.php:121
 msgid "The dashboard could not clean up old remote action records."
@@ -3733,8 +3732,4 @@ msgstr ""
 
 #: includes/admin/traits/trait-admin-page-local-actions.php:246
 msgid "The monitoring policy could not be saved safely. Refresh the page and check the current policy before trying again."
-msgstr ""
-
-#: includes/class-source-policy-save-contract.php:217
-msgid "The monitoring policy could not be saved safely."
 msgstr ""
