@@ -1,5 +1,69 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.80 snapshot-availability rollout — 2026-12-09
+
+The [published v0.1.80 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.80)
+resolves to `bbd2018223aa9a39ad7b7251f11a20fba5859ba5` on
+`release/0.1.80-snapshot-availability`. The two-renderer backport `7a64458`
+starts from released v0.1.79, not development `master`. The Sites list and
+Site Detail show an unavailable notice for unreadable stored summaries while
+preserving genuine zero counts. The candidate adds the matching translation
+entry and release metadata without changing schema, policy saves, polling,
+or schedule settings.
+
+- [Ordinary CI 48040686212](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48040686212)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 48070715494](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48070715494)
+  pinned that source and v0.1.79 and verified the populated upgrade, fresh
+  activation, deactivation, default uninstall, data preservation, and cleanup.
+  That is source lifecycle evidence, not packaged-updater or production proof.
+- [Build Release 48110855594](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48110855594)
+  generated the 150-file GitHub runtime ZIP at the tagged commit, SHA-256
+  `8323fb253638a01e624fe21963302b9e6e0f2a5fa5ef7224d60266451faf35aa`.
+  The generated archive matched the inspected local ZIP file for file.
+- One disposable Windows loopback run (WordPress 7.1.5, PHP 8.2.29, MariaDB
+  10.11.18, Alynt Plugin Updater 1.1.5) discovered the update from active
+  v0.1.79 and installed the exact published ZIP through WordPress. All 150
+  installed files matched, Dashboard stayed active at v0.1.80, and schema 8,
+  three seeded rows, four options including the source policy, three scheduled
+  events, and the active plugin list were preserved. Fixture, ports, and
+  processes were verified cleaned up. This is not Linux/FPM or production proof.
+- The approved `control-sitesmanage` live-only deployment finished at
+  `2026-12-09 16:07:52 UTC` after the user confirmed a fresh restorable
+  files-and-database backup. The active v0.1.79/schema 8 baseline matched the
+  previous ZIP. Only Dashboard was replaced via private SCP staging and
+  WP-CLI. v0.1.80 stayed active, all 150 installed files matched, and owned
+  staging was removed. Schema, source policy, active plugin list, and daily
+  cleanup schedule were unchanged.
+- Read-only verification at `2026-12-09 16:12:59 UTC` confirmed the natural
+  poll advanced from `16:08:19 UTC` to `16:23:19 UTC` at its existing
+  900-second interval. Ten fresh snapshots across ten sites included all
+  seven identified as due before deployment. Health was unchanged: 13
+  Working, 1 Needs Attention, and no consecutive failures. No poll was forced,
+  no production test write was made, and no rollback or restore was performed.
+  No authenticated browser smoke test was run.
+
+### Snapshot-availability reconciliation with development
+
+At development `203f6b5d5d2abf47fce443520d61c9bff0dc2680`, the original
+rendering fix `3d748b37a019e9337df26eda45c74f5981c1ce79` is already in
+history. Both renderer blobs exactly match v0.1.80 after mapping the
+release's `includes/traits/` to development's `includes/admin/traits/`.
+Development loads both moved traits; there is no missing runtime fix to port.
+`tests/AdminPageSnapshotAvailabilityTest.php` on both branches exercises
+the real decoder and both renderers with five unreadable inputs and genuine
+zeroes in raw and pre-decoded input. Development loops over the cases; the
+release names the ten unreadable cases and adds an explicit no-zero-queue
+assertion for each view. Development retains the translated source calls but
+its POT does not yet include the unavailable-summary message.
+
+**Next repository milestone:** Close the development-only evidence gaps:
+add the missing explicit Site Detail negative queue assertion and reconcile
+the POT message and its two moved source references. Keep runtime code
+unchanged and verify the focused render, translation extraction, and exact-head
+CI. Do not copy release metadata, merge the release branch, or repeat the
+historical qualification or rollout as part of that slice.
+
 ## Conditional-save delivery reset: application path and disposable FPM acceptance
 
 The approved development path replaces the whole-map writer with one conditional
@@ -59,7 +123,7 @@ and 14 fresh snapshots across 14 sites. The pre-existing 13 Working /
 Staging was removed. No poll was forced, and neither an authenticated browser
 check nor a conditional policy write was performed on the live site.
 
-### Development reconciliation and next milestone
+### Development reconciliation
 
 Source comparison against development `7425f103863f35a92d7b3ebd2641d0dc4fc9a983`
 found no missing conditional-save runtime fix. The admin handler, revision
@@ -76,18 +140,12 @@ or reopen dormant graph, PPA, definition, snapshot batching or admin asset
 work. Both test shims read the public error map for code/message; their
 different test-only error-data and hook behavior is not a runtime fix.
 
-**Next milestone: Development application-entry regression parity (test-only).**
-Add the missing focused regression through the normal application factory
-and guarded entry on `master`, using recording in-memory collaborators. Prove
-that capability, nonce, malformed revision and record mismatch prevent
-delegation; that the valid view returns the revision and the valid save passes
-it to the owner unchanged; and that conflict remains a sanitized refusal. Carry over only
-uncovered literal hook-framing, callback-order and cap edges against the
-application writer's default fingerprint. Reuse existing stored-map, planner,
-handler, schema and refusal tests instead of duplicating them. No production
-PHP, runtime wiring, native/FPM rerun, site operation or change to frozen PPA
-and definition work. Future qualification, packaging and deployment remain
-separately gated.
+Development application-entry regression parity was completed test-only in
+`4f6587d` and `203f6b5`: the normal application factory and guarded entry use
+recording in-memory collaborators, and the default hook-fingerprint assertions
+live in a separate focused class. Those commits did not change production PHP
+or rerun native/FPM qualification. Future qualification, packaging, and
+deployment remain separately gated.
 
 ## Read-only admission audit passed; genuine qualification still gated — 2026-12-01
 
