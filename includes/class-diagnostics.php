@@ -84,26 +84,61 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics {
 	 * @return array<string,mixed>
 	 */
 	public function collect() {
-		$sites                       = $this->sites->all();
-		$site_ids                    = $this->site_ids( $sites );
-		$snapshots                   = $this->snapshots->latest_by_site_ids( $site_ids );
-		$now                         = time();
-		$scheduler                   = $this->scheduler_diagnostics( $now );
-		$counts                      = $this->count_diagnostics( $sites, $snapshots, $now );
-		$counts['attention_history'] = $this->attention_history_diagnostics( $sites );
-		$summaries                   = array(
-			'attention_history' => $this->attention_history_summary_code( $counts['attention_history'] ),
+		$inputs    = $this->diagnostic_site_inputs();
+		$now       = time();
+		$scheduler = $this->scheduler_diagnostics( $now );
+		$site_data = $this->site_diagnostics( $inputs, $now, 8 );
+		$logging   = $this->logging_diagnostics();
+
+		return array( 'scheduler' => $scheduler ) + $site_data + array(
+			'logging' => $logging,
+			'support' => $this->support_summary_from_diagnostics( $scheduler, $site_data, $logging, $now, $this->remote_actions->support_summary() ),
 		);
-		$recent                      = $this->recent_poll_outcomes( $sites );
-		$logging                     = $this->logging_diagnostics();
+	}
+
+	/**
+	 * Reads diagnostic inputs, or uses those supplied explicitly by the caller.
+	 *
+	 * @param array<int,array<string,mixed>>|null $sites Sites.
+	 * @param array<int,array<string,mixed>>|null $snapshots Snapshots keyed by site ID.
+	 * @return array<string,array>|null Null only when the owned site-list read failed.
+	 */
+	private function diagnostic_site_inputs( $sites = null, $snapshots = null ) {
+		if ( null === $sites ) {
+			$sites = $this->sites->all();
+			if ( $this->sites->last_list_read_failed() ) {
+				return null;
+			}
+			$snapshots = $this->snapshots->latest_by_site_ids( $this->site_ids( $sites ) );
+		}
 
 		return array(
-			'scheduler' => $scheduler,
+			'sites'     => is_array( $sites ) ? $sites : array(),
+			'snapshots' => is_array( $snapshots ) ? $snapshots : array(),
+		);
+	}
+
+	/**
+	 * Builds measurements only when the site inputs are available.
+	 *
+	 * @param array<string,array>|null $inputs Site and snapshot inputs.
+	 * @param int                      $now Current Unix timestamp.
+	 * @param int                      $recent_limit Maximum number of recent outcomes.
+	 * @return array<string,mixed>
+	 */
+	private function site_diagnostics( $inputs, $now, $recent_limit ) {
+		if ( null === $inputs ) {
+			return array( 'site_data_available' => false );
+		}
+
+		$sites                       = $inputs['sites'];
+		$counts                      = $this->count_diagnostics( $sites, $inputs['snapshots'], $now );
+		$counts['attention_history'] = $this->attention_history_diagnostics( $sites );
+
+		return array(
 			'counts'    => $counts,
-			'summaries' => $summaries,
-			'recent'    => $recent,
-			'logging'   => $logging,
-			'support'   => $this->support_summary_from_diagnostics( $scheduler, $counts, $recent, $logging, $now, $this->remote_actions->support_summary(), $summaries ),
+			'summaries' => array( 'attention_history' => $this->attention_history_summary_code( $counts['attention_history'] ) ),
+			'recent'    => $this->recent_poll_outcomes( $sites, $recent_limit ),
 		);
 	}
 

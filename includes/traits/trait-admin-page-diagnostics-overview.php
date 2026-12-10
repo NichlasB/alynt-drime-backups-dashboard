@@ -24,17 +24,12 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 	 * @return void
 	 */
 	private function render_diagnostics_shell() {
-		$diagnostics       = $this->diagnostics->collect();
-		$scheduler         = isset( $diagnostics['scheduler'] ) && is_array( $diagnostics['scheduler'] ) ? $diagnostics['scheduler'] : array();
-		$counts            = isset( $diagnostics['counts'] ) && is_array( $diagnostics['counts'] ) ? $diagnostics['counts'] : array();
-		$recent            = isset( $diagnostics['recent'] ) && is_array( $diagnostics['recent'] ) ? $diagnostics['recent'] : array();
-		$logging           = isset( $diagnostics['logging'] ) && is_array( $diagnostics['logging'] ) ? $diagnostics['logging'] : array();
-		$support           = isset( $diagnostics['support'] ) && is_array( $diagnostics['support'] ) ? $diagnostics['support'] : array();
-		$states            = isset( $counts['record_states'] ) && is_array( $counts['record_states'] ) ? $counts['record_states'] : array();
-		$attention_history = isset( $counts['attention_history'] ) && is_array( $counts['attention_history'] ) ? $counts['attention_history'] : array();
-		$restore_readiness = isset( $counts['restore_readiness'] ) && is_array( $counts['restore_readiness'] ) ? $counts['restore_readiness'] : array();
-		$local_removal     = isset( $counts['local_removal'] ) && is_array( $counts['local_removal'] ) ? $counts['local_removal'] : array();
-		$summaries         = isset( $diagnostics['summaries'] ) && is_array( $diagnostics['summaries'] ) ? $diagnostics['summaries'] : array();
+		$diagnostics    = $this->diagnostics->collect();
+		$scheduler      = isset( $diagnostics['scheduler'] ) && is_array( $diagnostics['scheduler'] ) ? $diagnostics['scheduler'] : array();
+		$logging        = isset( $diagnostics['logging'] ) && is_array( $diagnostics['logging'] ) ? $diagnostics['logging'] : array();
+		$support        = isset( $diagnostics['support'] ) && is_array( $diagnostics['support'] ) ? $diagnostics['support'] : array();
+		$counts         = isset( $diagnostics['counts'] ) && is_array( $diagnostics['counts'] ) ? $diagnostics['counts'] : array();
+		$site_available = false !== ( $diagnostics['site_data_available'] ?? true );
 
 		echo '<section aria-labelledby="adbd-diagnostics-heading">';
 		echo '<h2 id="adbd-diagnostics-heading">' . esc_html__( 'Diagnostics', 'alynt-drime-backups-dashboard' ) . '</h2>';
@@ -65,6 +60,31 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 		$this->render_detail_row( __( 'Cleanup batch size', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $scheduler, 'cleanup_batch_size' ) );
 		echo '</tbody></table></div>';
 
+		if ( $site_available ) {
+			$this->render_diagnostics_site_polling_panel( $counts );
+		}
+		echo '</div>';
+
+		if ( $site_available ) {
+			$this->render_diagnostics_site_evidence( $diagnostics, $counts );
+		} else {
+			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The dashboard could not read its site records. Refresh Diagnostics to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+		}
+
+		$this->render_event_log_diagnostics( $logging );
+		$this->render_support_copy_output( $support );
+		echo '</section>';
+	}
+
+	/**
+	 * Renders the polling counts panel for a successful site-list read.
+	 *
+	 * @param array<string,mixed> $counts Site counts.
+	 * @return void
+	 */
+	private function render_diagnostics_site_polling_panel( array $counts ) {
+		$states = isset( $counts['record_states'] ) && is_array( $counts['record_states'] ) ? $counts['record_states'] : array();
+
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Site Polling Summary', 'alynt-drime-backups-dashboard' ) . '</h3>';
 		echo '<table class="widefat striped adbd-detail-table" aria-label="' . esc_attr__( 'Site polling summary diagnostics', 'alynt-drime-backups-dashboard' ) . '"><tbody>';
 		$this->render_detail_row( __( 'Total dashboard records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $counts, 'total_sites' ) );
@@ -80,7 +100,22 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 		$this->render_detail_row( __( 'Archived local records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $states, 'archived' ) );
 		$this->render_detail_row( __( 'Other or unknown enrollment records', 'alynt-drime-backups-dashboard' ), (string) ( $this->diagnostic_int( $states, 'other' ) + $this->diagnostic_int( $states, 'unknown' ) ) );
 		$this->render_detail_row( __( 'Sites with recorded failures', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $counts, 'with_failures' ) );
-		echo '</tbody></table></div></div>';
+		echo '</tbody></table></div>';
+	}
+
+	/**
+	 * Renders the remaining site-derived evidence for a successful read.
+	 *
+	 * @param array<string,mixed> $diagnostics Diagnostics payload.
+	 * @param array<string,mixed> $counts Site counts.
+	 * @return void
+	 */
+	private function render_diagnostics_site_evidence( array $diagnostics, array $counts ) {
+		$recent            = isset( $diagnostics['recent'] ) && is_array( $diagnostics['recent'] ) ? $diagnostics['recent'] : array();
+		$summaries         = isset( $diagnostics['summaries'] ) && is_array( $diagnostics['summaries'] ) ? $diagnostics['summaries'] : array();
+		$attention_history = isset( $counts['attention_history'] ) && is_array( $counts['attention_history'] ) ? $counts['attention_history'] : array();
+		$restore_readiness = isset( $counts['restore_readiness'] ) && is_array( $counts['restore_readiness'] ) ? $counts['restore_readiness'] : array();
+		$local_removal     = isset( $counts['local_removal'] ) && is_array( $counts['local_removal'] ) ? $counts['local_removal'] : array();
 
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Local Removal Readiness', 'alynt-drime-backups-dashboard' ) . '</h3>';
 		echo '<table class="widefat striped adbd-detail-table" aria-label="' . esc_attr__( 'Local removal readiness diagnostics', 'alynt-drime-backups-dashboard' ) . '"><tbody>';
@@ -122,8 +157,5 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 
 		$this->render_status_count_table( isset( $counts['statuses'] ) && is_array( $counts['statuses'] ) ? $counts['statuses'] : array() );
 		$this->render_recent_poll_outcomes( $recent );
-		$this->render_event_log_diagnostics( $logging );
-		$this->render_support_copy_output( $support );
-		echo '</section>';
 	}
 }
