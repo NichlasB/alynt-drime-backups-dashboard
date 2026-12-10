@@ -27,8 +27,11 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics_Support_Test_Harness {
 				'retention_days'        => 30,
 				'global_lock_active'    => false,
 			),
-			array(),
-			array(),
+			array(
+				'counts'    => array(),
+				'summaries' => array(),
+				'recent'    => array(),
+			),
 			array(
 				'settings' => array(),
 				'summary'  => array(),
