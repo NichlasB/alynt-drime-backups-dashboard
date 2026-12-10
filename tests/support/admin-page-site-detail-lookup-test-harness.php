@@ -7,6 +7,7 @@
 
 final class Alynt_Drime_Backups_Dashboard_Site_Detail_Lookup_Test_Harness {
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail;
+	use Alynt_Drime_Backups_Dashboard_Admin_Page_Status_History_Detail_Helpers;
 
 	const MENU_SLUG = 'alynt-drime-backups-dashboard';
 	private $sites;
@@ -60,7 +61,6 @@ final class Alynt_Drime_Backups_Dashboard_Site_Detail_Lookup_Test_Harness {
 			'render_request_backup_now_panel', 'render_schedule_management_panel',
 			'render_cleanup_preview_panel', 'render_restore_readiness_panel',
 			'render_source_policy_panel', 'render_latest_snapshot_summary',
-			'render_attention_recovery_history', 'render_recent_history',
 			'render_archive_record_panel', 'render_retained_record_removal_preview_panel',
 			'render_revoked_record_guidance',
 		);

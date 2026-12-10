@@ -17,6 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	/**
+	 * Captured failure of this repository's most recent recent_for_site() read.
+	 *
+	 * @var bool
+	 */
+	private $last_recent_history_read_failed = false;
+
+	/**
 	 * Gets the highest-ID snapshot, matching fleet reads and retention protection.
 	 *
 	 * @since 0.1.0
@@ -89,6 +96,15 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	}
 
 	/**
+	 * Returns the last single-site history read outcome, independent of later wpdb queries.
+	 *
+	 * @return bool Whether recent_for_site() failed; no SQL details are exposed.
+	 */
+	public function last_recent_history_read_failed() {
+		return $this->last_recent_history_read_failed;
+	}
+
+	/**
 	 * Gets a bounded recent snapshot history for one site.
 	 *
 	 * @since 0.1.0
@@ -99,6 +115,8 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	 */
 	public function recent_for_site( $site_id, $limit = 10 ) {
 		global $wpdb;
+
+		$this->last_recent_history_read_failed = false;
 
 		$site_id = absint( $site_id );
 		$limit   = max( 1, min( 50, (int) $limit ) );
@@ -121,6 +139,7 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 			ARRAY_A
 		);
 
+		$this->last_recent_history_read_failed = ! is_array( $rows ) || ! empty( $wpdb->last_error );
 		return is_array( $rows ) ? $rows : array();
 	}
 

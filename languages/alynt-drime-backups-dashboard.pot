@@ -685,7 +685,7 @@ msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:136
 #: includes/traits/trait-admin-page-diagnostics-event-log.php:73
-#: includes/traits/trait-admin-page-site-detail.php:116
+#: includes/traits/trait-admin-page-site-detail.php:121
 msgid "Cancel"
 msgstr ""
 
@@ -1549,7 +1549,7 @@ msgid "Poll schedule state"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-overview.php:46
-#: includes/traits/trait-admin-page-site-detail.php:85
+#: includes/traits/trait-admin-page-site-detail.php:86
 msgid "Next scheduled poll"
 msgstr ""
 
@@ -2063,7 +2063,7 @@ msgid "Failures"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-tables.php:69
-#: includes/traits/trait-admin-page-site-detail.php:87
+#: includes/traits/trait-admin-page-site-detail.php:88
 msgid "Last safe error"
 msgstr ""
 
@@ -3109,97 +3109,101 @@ msgid "No dashboard site record was found. Return to Sites and choose an existin
 msgstr ""
 
 #. translators: %s: uploader plugin version.
-#: includes/traits/trait-admin-page-site-detail.php:65
+#: includes/traits/trait-admin-page-site-detail.php:66
 #, php-format
 msgid "Uploader %s"
 msgstr ""
 
 #. translators: %s: uploader plugin version.
-#: includes/traits/trait-admin-page-site-detail.php:65
+#: includes/traits/trait-admin-page-site-detail.php:66
 msgid "Uploader version unknown"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:72
+#: includes/traits/trait-admin-page-site-detail.php:73
 msgid "A manual check reads the same fixed endpoint used by scheduled polling and cannot change a backup."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:75
+#: includes/traits/trait-admin-page-site-detail.php:76
 msgid "Enrollment and Identity"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:76
+#: includes/traits/trait-admin-page-site-detail.php:77
 msgid "Enrollment state"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:77
+#: includes/traits/trait-admin-page-site-detail.php:78
 msgid "Expected origin"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:78
+#: includes/traits/trait-admin-page-site-detail.php:79
 msgid "Fixed status endpoint"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:79
+#: includes/traits/trait-admin-page-site-detail.php:80
 msgid "Status schema"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:81
+#: includes/traits/trait-admin-page-site-detail.php:82
 msgid "Polling and Credential State"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:82
+#: includes/traits/trait-admin-page-site-detail.php:83
 msgid "Credential state"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:83
+#: includes/traits/trait-admin-page-site-detail.php:84
 msgid "Last report received"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:84
+#: includes/traits/trait-admin-page-site-detail.php:85
 msgid "Last poll attempt"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:86
+#: includes/traits/trait-admin-page-site-detail.php:87
 msgid "Consecutive failures"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:103
+#: includes/traits/trait-admin-page-site-detail.php:99
+msgid "The dashboard could not read this site’s snapshot history. Reload this page to try again."
+msgstr ""
+
+#: includes/traits/trait-admin-page-site-detail.php:108
 msgid "Credential and Privacy Boundary"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:103
+#: includes/traits/trait-admin-page-site-detail.php:108
 msgid "Before enrollment, only a verifier for the display-once pairing token is stored. After enrollment, encrypted per-site polling credential material is stored, but its plaintext is never displayed."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:103
+#: includes/traits/trait-admin-page-site-detail.php:108
 msgid "This screen never shows pairing tokens, polling secrets, authorization headers, raw response bodies, filesystem paths, SQL, cookies, nonces, salts, or Drime credentials."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:106
+#: includes/traits/trait-admin-page-site-detail.php:111
 msgid "Revoke Local Dashboard Record"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:106
+#: includes/traits/trait-admin-page-site-detail.php:111
 msgid "Revocation marks this local record revoked, clears its pairing and polling credential fields and next-poll state, and stops future polling. Existing snapshots remain under the normal 30-day retention cleanup. It does not contact the client site or Drime."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:109
+#: includes/traits/trait-admin-page-site-detail.php:114
 msgid "Confirm local revocation."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:109
+#: includes/traits/trait-admin-page-site-detail.php:114
 msgid "This local credential state cannot be recovered; pairing again requires a new token and client opt-in."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:115
+#: includes/traits/trait-admin-page-site-detail.php:120
 msgid "Revoking…"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:115
+#: includes/traits/trait-admin-page-site-detail.php:120
 msgid "Confirm Local Revocation"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:121
+#: includes/traits/trait-admin-page-site-detail.php:126
 msgid "Review Local Revocation"
 msgstr ""
 
