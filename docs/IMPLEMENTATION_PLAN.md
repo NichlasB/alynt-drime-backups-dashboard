@@ -1,5 +1,66 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.82 Diagnostics availability rollout — 2026-12-10
+
+The [published v0.1.82 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.82)
+resolves to `bc37a4e37fdffebee63f1e1c4e9c9544c20937a7` on
+`release/0.1.82-diagnostics-availability`, based on released v0.1.81. A
+failed site-list read now shows an accessible retry notice instead of
+fabricating zero counts or empty history. Support Copy sets
+`site_data_available: false` and omits unavailable site-derived counts,
+summaries, and history. Scheduler, retention, logging, and action aggregates
+remain available; successful reads keep their existing output.
+
+- [Ordinary CI 48560129521](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48560129521)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 48561978030](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48561978030)
+  passed on the test-only branch pinned to the exact candidate and v0.1.81,
+  covering populated upgrade, fresh activation, deactivation, default
+  uninstall, data preservation, and cleanup. This is source lifecycle evidence,
+  not packaged-updater or live-site acceptance.
+- [Build Release 48566599939](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48566599939)
+  generated the 150-file GitHub runtime ZIP at the tag, SHA-256
+  `1249383e7c4eb284a422f3922482335adcf873e47a7fd48185f8872d4743dfea`.
+  The downloaded ZIP matched the separately inspected local ZIP file for file.
+- The disposable Windows loopback updater proof (WordPress 7.1.5, PHP 8.2.29,
+  MariaDB 10.11.18, Alynt Plugin Updater 1.1.5) discovered v0.1.82 from v0.1.81
+  and installed the exact published ZIP in one native upgrade request. The
+  download digest and all 150 installed files matched. Dashboard stayed active
+  at v0.1.82, and schema 8, the seeded site, snapshot, and action rows, source
+  policy, Diagnostics settings, active plugins, and three scheduled events
+  were preserved. Fixture, processes, and listeners were removed. This is
+  updater-path evidence, not Linux/FPM or production proof.
+- The approved `control-sitesmanage` deployment finished at `15:02:38 UTC`
+  after fresh backup confirmation and verification of active v0.1.81, schema 8,
+  and all 150 baseline files. The staged ZIP matched the published digest.
+  Only Dashboard was replaced. Active v0.1.82 and all 150 installed files
+  matched; schema, active plugins, policies, Diagnostics settings, and
+  schedules were unchanged, and owned staging was removed.
+- Read-only verification at `15:15:45 UTC` confirmed the late natural poll
+  advanced from `15:08:19 UTC` to `15:23:19 UTC` with the 900-second interval
+  unchanged. Fourteen fresh snapshots covered all 13 sites due at the original
+  window and one additional site. Health remained 13 Working, 1 Needs Attention,
+  and zero with consecutive failures. No poll was forced, and no schedule
+  change, production test write, rollback, restore, or authenticated browser
+  smoke test was performed.
+
+### Diagnostics availability reconciliation with development
+
+At development `f38cdb5ab3135243ba03fa11a2f77eb0533955b6`, the Diagnostics
+service, overview renderer, and Support Copy trait match v0.1.82 byte for
+byte after mapping their moved paths. The plugin loader uses the development
+paths. The Support Copy test harness also matches. The focused regression
+still tests failed, genuine-empty, and recovered reads; omission of unavailable
+measurements; the accessible retry notice; and non-disclosure of private SQL
+errors. Its only difference is the assertion that a failed read must not call
+the applicable history method (`recent_by_site_ids` on development versus
+`recent_for_site` on the release branch).
+
+Both POTs contain a single retry message referencing the correct renderer.
+Development has all 840 released message identities plus two development-only
+entries; neither catalog has duplicate identities. No runtime, test, or
+translation changes need porting.
+
 ## Dashboard v0.1.81 Site Detail lookup rollout — 2026-12-10
 
 The [published v0.1.81 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.81)
