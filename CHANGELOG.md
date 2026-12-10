@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show a retry notice when Diagnostics cannot read the site list. Mark site counts and history unavailable in Support Copy while keeping scheduler, retention, and logging evidence visible.
+
+## 0.1.81 - 2026-12-10
+
+### Fixed
+
 - Show a retry message instead of treating a failed Site Detail lookup as a missing record. Do not display action controls after a failed read.
 
 ## 0.1.80 - 2026-12-08

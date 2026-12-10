@@ -4,7 +4,7 @@ Tags: backups, monitoring, dashboard
 Requires at least: 6.0
 Tested up to: 6.0
 Requires PHP: 7.4
-Stable tag: 0.1.81
+Stable tag: 0.1.82
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Read-only central monitoring dashboard for Alynt Drime backup uploader sites.
 == Description ==
 
 Alynt Drime Backups Dashboard is planned as a read-only central status dashboard for client sites running Alynt Drime Backups Uploader.
+
+Version 0.1.82 shows a retry notice in Diagnostics when the site list cannot be read. Support Copy marks site data unavailable instead of reporting zero counts or empty history. Scheduler, retention, and logging evidence remain available.
 
 Version 0.1.81 distinguishes a temporary Site Detail record read failure from a missing site record. It shows a retry message and hides action controls while the record cannot be read.
 
@@ -91,6 +93,10 @@ No, not by default. Standard uninstall clears dashboard scheduler and transient 
 See `docs/IMPLEMENTATION_PLAN.md` for the implementation sequence, `docs/PROTOCOL_V1.md` for the read-only dashboard/uploader contract, `docs/THREAT_MODEL_V1.md` for the security model, `docs/SETTINGS.md` for stored options, and `docs/HOOKS.md` for hook ownership.
 
 == Changelog ==
+
+= 0.1.82 =
+
+* Show a retry notice when Diagnostics cannot read the site list. Mark site counts and history unavailable in Support Copy while keeping scheduler, retention, and logging evidence visible.
 
 = 0.1.81 =
 
