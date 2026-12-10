@@ -46,13 +46,14 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 			return;
 		}
 
-		$snapshot       = $this->snapshots->latest_for_site( $site_id );
-		$status         = $this->classifier->classify( $site, $snapshot );
-		$endpoint       = rtrim( isset( $site['expected_origin'] ) ? (string) $site['expected_origin'] : '', '/' ) . '/wp-json/alynt-drime-backups-uploader/v1/status';
-		$history        = $this->snapshots->recent_for_site( $site_id, 10 );
-		$action_history = $this->remote_actions->recent_for_site( $site_id, 10 );
-		$confirm_revoke = isset( $_GET['confirm_revoke'] ) && '1' === sanitize_key( wp_unslash( $_GET['confirm_revoke'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only presentation state.
-		$detail_url     = add_query_arg(
+		$snapshot            = $this->snapshots->latest_for_site( $site_id );
+		$status              = $this->classifier->classify( $site, $snapshot );
+		$endpoint            = rtrim( isset( $site['expected_origin'] ) ? (string) $site['expected_origin'] : '', '/' ) . '/wp-json/alynt-drime-backups-uploader/v1/status';
+		$history             = $this->snapshots->recent_for_site( $site_id, 10 );
+		$history_unavailable = $this->snapshots->last_recent_history_read_failed();
+		$action_history      = $this->remote_actions->recent_for_site( $site_id, 10 );
+		$confirm_revoke      = isset( $_GET['confirm_revoke'] ) && '1' === sanitize_key( wp_unslash( $_GET['confirm_revoke'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only presentation state.
+		$detail_url          = add_query_arg(
 			array(
 				'page'    => self::MENU_SLUG,
 				'tab'     => 'site',
@@ -94,8 +95,12 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 		$this->render_restore_readiness_panel( $snapshot );
 		$this->render_source_policy_panel( $site, $snapshot, ! is_wp_error( $result ) );
 		$this->render_latest_snapshot_summary( $snapshot, $site );
-		$this->render_attention_recovery_history( $history );
-		$this->render_recent_history( $history );
+		if ( $history_unavailable ) {
+			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The dashboard could not read this site’s snapshot history. Reload this page to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+		} else {
+			$this->render_attention_recovery_history( $history );
+			$this->render_recent_history( $history );
+		}
 		$this->render_archive_record_panel( $site, $site_id );
 		$this->render_retained_record_removal_preview_panel( $site, $site_id );
 		$this->render_revoked_record_guidance( $site );
