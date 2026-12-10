@@ -1684,11 +1684,13 @@ msgstr ""
 msgid "Retained snapshot rows"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:88
+#: includes/traits/trait-admin-page-diagnostics-overview.php:91
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:90
 msgid "Retained action history rows"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:89
+#: includes/traits/trait-admin-page-diagnostics-overview.php:92
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:91
 msgid "Non-terminal action rows"
 msgstr ""
 
@@ -3036,14 +3038,6 @@ msgstr ""
 
 #: includes/traits/trait-admin-page-site-detail-local-record-panels.php:89
 msgid "Retained snapshots"
-msgstr ""
-
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:90
-msgid "Retained action history rows"
-msgstr ""
-
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:91
-msgid "Non-terminal action rows"
 msgstr ""
 
 #: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:34
