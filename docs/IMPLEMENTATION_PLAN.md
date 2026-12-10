@@ -1,5 +1,66 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.81 Site Detail lookup rollout — 2026-12-10
+
+The [published v0.1.81 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.81)
+resolves to `755179db45f23ea1bd513b7838808bb67737eb4a` on
+`release/0.1.81-site-detail-lookup`, based on released v0.1.80. Site Detail
+shows a retry notice when its local record lookup fails and keeps the
+not-found notice for a successful lookup with no record. Neither case
+renders site controls. The query contract, schema, and action guards are
+unchanged.
+
+- [Ordinary CI 48448262051](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48448262051)
+  passed at the tagged commit: 642 PHP tests and 2,671 assertions on each
+  of PHP 7.4 and 8.3, and 13 Node unit tests with no skips per job. The
+  separate [lifecycle run 48442705860](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48442705860)
+  exercised the populated v0.1.80 source upgrade, fresh activation,
+  deactivation, default uninstall, data preservation, and cleanup at
+  `4df28d3b2ba46f79b3ec4382e28c76dc69baffff`. Only the POT changed between
+  that tested source and the tag. This is scoped lifecycle evidence from
+  the earlier commit, not a new lifecycle run on the tag.
+- [Build Release 48540759992](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48540759992)
+  generated the 150-file GitHub runtime ZIP at the tag, SHA-256
+  `5724c6fae4356fdce48f3bfc293e16acec70742ab316b72622aefb61c3d6abf8`.
+  Its file manifest and contents matched the separately inspected local ZIP.
+- The disposable Windows loopback updater proof (WordPress 7.1.5, PHP 8.2.29,
+  MariaDB 10.11.18, Alynt Plugin Updater 1.1.5) discovered v0.1.81 from
+  v0.1.80 and installed the exact published ZIP through the real updater.
+  The ZIP digest and all 150 installed files matched. Dashboard stayed
+  active at v0.1.81; schema 8, three seeded rows, four options including
+  source policy, three scheduled events, and the active plugin list were
+  preserved. Owned fixture, processes, and ports were cleaned up. This is
+  updater-path evidence, not Linux/FPM or production proof.
+- The approved `control-sitesmanage` deployment finished at `13:10:29 UTC`
+  after backup confirmation and verification of active v0.1.80, schema 8,
+  and all 150 baseline files. Only Dashboard was replaced. Active v0.1.81
+  and all 150 installed files were verified, owned staging was removed, and
+  schema, source policy, active plugin list, and daily cleanup were unchanged.
+- Read-only verification at `13:11:29 UTC` confirmed that the natural poll
+  advanced from `13:08:19 UTC` to `13:23:19 UTC` at its existing 900-second
+  interval. All six sites due at preflight produced fresh snapshots after
+  replacement. Aggregate health was unchanged: 13 Working, 1 Needs Attention,
+  and zero with consecutive failures. No poll was forced, no schedule was
+  changed, and no production test write, rollback, restore, or authenticated
+  browser smoke test was performed.
+
+### Site Detail lookup reconciliation with development
+
+At development `6201bbed7539807ab637afddbbae0689b836ea3b`, the Site Detail
+renderer, repository read trait, focused lookup regression, and its test
+harness match v0.1.81 byte for byte after accounting for the move of the
+renderer to `includes/admin/traits/`. Development loads the moved renderer.
+The shared tests distinguish failed, missing, and readable records; verify
+the lookup failure flag is reset on the next read; and check that read errors
+do not leak private details or render action controls. No runtime fix or
+focused regression is missing from `master`.
+
+The retry notice references the renderer in each branch's layout. Both POT
+files have one entry each for “Retained action history rows” and “Non-terminal
+action rows,” with both current source references. Development contains all
+839 released message identities plus two development-only messages, with no
+duplicate identities. No release catalog or version metadata needs porting.
+
 ## Dashboard v0.1.80 snapshot-availability rollout — 2026-12-09
 
 The [published v0.1.80 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.80)
@@ -54,15 +115,13 @@ Development loads both moved traits; there is no missing runtime fix to port.
 the real decoder and both renderers with five unreadable inputs and genuine
 zeroes in raw and pre-decoded input. Development loops over the cases; the
 release names the ten unreadable cases and adds an explicit no-zero-queue
-assertion for each view. Development retains the translated source calls but
-its POT does not yet include the unavailable-summary message.
+assertion for each view. At that baseline, development retained the translated
+source calls but its POT lacked the unavailable-summary message.
 
-**Next repository milestone:** Close the development-only evidence gaps:
-add the missing explicit Site Detail negative queue assertion and reconcile
-the POT message and its two moved source references. Keep runtime code
-unchanged and verify the focused render, translation extraction, and exact-head
-CI. Do not copy release metadata, merge the release branch, or repeat the
-historical qualification or rollout as part of that slice.
+Development closed those gaps in `807cbb5`, adding the explicit Site Detail
+negative queue assertion and the POT message with both moved source references.
+The subsequent offline catalog reconciliation landed in `02ecf48`. Neither
+change altered the renderers.
 
 ## Conditional-save delivery reset: application path and disposable FPM acceptance
 
