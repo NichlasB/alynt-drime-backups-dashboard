@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show one reload notice in Site Detail when snapshot history cannot be read, instead of treating the failed read as empty history.
+
+## 0.1.82 - 2026-12-10
+
+### Fixed
+
 - Show a retry notice when Diagnostics cannot read the site list. Mark site counts and history unavailable in Support Copy while keeping scheduler, retention, and logging evidence visible.
 
 ## 0.1.81 - 2026-12-10
