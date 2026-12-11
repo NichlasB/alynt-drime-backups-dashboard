@@ -98,6 +98,7 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	/**
 	 * Returns the last single-site history read outcome, independent of later wpdb queries.
 	 *
+	 * @since 0.1.83
 	 * @return bool Whether recent_for_site() failed; no SQL details are exposed.
 	 */
 	public function last_recent_history_read_failed() {
