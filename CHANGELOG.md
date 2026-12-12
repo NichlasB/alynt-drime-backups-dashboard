@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show a reload notice when Site Detail cannot read Remote Action History, rather than reporting empty history or no matching results.
+
+## 0.1.83 - 2026-12-11
+
+### Fixed
+
 - Show one reload notice in Site Detail when snapshot history cannot be read, instead of treating the failed read as empty history.
 
 ## 0.1.82 - 2026-12-10
