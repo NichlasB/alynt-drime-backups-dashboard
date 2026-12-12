@@ -1,5 +1,72 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.83 Site Detail snapshot-history rollout — 2026-12-12
+
+The [published v0.1.83 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.83)
+resolves to `0cb65b9a7bc00a3dc5aea4f6a6d2add92880a1ee` on
+`release/0.1.83-snapshot-history-availability`, based on released v0.1.82.
+When Site Detail cannot read a site's snapshot history, one accessible
+reload notice replaces the two history panels. A genuine empty read or a
+successful read still renders normally. The query, chronology, limits,
+action guards, and schema did not change.
+
+- [Ordinary CI 48785754477](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48785754477)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 48780463429](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48780463429)
+  passed its 11 checks with owned cleanup on
+  `06e319ebe77bdadfefdf3c15429696a540e06272`, covering the populated
+  v0.1.82 source upgrade, fresh activation, deactivation, and default
+  uninstall. The only subsequent change was the `@since 0.1.83` DocBlock
+  line; there was no new lifecycle run on the tag.
+- [Build Release 48829968453](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/48829968453)
+  generated the 150-file GitHub runtime ZIP at the tag, SHA-256
+  `2951d9bf122d9e4ad7b1d281492d9f5f3fbfa9374ac9165f356db7b4ed8687b2`.
+  All 150 runtime files matched the inspected Desktop package byte for
+  byte. The automatic build succeeded without a manual upload or dispatch.
+- The one disposable Windows loopback updater run (WordPress 7.1.5,
+  PHP 8.2.29, MariaDB 10.11.18, Alynt Plugin Updater 1.1.5) discovered
+  v0.1.83 from active v0.1.82 and installed the exact published ZIP through
+  the native WordPress upgrade path. The download digest and all 150
+  installed files matched. Dashboard stayed active; schema 8, the seeded
+  site, snapshot, and action rows, source policy, Diagnostics settings,
+  active plugins, and three scheduled events were preserved. Fixture files,
+  processes, and listeners were removed. This is updater-path evidence,
+  not Linux/FPM or production proof.
+- The separately approved `control-sitesmanage` live-only deployment finished
+  at `00:22:33 CET`, after fresh backup confirmation and verification of
+  active v0.1.82, schema 8, and all 150 baseline files. The staged ZIP matched
+  the published digest. Only Dashboard was replaced. Active v0.1.83 and all
+  150 files matched; schema, active plugins, source policy, Diagnostics
+  settings, and schedule settings were unchanged. Local and remote staging
+  were removed.
+- Read-only observation at `00:27:12 CET` confirmed that the natural poll
+  advanced from `00:23:19 CET` to `00:38:19 CET` at the unchanged 900-second
+  interval. All 14 due sites produced fresh snapshots above the deployment
+  high-water mark. Health remained 13 Working, 1 Needs Attention, and zero
+  with consecutive failures. No poll was forced, and no schedule change,
+  production test write, rollback, restore, or authenticated browser smoke
+  test was performed.
+
+### Site Detail snapshot-history reconciliation with development
+
+At development `6b6ab0404613f564fe81a442b484082911332778`, the Site Detail
+renderer is byte-identical after mapping its move to
+`includes/admin/traits/trait-admin-page-site-detail.php`; the plugin loader
+uses that path. The repository's single-site history query, failure flag,
+accessor behavior, and returned rows match the release. The released
+`@since` line is documentation only, and the development-only batch history
+and count readers are separate from this path. No runtime fix is missing.
+
+The focused history-availability regression and both test support files
+match byte for byte. The regression covers genuine empty, populated,
+failed and recovered reads; omission of partial rows and private SQL error
+text; and independence from later reads. Four focused Site Detail test
+classes passed locally on development (14 tests, 166 assertions; isolated
+WordPress shims). The release POT has 841 message identities, all present
+in development's 843-message POT with no duplicates. The reload notice
+appears once in each catalog and points to its branch's actual renderer.
+No runtime, test, or translation changes were ported.
+
 ## Dashboard v0.1.82 Diagnostics availability rollout — 2026-12-10
 
 The [published v0.1.82 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.82)
