@@ -542,7 +542,7 @@ msgstr ""
 #: includes/traits/trait-admin-page-add-site.php:65
 #: includes/traits/trait-admin-page-diagnostics-event-log.php:53
 #: includes/traits/trait-admin-page-diagnostics-support-output.php:35
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:89
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:90
 msgid "Copying…"
 msgstr ""
 
@@ -551,12 +551,12 @@ msgid "Pairing token copied to the clipboard."
 msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:65
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:89
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:90
 msgid "The token could not be copied automatically. Select the field and copy it manually."
 msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:65
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:89
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:90
 msgid "Copy Token"
 msgstr ""
 
@@ -565,12 +565,12 @@ msgid "This token is single use and is not a Drime API token."
 msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:70
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:93
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:94
 msgid "Expires"
 msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:71
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:94
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:95
 msgid "Expected client origin"
 msgstr ""
 
@@ -675,7 +675,7 @@ msgid "It permits one client site to opt in to publishing its own redacted uploa
 msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:136
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:116
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:117
 msgid "Generating…"
 msgstr ""
 
@@ -685,7 +685,7 @@ msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:136
 #: includes/traits/trait-admin-page-diagnostics-event-log.php:73
-#: includes/traits/trait-admin-page-site-detail.php:121
+#: includes/traits/trait-admin-page-site-detail.php:124
 msgid "Cancel"
 msgstr ""
 
@@ -1157,12 +1157,12 @@ msgid "Cleanup apply is intentionally unavailable in this release. Preview resul
 msgstr ""
 
 #: includes/traits/trait-admin-page-cleanup-preview-helpers.php:41
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:38
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:39
 msgid "Capability reported"
 msgstr ""
 
 #: includes/traits/trait-admin-page-cleanup-preview-helpers.php:44
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:41
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:42
 msgid "Not available yet"
 msgstr ""
 
@@ -1423,7 +1423,7 @@ msgid "Actor"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-event-log.php:129
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:49
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:55
 msgid "Action"
 msgstr ""
 
@@ -1470,9 +1470,8 @@ msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-event-log.php:184
 #: includes/traits/trait-admin-page-remote-action-history-filters.php:138
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:119
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:34
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:62
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:35
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:63
 msgid "Request Backup Now"
 msgstr ""
 
@@ -1549,7 +1548,7 @@ msgid "Poll schedule state"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-overview.php:46
-#: includes/traits/trait-admin-page-site-detail.php:86
+#: includes/traits/trait-admin-page-site-detail.php:89
 msgid "Next scheduled poll"
 msgstr ""
 
@@ -2063,7 +2062,7 @@ msgid "Failures"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-tables.php:69
-#: includes/traits/trait-admin-page-site-detail.php:88
+#: includes/traits/trait-admin-page-site-detail.php:91
 msgid "Last safe error"
 msgstr ""
 
@@ -2282,40 +2281,44 @@ msgstr ""
 msgid "Timed out"
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:30
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:31
 msgid "Remote Action History"
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:33
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:34
+msgid "The dashboard could not read this site’s remote action history. Reload this page to try again."
+msgstr ""
+
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:39
 msgid "No V2 remote action requests are stored for this site yet."
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:43
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:49
 msgid "No remote action requests match the current filters."
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:47
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:53
 msgid "Recent V2 remote action requests for this site"
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:48
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:54
 msgid "Requested"
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:50
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:56
 msgid "Dashboard"
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:51
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:57
 msgid "Client report"
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:52
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:58
 msgid "Result"
 msgstr ""
 
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:53
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:84
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:59
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:90
 msgid "Details"
 msgstr ""
 
@@ -2328,7 +2331,7 @@ msgid "Awaiting client status"
 msgstr ""
 
 #. translators: 1: found count, 2: queued count, 3: already-known count, 4: attempted count, 5: failed count.
-#: includes/traits/trait-admin-page-remote-action-history-helpers.php:243
+#: includes/traits/trait-admin-page-remote-action-history-helpers.php:148
 #, php-format
 msgid "Found %1$d; Queued %2$d; Known %3$d; Attempts %4$d; Failed %5$d"
 msgstr ""
@@ -2452,99 +2455,99 @@ msgstr ""
 msgid "Confirm that Schedule Rollback Preview is non-mutating before sending this request."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:35
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:36
 msgid "V2.1 is designed as a signed request for the client uploader to scan for ready backup packages and upload eligible items using its own local settings. The dashboard still does not receive Drime credentials and does not create, restore, delete, or clean up backups."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:62
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:63
 msgid "Requesting…"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:63
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:64
 msgid "Sends one signed scan/upload-now intent. The client site may accept, reject, rate-limit, or report busy; no backup creation, restore, cleanup, settings, or credential action is requested."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:85
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:86
 msgid "V2 Action Opt-In Token — Shown Once"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:86
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:87
 msgid "Copy this token now and paste it into the paired client site. It lets that client explicitly opt in to the V2.1 scan/upload-now action using the public action key in the token. The dashboard stores the matching private key encrypted, but it does not store this token."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:87
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:88
 msgid "Action opt-in token"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:88
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:89
 msgid "V2 action opt-in token"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:89
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:90
 msgid "Action opt-in token copied to the clipboard."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:90
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:91
 msgid "This token is not a Drime token and does not grant restore, delete, cleanup, schedule, settings, or credential actions."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:95
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:96
 msgid "Allowed action"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:95
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:96
 msgid "Scan for ready backup packages and upload eligible items"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:116
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:117
 msgid "Generate V2 Opt-In Token"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:117
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:118
 msgid "Creates a short-lived adb2a token for client-side V2 action opt-in. It does not request a backup."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:132
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:179
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:133
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:180
 msgid "Request Backup: capability reported"
 msgstr ""
 
 #. translators: 1: capability label, 2: latest client action state.
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:139
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:140
 #, php-format
 msgid "%1$s · latest client action: %2$s"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:159
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:160
 msgid "This site must be actively enrolled with polling credentials before V2 actions can be considered."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:160
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:161
 msgid "Request Backup: enrollment needed"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:171
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:172
 msgid "The latest client report says scan/upload-now capability is available, but this dashboard record no longer has the encrypted signing key. Regenerate the V2 opt-in token and run Check Now."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:172
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:187
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:173
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:188
 msgid "Request Backup: opt-in needed"
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:178
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:179
 msgid "The latest client report says scan/upload-now capability is available. The request is signed by this dashboard and the client remains the execution owner."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:186
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:187
 msgid "The latest client report understands V2.1 remote actions, but the client has not opted in with a valid action key or Sodium verification is unavailable."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:193
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:194
 msgid "The latest client report does not advertise V2.1 scan/upload-now capability. Upgrade and opt in on the client site before this action can be enabled."
 msgstr ""
 
-#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:194
+#: includes/traits/trait-admin-page-request-backup-detail-helpers.php:195
 msgid "Request Backup: not available yet"
 msgstr ""
 
@@ -3109,101 +3112,101 @@ msgid "No dashboard site record was found. Return to Sites and choose an existin
 msgstr ""
 
 #. translators: %s: uploader plugin version.
-#: includes/traits/trait-admin-page-site-detail.php:66
+#: includes/traits/trait-admin-page-site-detail.php:69
 #, php-format
 msgid "Uploader %s"
 msgstr ""
 
 #. translators: %s: uploader plugin version.
-#: includes/traits/trait-admin-page-site-detail.php:66
+#: includes/traits/trait-admin-page-site-detail.php:69
 msgid "Uploader version unknown"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:73
+#: includes/traits/trait-admin-page-site-detail.php:76
 msgid "A manual check reads the same fixed endpoint used by scheduled polling and cannot change a backup."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:76
+#: includes/traits/trait-admin-page-site-detail.php:79
 msgid "Enrollment and Identity"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:77
+#: includes/traits/trait-admin-page-site-detail.php:80
 msgid "Enrollment state"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:78
+#: includes/traits/trait-admin-page-site-detail.php:81
 msgid "Expected origin"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:79
+#: includes/traits/trait-admin-page-site-detail.php:82
 msgid "Fixed status endpoint"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:80
+#: includes/traits/trait-admin-page-site-detail.php:83
 msgid "Status schema"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:82
+#: includes/traits/trait-admin-page-site-detail.php:85
 msgid "Polling and Credential State"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:83
+#: includes/traits/trait-admin-page-site-detail.php:86
 msgid "Credential state"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:84
+#: includes/traits/trait-admin-page-site-detail.php:87
 msgid "Last report received"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:85
+#: includes/traits/trait-admin-page-site-detail.php:88
 msgid "Last poll attempt"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:87
+#: includes/traits/trait-admin-page-site-detail.php:90
 msgid "Consecutive failures"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:99
+#: includes/traits/trait-admin-page-site-detail.php:102
 msgid "The dashboard could not read this site’s snapshot history. Reload this page to try again."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:108
+#: includes/traits/trait-admin-page-site-detail.php:111
 msgid "Credential and Privacy Boundary"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:108
+#: includes/traits/trait-admin-page-site-detail.php:111
 msgid "Before enrollment, only a verifier for the display-once pairing token is stored. After enrollment, encrypted per-site polling credential material is stored, but its plaintext is never displayed."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:108
+#: includes/traits/trait-admin-page-site-detail.php:111
 msgid "This screen never shows pairing tokens, polling secrets, authorization headers, raw response bodies, filesystem paths, SQL, cookies, nonces, salts, or Drime credentials."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:111
+#: includes/traits/trait-admin-page-site-detail.php:114
 msgid "Revoke Local Dashboard Record"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:111
+#: includes/traits/trait-admin-page-site-detail.php:114
 msgid "Revocation marks this local record revoked, clears its pairing and polling credential fields and next-poll state, and stops future polling. Existing snapshots remain under the normal 30-day retention cleanup. It does not contact the client site or Drime."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:114
+#: includes/traits/trait-admin-page-site-detail.php:117
 msgid "Confirm local revocation."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:114
+#: includes/traits/trait-admin-page-site-detail.php:117
 msgid "This local credential state cannot be recovered; pairing again requires a new token and client opt-in."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:120
+#: includes/traits/trait-admin-page-site-detail.php:123
 msgid "Revoking…"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:120
+#: includes/traits/trait-admin-page-site-detail.php:123
 msgid "Confirm Local Revocation"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail.php:126
+#: includes/traits/trait-admin-page-site-detail.php:129
 msgid "Review Local Revocation"
 msgstr ""
 

@@ -25,9 +25,10 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Request_Backup_Detail_Helpers {
 	 * @param array<string,mixed>            $site Site row.
 	 * @param array<string,mixed>|null       $snapshot Latest snapshot row.
 	 * @param array<int,array<string,mixed>> $history Remote action history.
+	 * @param bool                           $history_unavailable Whether the history read failed.
 	 * @return void
 	 */
-	private function render_request_backup_now_panel( array $site, $snapshot, array $history ) {
+	private function render_request_backup_now_panel( array $site, $snapshot, array $history, $history_unavailable = false ) {
 		$payload      = is_array( $snapshot ) ? $this->decoded_snapshot_payload( $snapshot ) : array();
 		$availability = $this->request_backup_now_availability( $site, $payload );
 
@@ -42,7 +43,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Request_Backup_Detail_Helpers {
 			$this->render_action_opt_in_form( $site );
 		}
 
-		$this->render_remote_action_history( $history, isset( $site['id'] ) ? (int) $site['id'] : 0 );
+		$this->render_remote_action_history( $history, isset( $site['id'] ) ? (int) $site['id'] : 0, $history_unavailable );
 		echo '</div></div>';
 	}
 
