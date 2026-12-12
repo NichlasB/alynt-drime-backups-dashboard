@@ -26,11 +26,12 @@ trait Alynt_Drime_Backups_Dashboard_Polling_State_Rendering_Remote_Action_Method
 	 * @param array<string,mixed>            $site Site row.
 	 * @param array<string,mixed>|null       $snapshot Snapshot row.
 	 * @param array<int,array<string,mixed>> $history History rows.
+	 * @param bool                           $history_unavailable Whether the history read failed.
 	 * @return string
 	 */
-	public function request_backup_panel_html( array $site, $snapshot, array $history ) {
+	public function request_backup_panel_html( array $site, $snapshot, array $history, $history_unavailable = false ) {
 		ob_start();
-		$this->render_request_backup_now_panel( $site, $snapshot, $history );
+		$this->render_request_backup_now_panel( $site, $snapshot, $history, $history_unavailable );
 		return (string) ob_get_clean();
 	}
 

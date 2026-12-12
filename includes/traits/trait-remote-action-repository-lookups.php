@@ -20,6 +20,22 @@ trait Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Lookups {
 	use Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Schedule_Apply_Lookups;
 
 	/**
+	 * Captured failure of this repository's most recent recent_for_site() read.
+	 *
+	 * @var bool
+	 */
+	private $last_recent_history_read_failed = false;
+
+	/**
+	 * Reports the latest single-site history read outcome without exposing SQL details.
+	 *
+	 * @return bool Whether recent_for_site() failed.
+	 */
+	public function last_recent_history_read_failed() {
+		return $this->last_recent_history_read_failed;
+	}
+
+	/**
 	 * Finds one dashboard action by public ID and dashboard site.
 	 *
 	 * @since 0.1.16
@@ -96,6 +112,8 @@ trait Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Lookups {
 	public function recent_for_site( $site_id, $limit = 10 ) {
 		global $wpdb;
 
+		$this->last_recent_history_read_failed = false;
+
 		$site_id = absint( $site_id );
 		$limit   = max( 1, min( 50, (int) $limit ) );
 
@@ -123,6 +141,7 @@ trait Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Lookups {
 		);
 		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
+		$this->last_recent_history_read_failed = ! is_array( $rows ) || ! empty( $wpdb->last_error );
 		return is_array( $rows ) ? $rows : array();
 	}
 
