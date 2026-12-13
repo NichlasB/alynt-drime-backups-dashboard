@@ -1185,8 +1185,8 @@ msgid "Latest preview evidence"
 msgstr ""
 
 #: includes/traits/trait-admin-page-cleanup-preview-helpers.php:85
-#: includes/traits/trait-admin-page-diagnostics-overview.php:133
-#: includes/traits/trait-admin-page-diagnostics-overview.php:143
+#: includes/traits/trait-admin-page-diagnostics-overview.php:137
+#: includes/traits/trait-admin-page-diagnostics-overview.php:149
 msgid "Summary"
 msgstr ""
 
@@ -1706,84 +1706,88 @@ msgstr ""
 msgid "Attention / Recovery History"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:132
-msgid "Attention and recovery history diagnostics"
-msgstr ""
-
 #: includes/traits/trait-admin-page-diagnostics-overview.php:134
-msgid "Records with retained history"
-msgstr ""
-
-#: includes/traits/trait-admin-page-diagnostics-overview.php:135
-msgid "Recently recovered records"
+msgid "The dashboard could not read its attention and recovery history. Refresh Diagnostics to try again."
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-overview.php:136
-msgid "Repeated attention records"
+msgid "Attention and recovery history diagnostics"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:137
-msgid "Recent attention transitions"
+#: includes/traits/trait-admin-page-diagnostics-overview.php:138
+msgid "Records with retained history"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-overview.php:139
-msgid "These aggregate counts come from retained redacted snapshot status history only. They do not list client domains, labels, raw payloads, paths, credentials, Drime identifiers, or remote-action details."
+msgid "Recently recovered records"
+msgstr ""
+
+#: includes/traits/trait-admin-page-diagnostics-overview.php:140
+msgid "Repeated attention records"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-overview.php:141
+msgid "Recent attention transitions"
+msgstr ""
+
+#: includes/traits/trait-admin-page-diagnostics-overview.php:143
+msgid "These aggregate counts come from retained redacted snapshot status history only. They do not list client domains, labels, raw payloads, paths, credentials, Drime identifiers, or remote-action details."
+msgstr ""
+
+#: includes/traits/trait-admin-page-diagnostics-overview.php:147
 #: includes/traits/trait-admin-page-restore-readiness-evidence.php:33
 msgid "Restore Readiness Evidence"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:142
+#: includes/traits/trait-admin-page-diagnostics-overview.php:148
 msgid "Restore readiness evidence diagnostics"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:144
+#: includes/traits/trait-admin-page-diagnostics-overview.php:150
 msgid "Sites reporting evidence"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:145
+#: includes/traits/trait-admin-page-diagnostics-overview.php:151
 msgid "Sites with evidence available"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:146
+#: includes/traits/trait-admin-page-diagnostics-overview.php:152
 msgid "Sites with incomplete evidence"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:147
+#: includes/traits/trait-admin-page-diagnostics-overview.php:153
 msgid "Sites with stale evidence"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:148
+#: includes/traits/trait-admin-page-diagnostics-overview.php:154
 msgid "Sites with incompatible evidence"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:149
+#: includes/traits/trait-admin-page-diagnostics-overview.php:155
 msgid "Unknown evidence states"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:150
+#: includes/traits/trait-admin-page-diagnostics-overview.php:156
 msgid "Reported source candidates"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:151
+#: includes/traits/trait-admin-page-diagnostics-overview.php:157
 msgid "Complete source candidates"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:152
+#: includes/traits/trait-admin-page-diagnostics-overview.php:158
 msgid "Incomplete source candidates"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:153
+#: includes/traits/trait-admin-page-diagnostics-overview.php:159
 msgid "Server runner candidates"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:154
+#: includes/traits/trait-admin-page-diagnostics-overview.php:160
 msgid "WPvivid candidates"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-overview.php:156
+#: includes/traits/trait-admin-page-diagnostics-overview.php:162
 msgid "These support-safe counts summarize optional restore-readiness evidence from latest client reports. They do not expose candidate references, paths, filenames, package names, Drime identifiers, credentials, or restore controls, and they are not a restore guarantee."
 msgstr ""
 

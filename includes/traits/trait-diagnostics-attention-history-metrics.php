@@ -24,7 +24,7 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Attention_History_Metrics {
 	 * paths, Drime identifiers, schedule IDs, or remote-action fingerprints.
 	 *
 	 * @param array<int,array<string,mixed>> $sites Sites.
-	 * @return array<string,int>
+	 * @return array<string,int>|null Null when the fleet history read was incomplete.
 	 */
 	private function attention_history_diagnostics( array $sites ) {
 		$counts = array(
@@ -33,6 +33,8 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Attention_History_Metrics {
 			'repeated_attention_records'   => 0,
 			'recent_attention_transitions' => 0,
 		);
+
+		$history_read_failed = false;
 
 		foreach ( $sites as $site ) {
 			if ( ! empty( $site['archived_at'] ) ) {
@@ -46,6 +48,11 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Attention_History_Metrics {
 			}
 
 			$history = $this->snapshots->recent_for_site( $site_id, 10 );
+
+			if ( $this->snapshots->last_recent_history_read_failed() ) {
+				$history_read_failed = true;
+				continue;
+			}
 
 			if ( count( $history ) < 2 ) {
 				continue;
@@ -68,7 +75,7 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Attention_History_Metrics {
 			}
 		}
 
-		return $counts;
+		return $history_read_failed ? null : $counts;
 	}
 
 	/**

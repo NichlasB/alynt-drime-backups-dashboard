@@ -131,13 +131,18 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics {
 			return array( 'site_data_available' => false );
 		}
 
-		$sites                       = $inputs['sites'];
-		$counts                      = $this->count_diagnostics( $sites, $inputs['snapshots'], $now );
-		$counts['attention_history'] = $this->attention_history_diagnostics( $sites );
+		$sites             = $inputs['sites'];
+		$counts            = $this->count_diagnostics( $sites, $inputs['snapshots'], $now );
+		$attention_history = $this->attention_history_diagnostics( $sites );
+		$attention_summary = 'unavailable';
+		if ( null !== $attention_history ) {
+			$counts['attention_history'] = $attention_history;
+			$attention_summary           = $this->attention_history_summary_code( $attention_history );
+		}
 
 		return array(
 			'counts'    => $counts,
-			'summaries' => array( 'attention_history' => $this->attention_history_summary_code( $counts['attention_history'] ) ),
+			'summaries' => array( 'attention_history' => $attention_summary ),
 			'recent'    => $this->recent_poll_outcomes( $sites, $recent_limit ),
 		);
 	}

@@ -129,14 +129,20 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 		echo '<p class="description">' . esc_html__( 'Preview-only aggregate evidence for archived local dashboard records. Permanent local removal is still unavailable; this panel does not delete data, contact client sites, change backups, alter Drime, or change client settings.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
 
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Attention / Recovery History', 'alynt-drime-backups-dashboard' ) . '</h3>';
-		echo '<table class="widefat striped adbd-detail-table" aria-label="' . esc_attr__( 'Attention and recovery history diagnostics', 'alynt-drime-backups-dashboard' ) . '"><tbody>';
-		$this->render_detail_row( __( 'Summary', 'alynt-drime-backups-dashboard' ), $this->attention_history_summary_label( isset( $summaries['attention_history'] ) ? $summaries['attention_history'] : '' ) );
-		$this->render_detail_row( __( 'Records with retained history', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $attention_history, 'records_with_history' ) );
-		$this->render_detail_row( __( 'Recently recovered records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $attention_history, 'recently_recovered_records' ) );
-		$this->render_detail_row( __( 'Repeated attention records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $attention_history, 'repeated_attention_records' ) );
-		$this->render_detail_row( __( 'Recent attention transitions', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $attention_history, 'recent_attention_transitions' ) );
-		echo '</tbody></table>';
-		echo '<p class="description">' . esc_html__( 'These aggregate counts come from retained redacted snapshot status history only. They do not list client domains, labels, raw payloads, paths, credentials, Drime identifiers, or remote-action details.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+		$attention_summary = $summaries['attention_history'] ?? '';
+		if ( 'unavailable' === $attention_summary ) {
+			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The dashboard could not read its attention and recovery history. Refresh Diagnostics to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+		} else {
+			echo '<table class="widefat striped adbd-detail-table" aria-label="' . esc_attr__( 'Attention and recovery history diagnostics', 'alynt-drime-backups-dashboard' ) . '"><tbody>';
+			$this->render_detail_row( __( 'Summary', 'alynt-drime-backups-dashboard' ), $this->attention_history_summary_label( $attention_summary ) );
+			$this->render_detail_row( __( 'Records with retained history', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $attention_history, 'records_with_history' ) );
+			$this->render_detail_row( __( 'Recently recovered records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $attention_history, 'recently_recovered_records' ) );
+			$this->render_detail_row( __( 'Repeated attention records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $attention_history, 'repeated_attention_records' ) );
+			$this->render_detail_row( __( 'Recent attention transitions', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $attention_history, 'recent_attention_transitions' ) );
+			echo '</tbody></table>';
+			echo '<p class="description">' . esc_html__( 'These aggregate counts come from retained redacted snapshot status history only. They do not list client domains, labels, raw payloads, paths, credentials, Drime identifiers, or remote-action details.', 'alynt-drime-backups-dashboard' ) . '</p>';
+		}
+		echo '</div>';
 
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Restore Readiness Evidence', 'alynt-drime-backups-dashboard' ) . '</h3>';
 		echo '<table class="widefat striped adbd-detail-table" aria-label="' . esc_attr__( 'Restore readiness evidence diagnostics', 'alynt-drime-backups-dashboard' ) . '"><tbody>';
