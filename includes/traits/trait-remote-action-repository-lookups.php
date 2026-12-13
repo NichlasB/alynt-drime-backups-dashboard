@@ -29,6 +29,7 @@ trait Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Lookups {
 	/**
 	 * Reports the latest single-site history read outcome without exposing SQL details.
 	 *
+	 * @since 0.1.84
 	 * @return bool Whether recent_for_site() failed.
 	 */
 	public function last_recent_history_read_failed() {
