@@ -24,6 +24,13 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	private $last_recent_history_read_failed = false;
 
 	/**
+	 * Whether any statement in the most recent recent_by_site_ids() call failed.
+	 *
+	 * @var bool
+	 */
+	private $last_batch_history_read_failed = false;
+
+	/**
 	 * Gets the highest-ID snapshot, matching fleet reads and retention protection.
 	 *
 	 * @since 0.1.0
@@ -144,12 +151,21 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	}
 
 	/**
+	 * Returns the outcome of the last fleet history read, not of later wpdb queries.
+	 *
+	 * @return bool Whether any batch failed; no SQL details are exposed.
+	 */
+	public function last_batch_history_read_failed() {
+		return $this->last_batch_history_read_failed;
+	}
+
+	/**
 	 * Gets independent chronological histories in batches of at most 50 sites.
 	 *
 	 * Each UNION ALL branch has its own ordering and limit; the final ordering
 	 * also preserves chronology because UNION does not preserve branch order.
-	 * Only summary columns are read. A failed batch leaves its histories empty,
-	 * like failed single-site reads, without N+1 retries or persistent caching.
+	 * Only summary columns are read. A failed batch leaves its histories empty
+	 * and sets the read failure flag without N+1 retries or persistent caching.
 	 *
 	 * @param array<int> $site_ids Site IDs.
 	 * @param int        $limit Maximum snapshots per site, clamped to 1..50.
@@ -157,6 +173,8 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	 */
 	public function recent_by_site_ids( array $site_ids, $limit = 10 ) {
 		global $wpdb;
+
+		$this->last_batch_history_read_failed = false;
 
 		$site_ids  = array_values( array_unique( array_filter( array_map( 'absint', $site_ids ) ) ) );
 		$limit     = max( 1, min( 50, (int) $limit ) );
@@ -186,7 +204,8 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 			$query = count( $selects ) === 1 ? $selects[0] : '(' . implode( ') UNION ALL (', $selects ) . ') ORDER BY dashboard_site_id ASC, observed_at DESC, id DESC';
 			$rows  = $wpdb->get_results( $wpdb->prepare( $query, $params ), ARRAY_A );
 
-			if ( ! is_array( $rows ) ) {
+			if ( ! is_array( $rows ) || ! empty( $wpdb->last_error ) ) {
+				$this->last_batch_history_read_failed = true;
 				continue;
 			}
 

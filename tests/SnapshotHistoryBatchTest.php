@@ -7,7 +7,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/support/snapshot-history-batch-wpdb-double.php';
+require_once __DIR__ . '/support/count-batch-wpdb-double.php';
 
 /**
  * Verifies bounded, independently limited, summary-only history batch reads.
@@ -104,14 +104,27 @@ class SnapshotHistoryBatchTest extends TestCase {
 		$this->assertStringNotContainsString( 'OR 1=1', $this->database->queries[0] );
 	}
 
-	public function test_failed_batch_stays_empty_and_later_batch_is_read_without_n_plus_one_retry() {
-		$row = array( 'id' => 9, 'dashboard_site_id' => 51 );
-		$this->database->responses = array( false, array( $row ) );
+	/** @dataProvider failed_history_batches */
+	public function test_failed_batch_stays_empty_and_later_batch_is_read_without_n_plus_one_retry( $failed_rows, $error ) {
+		$db                  = new Alynt_Drime_Backups_Dashboard_Test_Count_Batch_WPDB();
+		$row                 = array( 'id' => 9, 'dashboard_site_id' => 51 );
+		$db->responses       = array( $failed_rows, array( $row ) );
+		$db->response_errors = array( $error, '' );
+		$GLOBALS['wpdb']     = $db;
 		$result = $this->repository->recent_by_site_ids( range( 1, 51 ) );
-		$this->assertCount( 2, $this->database->queries );
+		$this->assertCount( 2, $db->queries );
+		$this->assertSame( range( 1, 51 ), array_keys( $result ) );
 		$this->assertSame( array(), $result[1] );
 		$this->assertSame( array(), $result[50] );
 		$this->assertSame( array( $row ), $result[51] );
+		$this->assertTrue( $this->repository->last_batch_history_read_failed() );
+		$this->assertFalse( $this->repository->last_recent_history_read_failed() );
+		$this->repository->recent_by_site_ids( array() );
+		$this->assertFalse( $this->repository->last_batch_history_read_failed() );
+	}
+
+	public static function failed_history_batches() {
+		return array( array( false, '' ), array( array( array( 'id' => 8, 'dashboard_site_id' => 1 ) ), 'Synthetic batch error' ) );
 	}
 
 	public function test_results_cannot_populate_another_batch_or_unrequested_site() {
