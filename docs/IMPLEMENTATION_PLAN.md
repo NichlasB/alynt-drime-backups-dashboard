@@ -1,5 +1,72 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.84 Remote Action History availability rollout — 2026-12-13
+
+The [published v0.1.84 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.84)
+resolves to `ea0bd72c14123e73adc2f9f736b366373865de33` on
+`release/0.1.84-action-history-availability`, based on released v0.1.83.
+When the Site Detail Remote Action History read fails, one accessible reload
+notice replaces empty or no-match copy. The section shows neither partial
+rows nor private database errors. Genuine empty, populated, and filtered
+results, the query, order, limits, array return contract, and action guards
+are unchanged.
+
+- [Ordinary CI 49098822893](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49098822893)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 49041558029](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49041558029)
+  passed all 11 phases and owned cleanup at candidate
+  `d8b20ba28484d68a52fcbd270b13680d009975dc`: populated upgrade from
+  v0.1.83, independent fresh activation, deactivation, and default uninstall
+  with schema 8 and data preservation checks. The tag adds only an
+  `@since 0.1.84` DocBlock line, with identical non-comment PHP tokens.
+  The lifecycle evidence applies across that change; it was not rerun on the tag.
+- [Build Release 49111530054](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49111530054)
+  generated the published 150-file runtime ZIP (300,148 bytes, SHA-256
+  `60596285e90d185180e9232d2196a40a2736e94415ba458ede0d7f88b1601d62`).
+  All 150 runtime files matched the inspected Desktop package byte for byte.
+  The automatic build succeeded without a manual upload or dispatch.
+- The disposable Windows loopback updater proof (WordPress 7.1.5, PHP 8.2.29,
+  MariaDB 10.11.18, Alynt Plugin Updater 1.1.5) discovered v0.1.84 from
+  active v0.1.83 and installed the exact published ZIP through one native
+  upgrade request. The downloaded digest and 150 installed files matched.
+  Dashboard stayed active at schema 8; seeded site, snapshot, and action
+  records, source policies, Diagnostics settings, active plugins, and three
+  schedule events were preserved. The update was not reoffered. Owned
+  fixture cleanup was verified at proof closeout. This was not an FPM
+  or production test.
+- The separately approved live rollout to `control-sitesmanage` completed
+  at 18:51:44 CET after a confirmed restorable files-and-database backup and
+  exact v0.1.83/schema 8/150-file baseline and ZIP verification. Only Dashboard
+  was replaced. Active v0.1.84 and all 150 installed files were verified,
+  with schema 8, the active plugin list, policies, Diagnostics settings, and
+  schedule settings unchanged. Owned staging was removed.
+- The read-only check at 18:58:01 CET confirmed that the 18:53:19 scheduled
+  poll advanced naturally to 19:08:19. Seven snapshots newer than the
+  deployment baseline covered all seven sites eligible when capture began;
+  two more sites became due after capture began and are outside that claim.
+  Health was 13 Working and one Needs Attention, with no active consecutive
+  failures. No poll was forced, and no schedule change, production test write,
+  rollback, restore, or direct client-site operation was performed.
+
+### Remote Action History reconciliation with development
+
+At master `3117b6ec63f84ed45503c35cb9072fb84cfa7aca`, the three relevant
+renderers are byte-identical after mapping the release's `includes/traits/`
+paths to the master bootstrap's `includes/admin/traits/` paths. The
+repository's single-site query and failure flag/accessor have the same
+runtime behavior. The release-only DocBlock and master's separate batch
+count method do not affect that path. No runtime fix is missing from master.
+
+All four focused test and support files are byte-identical. The randomized
+focused run on master passed 37 tests and 421 assertions with in-memory
+fixtures. Coverage includes genuine empty, populated, and filtered no-match
+reads, failure and recovery, suppression of partial rows and private errors,
+and failure-state isolation from later unrelated reads. Master's POT has
+844 unique message identities without duplicates and contains all 842
+release identities. The reload notice appears once in each catalog and
+points to the correct renderer in each layout. No test or translation port
+was needed.
+
 ## Dashboard v0.1.83 Site Detail snapshot-history rollout — 2026-12-12
 
 The [published v0.1.83 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.83)
