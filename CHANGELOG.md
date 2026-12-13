@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show a refresh notice when Diagnostics cannot read fleet Attention / Recovery History. Mark the aggregate unavailable in Support Copy instead of showing zeroes or partial totals.
+
+## 0.1.84 - 2026-12-13
+
+### Fixed
+
 - Show a reload notice when Site Detail cannot read Remote Action History, rather than reporting empty history or no matching results.
 
 ## 0.1.83 - 2026-12-11
