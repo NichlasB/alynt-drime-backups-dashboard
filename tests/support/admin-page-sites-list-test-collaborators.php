@@ -22,6 +22,11 @@ class Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_List_Test_Snapshots {
 		$this->calls[] = $site_ids;
 		return array_fill_keys( $site_ids, array() );
 	}
+
+	/** This row-only collaborator never simulates a database failure. */
+	public function last_latest_read_failed() {
+		return false;
+	}
 }
 
 /**

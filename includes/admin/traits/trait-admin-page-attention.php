@@ -22,7 +22,22 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Attention {
 	 * @return void
 	 */
 	private function render_attention_shell() {
-		$context   = $this->site_status_context();
+		$context = $this->site_status_context();
+		echo '<section aria-labelledby="adbd-attention-heading">';
+		echo '<h2 id="adbd-attention-heading">' . esc_html__( 'Attention', 'alynt-drime-backups-dashboard' ) . '</h2>';
+
+		if ( ! $context['available'] ) {
+			$this->render_site_list_unavailable();
+			echo '</section>';
+			return;
+		}
+
+		if ( ! $context['snapshots_available'] ) {
+			$this->render_latest_snapshots_unavailable();
+			echo '</section>';
+			return;
+		}
+
 		$sites     = $context['sites'];
 		$snapshots = $context['snapshots'];
 		$attention = array();
@@ -54,15 +69,6 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Attention {
 				return 0 !== $comparison ? $comparison : strcasecmp( isset( $left['site_label'] ) ? $left['site_label'] : '', isset( $right['site_label'] ) ? $right['site_label'] : '' );
 			}
 		);
-
-		echo '<section aria-labelledby="adbd-attention-heading">';
-		echo '<h2 id="adbd-attention-heading">' . esc_html__( 'Attention', 'alynt-drime-backups-dashboard' ) . '</h2>';
-
-		if ( ! $context['available'] ) {
-			$this->render_site_list_unavailable();
-			echo '</section>';
-			return;
-		}
 
 		if ( empty( $attention ) ) {
 			if ( empty( $sites ) ) {

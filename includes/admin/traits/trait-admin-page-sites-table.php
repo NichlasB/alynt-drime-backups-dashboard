@@ -22,9 +22,10 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table {
 	 * @param array<int,array<string,mixed>>  $sites Sites.
 	 * @param array<int,array<string,mixed>>  $snapshots Snapshots keyed by site ID.
 	 * @param array<int,array<string,string>> $statuses Statuses keyed by site ID.
+	 * @param bool                            $snapshots_available Whether the latest snapshot read succeeded.
 	 * @return void
 	 */
-	private function render_sites_table( array $sites, array $snapshots, array $statuses = array() ) {
+	private function render_sites_table( array $sites, array $snapshots, array $statuses = array(), $snapshots_available = true ) {
 		echo '<div class="adbd-table-wrap"><table class="wp-list-table widefat striped adbd-sites-table">';
 		echo '<caption>' . esc_html__( 'Paired client sites and their latest reported upload health', 'alynt-drime-backups-dashboard' ) . '</caption>';
 		echo '<thead><tr>';
@@ -37,8 +38,8 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table {
 
 		foreach ( $sites as $site ) {
 			$site_id  = (int) $site['id'];
-			$snapshot = isset( $snapshots[ $site_id ] ) ? $snapshots[ $site_id ] : null;
-			$status   = isset( $statuses[ $site_id ] ) ? $statuses[ $site_id ] : ( isset( $site['_dashboard_status'] ) ? $site['_dashboard_status'] : $this->classifier->classify( $site, $snapshot ) );
+			$snapshot = $snapshots_available ? ( $snapshots[ $site_id ] ?? null ) : null;
+			$status   = $snapshots_available ? ( $statuses[ $site_id ] ?? $site['_dashboard_status'] ?? $this->classifier->classify( $site, $snapshot ) ) : array();
 			$payload  = $snapshot ? $this->decoded_snapshot_payload( $snapshot ) : array();
 			$url      = add_query_arg(
 				array(
@@ -65,10 +66,14 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table {
 					)
 				)
 			);
-			echo '<td data-label="' . esc_attr__( 'Status', 'alynt-drime-backups-dashboard' ) . '">' . $this->status_cell( $status ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- status_cell() returns escaped markup.
+			echo '<td data-label="' . esc_attr__( 'Status', 'alynt-drime-backups-dashboard' ) . '">';
+			echo $snapshots_available ? $this->status_cell( $status ) : esc_html__( 'Unavailable', 'alynt-drime-backups-dashboard' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- status_cell() returns escaped markup.
+			echo '</td>';
 			echo '<td data-label="' . esc_attr__( 'Backup Evidence', 'alynt-drime-backups-dashboard' ) . '">';
 
-			if ( $snapshot && ! empty( $payload ) ) {
+			if ( ! $snapshots_available ) {
+				echo '<span class="description">' . esc_html__( 'Unavailable', 'alynt-drime-backups-dashboard' ) . '</span>';
+			} elseif ( $snapshot && ! empty( $payload ) ) {
 				echo '<div class="adbd-evidence"><span>' . esc_html__( 'Queue', 'alynt-drime-backups-dashboard' ) . ' <strong>' . esc_html( $this->payload_count( $payload, 'queue_count' ) ) . '</strong></span><span>' . esc_html__( 'Uploaded', 'alynt-drime-backups-dashboard' ) . ' <strong>' . esc_html( $this->payload_count( $payload, 'uploaded_count' ) ) . '</strong></span><span>' . esc_html__( 'Failed', 'alynt-drime-backups-dashboard' ) . ' <strong>' . esc_html( $this->payload_count( $payload, 'failed_count' ) ) . '</strong></span><span>' . esc_html__( 'Warnings', 'alynt-drime-backups-dashboard' ) . ' <strong>' . esc_html( $this->payload_count( $payload, 'warning_count' ) ) . '</strong></span></div>';
 				echo '<span class="adbd-row-meta">' . esc_html__( 'Cron:', 'alynt-drime-backups-dashboard' ) . ' ' . esc_html( isset( $payload['cron_status'] ) && '' !== $payload['cron_status'] ? $payload['cron_status'] : __( 'Not reported', 'alynt-drime-backups-dashboard' ) ) . '</span>';
 				echo $this->backup_sources_compact_html( $payload, $site ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped source-summary markup.
@@ -86,8 +91,10 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table {
 			echo '<td data-label="' . esc_attr__( 'Actions', 'alynt-drime-backups-dashboard' ) . '"><div class="adbd-row-actions"><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'View', 'alynt-drime-backups-dashboard' ) . '</a>';
 			$this->render_check_status_form( $site, $site_id, false );
 			$this->render_polling_pause_form( $site, $site_id );
-			echo $this->request_backup_now_row_hint( $site, $payload ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped row hint markup.
-			echo $this->schedule_management_row_hint( $payload ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped row hint markup.
+			if ( $snapshots_available ) {
+				echo $this->request_backup_now_row_hint( $site, $payload ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped row hint markup.
+				echo $this->schedule_management_row_hint( $payload ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped row hint markup.
+			}
 			echo '</div></td>';
 			echo '</tr>';
 		}

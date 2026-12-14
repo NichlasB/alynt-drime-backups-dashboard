@@ -81,8 +81,12 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_List {
 		}
 		echo '</p>';
 
-		$this->render_status_summary( $context['counts'], count( $sites ), $context['attention_count'] );
-		$this->render_sites_table( $sites, $snapshots, $context['statuses'] );
+		if ( $context['snapshots_available'] ) {
+			$this->render_status_summary( $context['counts'], count( $sites ), $context['attention_count'] );
+		} else {
+			$this->render_latest_snapshots_unavailable();
+		}
+		$this->render_sites_table( $sites, $snapshots, $context['statuses'], $context['snapshots_available'] );
 		echo '<p class="description adbd-table-note">' . esc_html__( 'Check Now re-polls the site\'s fixed authenticated read-only status endpoint. It does not start, stop, or alter a backup.', 'alynt-drime-backups-dashboard' ) . '</p>';
 		echo '</section>';
 	}
@@ -136,5 +140,14 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_List {
 	 */
 	private function render_site_list_unavailable() {
 		echo '<div class="adbd-empty-state" role="alert"><h3>' . esc_html__( 'Site List Is Unavailable', 'alynt-drime-backups-dashboard' ) . '</h3><p>' . esc_html__( 'The dashboard could not read its local site records. This does not mean that no sites are paired. Reload this page to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+	}
+
+	/**
+	 * Announces unavailable latest evidence without implying a client failure.
+	 *
+	 * @return void
+	 */
+	private function render_latest_snapshots_unavailable() {
+		echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'Latest snapshot evidence is unavailable. Reload this page to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
 	}
 }

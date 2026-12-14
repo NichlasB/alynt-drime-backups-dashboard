@@ -40,9 +40,11 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_List_Context {
 		if ( $available && 'visible' === $visibility ) {
 			$sites = $this->without_superseded_revoked_sites( $sites );
 		}
-		$snapshots = $available ? $this->snapshots->latest_by_site_ids( wp_list_pluck( $sites, 'id' ) ) : array();
-		$statuses  = array();
-		$counts    = array(
+		$snapshots           = $available ? $this->snapshots->latest_by_site_ids( wp_list_pluck( $sites, 'id' ) ) : array();
+		$snapshots_available = $available && ! $this->snapshots->last_latest_read_failed();
+		$snapshots           = $snapshots_available ? $snapshots : array();
+		$statuses            = array();
+		$counts              = array(
 			'working'         => 0,
 			'pending'         => 0,
 			'paused'          => 0,
@@ -52,7 +54,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_List_Context {
 			'not_configured'  => 0,
 		);
 
-		foreach ( $sites as $site ) {
+		foreach ( $snapshots_available ? $sites : array() as $site ) {
 			$site_id              = (int) $site['id'];
 			$snapshot             = isset( $snapshots[ $site_id ] ) ? $snapshots[ $site_id ] : null;
 			$status               = $this->classifier->classify( $site, $snapshot );
@@ -70,12 +72,13 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_List_Context {
 		}
 
 		$this->site_status_context[ $visibility ] = array(
-			'available'       => $available,
-			'sites'           => $sites,
-			'snapshots'       => $snapshots,
-			'statuses'        => $statuses,
-			'counts'          => $counts,
-			'attention_count' => $available ? $attention_count : null,
+			'available'           => $available,
+			'snapshots_available' => $snapshots_available,
+			'sites'               => $sites,
+			'snapshots'           => $snapshots,
+			'statuses'            => $statuses,
+			'counts'              => $counts,
+			'attention_count'     => $snapshots_available ? $attention_count : null,
 		);
 
 		return $this->site_status_context[ $visibility ];
@@ -140,7 +143,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_List_Context {
 	/**
 	 * Counts sites represented by the Attention tab.
 	 *
-	 * @return int|null Null when the visible list could not be read.
+	 * @return int|null Null when site records or their latest snapshots could not be read.
 	 */
 	private function attention_count() {
 		$context = $this->site_status_context();
