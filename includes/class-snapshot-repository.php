@@ -20,6 +20,22 @@ class Alynt_Drime_Backups_Dashboard_Snapshot_Repository {
 	use Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Retention;
 
 	/**
+	 * Captured failure of the most recent latest_by_site_ids() call.
+	 *
+	 * @var bool
+	 */
+	private $last_latest_read_failed = false;
+
+	/**
+	 * Reports whether the latest fleet snapshot read failed, without SQL details.
+	 *
+	 * @return bool Whether the most recent latest_by_site_ids() call failed.
+	 */
+	public function last_latest_read_failed() {
+		return $this->last_latest_read_failed;
+	}
+
+	/**
 	 * Records a status snapshot.
 	 *
 	 * @since 0.1.0

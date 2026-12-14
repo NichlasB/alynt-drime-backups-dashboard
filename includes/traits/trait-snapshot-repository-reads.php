@@ -63,7 +63,8 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	public function latest_by_site_ids( array $site_ids ) {
 		global $wpdb;
 
-		$site_ids = array_values( array_filter( array_map( 'absint', $site_ids ) ) );
+		$this->last_latest_read_failed = false;
+		$site_ids                      = array_values( array_filter( array_map( 'absint', $site_ids ) ) );
 
 		if ( empty( $site_ids ) ) {
 			return array();
@@ -85,9 +86,10 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 			ARRAY_A
 		);
 
-		$snapshots = array();
+		$this->last_latest_read_failed = ! is_array( $rows ) || ! empty( $wpdb->last_error );
+		$snapshots                     = array();
 
-		foreach ( $rows as $row ) {
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
 			$row['decoded_payload']                       = $this->decode_payload( $row['payload_json'] );
 			$snapshots[ (int) $row['dashboard_site_id'] ] = $row;
 		}

@@ -302,13 +302,13 @@ msgid "The latest redacted status payload looks healthy."
 msgstr ""
 
 #: includes/class-status-classifier.php:131
-#: includes/traits/trait-admin-page-sites-table.php:124
+#: includes/traits/trait-admin-page-sites-table.php:135
 #: includes/traits/trait-admin-page-status-history-detail-helpers.php:199
 msgid "Pending"
 msgstr ""
 
 #: includes/class-status-classifier.php:132
-#: includes/traits/trait-admin-page-sites-table.php:125
+#: includes/traits/trait-admin-page-sites-table.php:136
 #: includes/traits/trait-admin-page-status-history-detail-helpers.php:200
 msgid "Paused"
 msgstr ""
@@ -336,7 +336,7 @@ msgid "Not configured"
 msgstr ""
 
 #: includes/class-status-classifier.php:137
-#: includes/traits/trait-admin-page-sites-table.php:122
+#: includes/traits/trait-admin-page-sites-table.php:133
 #: includes/traits/trait-admin-page-status-history-detail-helpers.php:198
 msgid "Working"
 msgstr ""
@@ -515,7 +515,7 @@ msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:55
 #: includes/traits/trait-admin-page-shell.php:97
-#: includes/traits/trait-admin-page-sites-table.php:108
+#: includes/traits/trait-admin-page-sites-table.php:119
 msgid "Add Site"
 msgstr ""
 
@@ -697,45 +697,45 @@ msgstr ""
 msgid "Only revoked records and expired pending records can be archived locally. Revoke active records first; active polling and credentials are not changed by archive controls."
 msgstr ""
 
-#: includes/traits/trait-admin-page-attention.php:59
+#: includes/traits/trait-admin-page-attention.php:27
 #: includes/traits/trait-admin-page-shell.php:98
-#: includes/traits/trait-admin-page-sites-table.php:123
+#: includes/traits/trait-admin-page-sites-table.php:134
 msgid "Attention"
 msgstr ""
 
-#: includes/traits/trait-admin-page-attention.php:69
+#: includes/traits/trait-admin-page-attention.php:75
 msgid "No active sites enrolled yet"
 msgstr ""
 
-#: includes/traits/trait-admin-page-attention.php:69
+#: includes/traits/trait-admin-page-attention.php:75
 msgid "Pair a client site before the Attention queue can show backup evidence that needs review."
 msgstr ""
 
-#: includes/traits/trait-admin-page-attention.php:71
+#: includes/traits/trait-admin-page-attention.php:77
 msgid "No active sites currently need attention"
 msgstr ""
 
-#: includes/traits/trait-admin-page-attention.php:71
+#: includes/traits/trait-admin-page-attention.php:77
 msgid "Latest local snapshots for active sites are not classified as needs attention, not reporting, incompatible, or not configured."
 msgstr ""
 
 #. translators: %d: number of sites needing attention.
-#: includes/traits/trait-admin-page-attention.php:82
+#: includes/traits/trait-admin-page-attention.php:88
 #, php-format
 msgid "%d site needs someone to review its latest evidence."
 msgid_plural "%d sites need someone to review their latest evidence. The list is ordered by status priority."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/traits/trait-admin-page-attention.php:87
+#: includes/traits/trait-admin-page-attention.php:93
 msgid "This queue uses the latest stored local snapshots. Use Check Now to request a fresh read-only status report for a specific site."
 msgstr ""
 
-#: includes/traits/trait-admin-page-attention.php:107
+#: includes/traits/trait-admin-page-attention.php:113
 msgid "Latest evidence:"
 msgstr ""
 
-#: includes/traits/trait-admin-page-attention.php:109
+#: includes/traits/trait-admin-page-attention.php:115
 msgid "View Site"
 msgstr ""
 
@@ -973,7 +973,7 @@ msgstr ""
 #: includes/traits/trait-admin-page-restore-readiness-evidence.php:195
 #: includes/traits/trait-admin-page-schedule-label-helpers.php:107
 #: includes/traits/trait-admin-page-schedule-label-helpers.php:129
-#: includes/traits/trait-admin-page-sites-table.php:73
+#: includes/traits/trait-admin-page-sites-table.php:78
 msgid "Not reported"
 msgstr ""
 
@@ -1063,7 +1063,7 @@ msgid "No redacted status snapshot has been stored for this site yet. This is ex
 msgstr ""
 
 #: includes/traits/trait-admin-page-basic-detail-helpers.php:65
-#: includes/traits/trait-admin-page-sites-table.php:77
+#: includes/traits/trait-admin-page-sites-table.php:82
 msgid "Stored snapshot summary is unavailable. Refresh after the next scheduled report; do not interpret missing evidence as zero counts."
 msgstr ""
 
@@ -1078,12 +1078,12 @@ msgid "Schema version"
 msgstr ""
 
 #: includes/traits/trait-admin-page-basic-detail-helpers.php:68
-#: includes/traits/trait-admin-page-sites-table.php:72
+#: includes/traits/trait-admin-page-sites-table.php:77
 msgid "Queue"
 msgstr ""
 
 #: includes/traits/trait-admin-page-basic-detail-helpers.php:69
-#: includes/traits/trait-admin-page-sites-table.php:72
+#: includes/traits/trait-admin-page-sites-table.php:77
 msgid "Uploaded"
 msgstr ""
 
@@ -1091,12 +1091,12 @@ msgstr ""
 #: includes/traits/trait-admin-page-remote-action-history-filters.php:163
 #: includes/traits/trait-admin-page-remote-action-history-helpers.php:158
 #: includes/traits/trait-admin-page-restore-readiness-evidence.php:204
-#: includes/traits/trait-admin-page-sites-table.php:72
+#: includes/traits/trait-admin-page-sites-table.php:77
 msgid "Failed"
 msgstr ""
 
 #: includes/traits/trait-admin-page-basic-detail-helpers.php:71
-#: includes/traits/trait-admin-page-sites-table.php:72
+#: includes/traits/trait-admin-page-sites-table.php:77
 msgid "Warnings"
 msgstr ""
 
@@ -2019,8 +2019,8 @@ msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-tables.php:34
 #: includes/traits/trait-admin-page-diagnostics-tables.php:67
-#: includes/traits/trait-admin-page-sites-table.php:32
-#: includes/traits/trait-admin-page-sites-table.php:68
+#: includes/traits/trait-admin-page-sites-table.php:33
+#: includes/traits/trait-admin-page-sites-table.php:69
 #: includes/traits/trait-admin-page-status-history-detail-helpers.php:35
 msgid "Status"
 msgstr ""
@@ -2044,8 +2044,8 @@ msgid "Recent poll outcomes"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-tables.php:63
-#: includes/traits/trait-admin-page-sites-table.php:31
-#: includes/traits/trait-admin-page-sites-table.php:55
+#: includes/traits/trait-admin-page-sites-table.php:32
+#: includes/traits/trait-admin-page-sites-table.php:56
 msgid "Site"
 msgstr ""
 
@@ -2892,6 +2892,8 @@ msgstr ""
 msgid "Preview Rollback"
 msgstr ""
 
+#: includes/traits/trait-admin-page-sites-table.php:70
+#: includes/traits/trait-admin-page-sites-table.php:75
 #: includes/traits/trait-admin-page-schedule-rollback-preview-helpers.php:137
 msgid "Unavailable"
 msgstr ""
@@ -3284,92 +3286,92 @@ msgid_plural "%d paired client sites. Status reflects each site's most recent re
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/traits/trait-admin-page-sites-list.php:86
+#: includes/traits/trait-admin-page-sites-list.php:90
 msgid "Check Now re-polls the site's fixed authenticated read-only status endpoint. It does not start, stop, or alter a backup."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-list.php:112
+#: includes/traits/trait-admin-page-sites-list.php:116
 msgid "Back to Active Sites"
 msgstr ""
 
 #. translators: %d: archived local dashboard record count.
-#: includes/traits/trait-admin-page-sites-list.php:123
+#: includes/traits/trait-admin-page-sites-list.php:127
 #, php-format
 msgid "View Archived Record (%d)"
 msgid_plural "View Archived Records (%d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/traits/trait-admin-page-sites-list.php:129
+#: includes/traits/trait-admin-page-sites-list.php:133
 msgid "Archive is dashboard-local visibility only; it does not contact client sites, change backups, or alter Drime."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:29
+#: includes/traits/trait-admin-page-sites-table.php:30
 msgid "Paired client sites and their latest reported upload health"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:33
-#: includes/traits/trait-admin-page-sites-table.php:69
+#: includes/traits/trait-admin-page-sites-table.php:34
+#: includes/traits/trait-admin-page-sites-table.php:72
 msgid "Backup Evidence"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:34
-#: includes/traits/trait-admin-page-sites-table.php:81
+#: includes/traits/trait-admin-page-sites-table.php:35
+#: includes/traits/trait-admin-page-sites-table.php:90
 msgid "Freshness"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:35
-#: includes/traits/trait-admin-page-sites-table.php:82
+#: includes/traits/trait-admin-page-sites-table.php:36
+#: includes/traits/trait-admin-page-sites-table.php:91
 msgid "Actions"
 msgstr ""
 
 #. translators: 1: environment label, 2: enrollment label.
-#: includes/traits/trait-admin-page-sites-table.php:62
+#: includes/traits/trait-admin-page-sites-table.php:63
 #, php-format
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:73
+#: includes/traits/trait-admin-page-sites-table.php:78
 msgid "Cron:"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:77
+#: includes/traits/trait-admin-page-sites-table.php:84
 msgid "No validated snapshot is stored yet."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:82
+#: includes/traits/trait-admin-page-sites-table.php:91
 msgid "View"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:108
+#: includes/traits/trait-admin-page-sites-table.php:119
 msgid "No Client Sites Are Paired Yet"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:108
+#: includes/traits/trait-admin-page-sites-table.php:119
 msgid "Pairing starts here and finishes on the client site. Until a client-site administrator confirms the opt-in, no status is collected."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:108
+#: includes/traits/trait-admin-page-sites-table.php:119
 msgid "Add the site here and generate a display-once pairing token."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:108
+#: includes/traits/trait-admin-page-sites-table.php:119
 msgid "The client-site administrator pastes the token into the uploader and opts in."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:108
+#: includes/traits/trait-admin-page-sites-table.php:119
 msgid "This dashboard begins polling the fixed read-only endpoint on its scheduled interval."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:121
+#: includes/traits/trait-admin-page-sites-table.php:132
 msgid "Total Sites"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:128
+#: includes/traits/trait-admin-page-sites-table.php:139
 msgid "Site status summary"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-table.php:137
+#: includes/traits/trait-admin-page-sites-table.php:146
 msgid "Working means the latest stored local snapshot is not classified for operator review; it is not a live connection or backup guarantee. Attention includes active records whose latest local snapshot is classified as needs attention, not reporting, incompatible, or not configured."
 msgstr ""
 
@@ -3713,20 +3715,24 @@ msgstr ""
 msgid "One or more backup sources report stale or missing upload evidence."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-list.php:114
+#: includes/traits/trait-admin-page-sites-list.php:118
 msgid "View Archived Records"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-list.php:115
+#: includes/traits/trait-admin-page-sites-list.php:119
 msgid "Archived record count is unavailable. Reload this page to try again."
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-list.php:138
+#: includes/traits/trait-admin-page-sites-list.php:142
 msgid "Site List Is Unavailable"
 msgstr ""
 
-#: includes/traits/trait-admin-page-sites-list.php:138
+#: includes/traits/trait-admin-page-sites-list.php:142
 msgid "The dashboard could not read its local site records. This does not mean that no sites are paired. Reload this page to try again."
+msgstr ""
+
+#: includes/traits/trait-admin-page-sites-list.php:151
+msgid "Latest snapshot evidence is unavailable. Reload this page to try again."
 msgstr ""
 
 #: includes/traits/trait-admin-page-basic-detail-helpers.php:110
