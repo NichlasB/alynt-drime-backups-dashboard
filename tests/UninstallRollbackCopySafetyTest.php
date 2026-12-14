@@ -38,8 +38,10 @@ class UninstallRollbackCopySafetyTest extends TestCase {
 		$copy_path = $temporary_directory . DIRECTORY_SEPARATOR . 'uninstall.php';
 		$this->assertTrue( copy( dirname( __DIR__ ) . '/uninstall.php', $copy_path ) );
 
-		global $wpdb;
-		$wpdb = new Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Wpdb();
+		$had_wpdb        = array_key_exists( 'wpdb', $GLOBALS );
+		$previous        = $GLOBALS['wpdb'] ?? null;
+		$wpdb            = new Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Wpdb();
+		$GLOBALS['wpdb'] = $wpdb;
 
 		try {
 			include $copy_path;
@@ -49,6 +51,11 @@ class UninstallRollbackCopySafetyTest extends TestCase {
 			$this->assertSame( array(), Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Recorder::$deleted_options );
 			$this->assertSame( array(), $wpdb->queries );
 		} finally {
+			if ( $had_wpdb ) {
+				$GLOBALS['wpdb'] = $previous;
+			} else {
+				unset( $GLOBALS['wpdb'] );
+			}
 			unlink( $copy_path );
 			rmdir( $temporary_directory );
 		}

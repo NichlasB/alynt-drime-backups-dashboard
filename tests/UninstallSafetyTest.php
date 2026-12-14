@@ -32,22 +32,32 @@ class UninstallSafetyTest extends TestCase {
 	 * @return void
 	 */
 	public function test_canonical_uninstall_preserves_dashboard_tables_and_options_by_default() {
-		global $wpdb;
-		$wpdb = new Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Wpdb();
+		$had_wpdb        = array_key_exists( 'wpdb', $GLOBALS );
+		$previous        = $GLOBALS['wpdb'] ?? null;
+		$wpdb            = new Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Wpdb();
+		$GLOBALS['wpdb'] = $wpdb;
 
-		include dirname( __DIR__ ) . '/uninstall.php';
+		try {
+			include dirname( __DIR__ ) . '/uninstall.php';
 
-		$this->assertSame(
-			array(
-				'alynt_drime_backups_dashboard_poll_sites',
-				'alynt_drime_backups_dashboard_cleanup_snapshots',
-			),
-			Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Recorder::$cleared_hooks
-		);
-		$this->assertSame( array(), Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Recorder::$deleted_options );
+			$this->assertSame(
+				array(
+					'alynt_drime_backups_dashboard_poll_sites',
+					'alynt_drime_backups_dashboard_cleanup_snapshots',
+				),
+				Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Recorder::$cleared_hooks
+			);
+			$this->assertSame( array(), Alynt_Drime_Backups_Dashboard_Uninstall_Safety_Recorder::$deleted_options );
 
-		foreach ( $wpdb->queries as $query ) {
-			$this->assertStringNotContainsString( 'DROP TABLE', $query );
+			foreach ( $wpdb->queries as $query ) {
+				$this->assertStringNotContainsString( 'DROP TABLE', $query );
+			}
+		} finally {
+			if ( $had_wpdb ) {
+				$GLOBALS['wpdb'] = $previous;
+			} else {
+				unset( $GLOBALS['wpdb'] );
+			}
 		}
 	}
 
