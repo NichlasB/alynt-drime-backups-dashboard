@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show a reload notice when latest snapshots cannot be read in Sites and Attention. Keep readable site records and links visible, and withhold snapshot-derived health totals and the Attention queue and badge until the read succeeds.
+
+## 0.1.85 - 2026-12-14
+
+### Fixed
+
 - Show a refresh notice when Diagnostics cannot read fleet Attention / Recovery History. Mark the aggregate unavailable in Support Copy instead of showing zeroes or partial totals.
 
 ## 0.1.84 - 2026-12-13
