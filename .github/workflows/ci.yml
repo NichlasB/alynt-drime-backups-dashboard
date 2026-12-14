@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   test:
+    if: github.ref != 'refs/heads/test/0.1.86-owned-lifecycle-1b79fa4'
     runs-on: ubuntu-24.04
 
     strategy:
@@ -68,3 +69,32 @@ jobs:
 
       - name: Run PHPCS
         run: npm run lint
+
+  owned-lifecycle:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/test/0.1.86-owned-lifecycle-1b79fa4' && github.repository == 'NichlasB/alynt-drime-backups-dashboard' && github.actor == 'NichlasB' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: adb-0178-owned-lifecycle
+    steps:
+      - name: Checkout the test-only harness
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Checkout exact candidate
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: '1b79fa45a8d3de8eda8718a49e3fb422a0c8ad66'
+          path: .lifecycle-candidate
+          persist-credentials: false
+      - name: Checkout published baseline source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 'aa327429a850c0bdbff83869de44e91120b93478'
+          path: .lifecycle-baseline
+          persist-credentials: false
+      - name: Run private exact-candidate WordPress lifecycle
+        run: timeout 360s bash scripts/ci/owned-lifecycle.sh
+      - name: Reconcile and retire owned resources
+        if: always()
+        run: bash scripts/ci/owned-lifecycle.sh --cleanup
