@@ -1,5 +1,72 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.85 Fleet Attention / Recovery History availability rollout — 2026-12-14
+
+The [published v0.1.85 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.85)
+resolves to `aa327429a850c0bdbff83869de44e91120b93478` on
+`release/0.1.85-fleet-history-availability`, based on released v0.1.84.
+When Diagnostics cannot read the complete fleet Attention / Recovery
+History, it shows one accessible refresh notice and Support Copy withholds
+the aggregate rather than reporting zeroes or partial totals. Genuine
+empty and successful reads, independent diagnostics, polling, retention,
+schema, and action guards are unchanged.
+
+- [Ordinary CI 49171444621](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49171444621)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 49172015092](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49172015092)
+  used test harness commit `6552efcb7651acba170856aab079d0ef0a0bb251`
+  pinned to the exact v0.1.85 candidate and released v0.1.84. It passed
+  11 phases and owned cleanup, including the populated upgrade,
+  independent fresh activation, deactivation, and default uninstall.
+  That was a source lifecycle proof, not a packaged updater test.
+- [Build Release 49178384979](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49178384979)
+  generated the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.85/alynt-drime-backups-dashboard-0.1.85.zip)
+  (300,408 bytes; SHA-256
+  `72af5375a06e0d16b7b7acd687d22e82623149d381792c8a3ef82344ccddf8e5`).
+  All runtime files matched the inspected local payload; the published
+  ZIP has a distinct archive digest. There was no manual upload or dispatch.
+- The disposable Windows loopback proof (WordPress 7.1.5, PHP 8.2.29,
+  MariaDB 10.11.18, Alynt Plugin Updater 1.1.5) discovered the update from
+  v0.1.84 and used one native WordPress request to install the published ZIP.
+  The actual download digest and all 150 installed files matched.
+  Dashboard stayed active at schema 8; seeded site, snapshot and action
+  rows, policies, Diagnostics settings, active plugins and three schedule
+  events were preserved. The update was not reoffered; fixture cleanup
+  was verified. This was not a production or FPM test.
+- The separately approved live rollout to `control-sitesmanage` replaced
+  only Dashboard at 00:48:27 CET after a confirmed restorable files-and-database
+  backup and an exact active v0.1.84, schema 8, 150-file baseline. Active
+  v0.1.85 and the 150 installed files were verified, with schema, active
+  plugins, policies, Diagnostics and schedules unchanged. Owned staging
+  was removed.
+- The 00:53:19 CET natural window advanced by 15 minutes with no sites due.
+  The 01:08:19 CET window recorded 14 fresh snapshots (IDs `81201–81214`)
+  between 01:13:22 and 01:13:42 CET. The follow-up matched them to all 14
+  eligible sites, consistent with the pre-window eligible count, and
+  confirmed the unchanged 900-second cadence. Aggregate health was
+  13 Working, 1 Needs Attention, and 0 with consecutive failures.
+  No poll was forced, and no schedule change, production test write,
+  rollback, restore, or direct client-site operation occurred.
+
+### Fleet history reconciliation with development
+
+At master `90e4fa5b192ae4f33fd246145f94504c16d59933`, the Diagnostics class
+and overview renderer match the release byte for byte after mapping their
+paths. Master captures a failure as soon as any bounded history batch fails,
+including rows returned alongside an error. The flag survives later
+successful batches and resets for the next fleet read. The release backport
+intentionally uses the existing per-site queries and per-read flag.
+Both suppress incomplete aggregates and private errors while preserving
+genuine empty and recovered results. No runtime fix is missing from master.
+
+The focused regressions target each branch's actual reader; master also
+covers batch limits, failed-first/successful-tail behavior, and absence
+of per-site retries. Randomized isolated checks passed on master
+(24 tests, 283 assertions) and the tag (8 tests, 200 assertions). The
+refresh notice appears once in each POT and references its actual renderer
+path. The release's two uninstall test-only `$wpdb` restoration changes
+are not on master; they are outside this documentation-only reconciliation.
+
 ## Dashboard v0.1.84 Remote Action History availability rollout — 2026-12-13
 
 The [published v0.1.84 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.84)
