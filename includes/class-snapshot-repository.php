@@ -29,6 +29,7 @@ class Alynt_Drime_Backups_Dashboard_Snapshot_Repository {
 	/**
 	 * Reports whether the latest fleet snapshot read failed, without SQL details.
 	 *
+	 * @since 0.1.86
 	 * @return bool Whether the most recent latest_by_site_ids() call failed.
 	 */
 	public function last_latest_read_failed() {
