@@ -101,29 +101,33 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics {
 	 *
 	 * @param array<int,array<string,mixed>>|null $sites Sites.
 	 * @param array<int,array<string,mixed>>|null $snapshots Snapshots keyed by site ID.
-	 * @return array<string,array>|null Null only when the owned site-list read failed.
+	 * @return array{sites:array,snapshots:array|null}|null Null inputs mean the site list failed; null snapshots mean the latest read failed.
 	 */
 	private function diagnostic_site_inputs( $sites = null, $snapshots = null ) {
+		$snapshots = is_array( $snapshots ) ? $snapshots : array();
 		if ( null === $sites ) {
 			$sites = $this->sites->all();
 			if ( $this->sites->last_list_read_failed() ) {
 				return null;
 			}
 			$snapshots = $this->snapshots->latest_by_site_ids( $this->site_ids( $sites ) );
+			if ( $this->snapshots->last_latest_read_failed() ) {
+				$snapshots = null;
+			}
 		}
 
 		return array(
 			'sites'     => is_array( $sites ) ? $sites : array(),
-			'snapshots' => is_array( $snapshots ) ? $snapshots : array(),
+			'snapshots' => $snapshots,
 		);
 	}
 
 	/**
 	 * Builds measurements only when the site inputs are available.
 	 *
-	 * @param array<string,array>|null $inputs Site and snapshot inputs.
-	 * @param int                      $now Current Unix timestamp.
-	 * @param int                      $recent_limit Maximum number of recent outcomes.
+	 * @param array{sites:array,snapshots:array|null}|null $inputs Site and snapshot inputs.
+	 * @param int                                          $now Current Unix timestamp.
+	 * @param int                                          $recent_limit Maximum number of recent outcomes.
 	 * @return array<string,mixed>
 	 */
 	private function site_diagnostics( $inputs, $now, $recent_limit ) {
@@ -140,11 +144,16 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics {
 			$attention_summary           = $this->attention_history_summary_code( $attention_history );
 		}
 
-		return array(
+		$result = array(
 			'counts'    => $counts,
 			'summaries' => array( 'attention_history' => $attention_summary ),
 			'recent'    => $this->recent_poll_outcomes( $sites, $recent_limit ),
 		);
+		if ( null === $inputs['snapshots'] ) {
+			$result['latest_snapshot_data_available'] = false;
+		}
+
+		return $result;
 	}
 
 	/**

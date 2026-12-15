@@ -86,6 +86,9 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Support {
 			$support['counts']    = $site_data['counts'];
 			$support['summaries'] = $this->support_diagnostic_summaries( $site_data['summaries'] );
 		}
+		if ( false === ( $site_data['latest_snapshot_data_available'] ?? true ) ) {
+			$support['latest_snapshot_data_available'] = false;
+		}
 		$support['logging'] = $this->support_logging_summary_from_diagnostics( $logging );
 		$support['actions'] = $this->support_remote_action_summary( $remote_actions );
 		if ( isset( $site_data['recent'] ) ) {

@@ -114,7 +114,6 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 		$recent            = isset( $diagnostics['recent'] ) && is_array( $diagnostics['recent'] ) ? $diagnostics['recent'] : array();
 		$summaries         = isset( $diagnostics['summaries'] ) && is_array( $diagnostics['summaries'] ) ? $diagnostics['summaries'] : array();
 		$attention_history = isset( $counts['attention_history'] ) && is_array( $counts['attention_history'] ) ? $counts['attention_history'] : array();
-		$restore_readiness = isset( $counts['restore_readiness'] ) && is_array( $counts['restore_readiness'] ) ? $counts['restore_readiness'] : array();
 		$local_removal     = isset( $counts['local_removal'] ) && is_array( $counts['local_removal'] ) ? $counts['local_removal'] : array();
 
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Local Removal Readiness', 'alynt-drime-backups-dashboard' ) . '</h3>';
@@ -144,6 +143,23 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 		}
 		echo '</div>';
 
+		if ( false === ( $diagnostics['latest_snapshot_data_available'] ?? true ) ) {
+			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The dashboard could not read its latest snapshot evidence. Refresh Diagnostics to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+		} else {
+			$this->render_diagnostics_latest_snapshot_evidence( $counts );
+		}
+		$this->render_recent_poll_outcomes( $recent );
+	}
+
+	/**
+	 * Renders fleet aggregates that require a successful latest-snapshot read.
+	 *
+	 * @param array<string,mixed> $counts Site counts.
+	 * @return void
+	 */
+	private function render_diagnostics_latest_snapshot_evidence( array $counts ) {
+		$restore_readiness = isset( $counts['restore_readiness'] ) && is_array( $counts['restore_readiness'] ) ? $counts['restore_readiness'] : array();
+
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Restore Readiness Evidence', 'alynt-drime-backups-dashboard' ) . '</h3>';
 		echo '<table class="widefat striped adbd-detail-table" aria-label="' . esc_attr__( 'Restore readiness evidence diagnostics', 'alynt-drime-backups-dashboard' ) . '"><tbody>';
 		$this->render_detail_row( __( 'Summary', 'alynt-drime-backups-dashboard' ), $this->restore_readiness_summary_label( $restore_readiness ) );
@@ -162,6 +178,5 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 		echo '<p class="description">' . esc_html__( 'These support-safe counts summarize optional restore-readiness evidence from latest client reports. They do not expose candidate references, paths, filenames, package names, Drime identifiers, credentials, or restore controls, and they are not a restore guarantee.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
 
 		$this->render_status_count_table( isset( $counts['statuses'] ) && is_array( $counts['statuses'] ) ? $counts['statuses'] : array() );
-		$this->render_recent_poll_outcomes( $recent );
 	}
 }
