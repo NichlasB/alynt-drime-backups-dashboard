@@ -1,5 +1,63 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.86 latest-snapshot availability rollout — 2026-12-15
+
+The [published v0.1.86 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.86)
+resolves to `c230dd474fcbfb81af03763d50d37fb7ac10ae2f` on
+`release/0.1.86-latest-snapshot-availability`, based on released v0.1.85.
+When the fleet latest-snapshot query fails, Sites and Attention show an
+accessible reload notice instead of misleading health totals, queue results,
+or a badge. Sites keeps readable site records and links. Partial rows and
+private errors are not displayed. The query, keyed-array return contract,
+genuine empty and successful output, and action guards are unchanged.
+
+- [Ordinary CI 49391995026](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49391995026)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 49390365959](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49390365959)
+  passed 11 phases and owned cleanup for candidate `1b79fa4` against
+  released v0.1.85, including populated upgrade and independent fresh-prefix
+  lifecycle coverage. The only later change was the `@since 0.1.86`
+  DocBlock line, so the lifecycle evidence applies across that comment-only
+  change; it was not rerun at the tag.
+- [Build Release 49403189580](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49403189580)
+  generated the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.86/alynt-drime-backups-dashboard-0.1.86.zip)
+  (300,909 bytes; SHA-256
+  `168db9d622b635a5df7b1ee7be09eef1f764fd9fd204c7d5df641b93906dfab5`).
+  The 148 tracked files matched the tag and both compiled assets matched
+  the inspected local build. The published ZIP has its own archive digest.
+- The disposable `adb-updater-0186` proof used Alynt Plugin Updater and
+  WordPress to discover and install the published ZIP from v0.1.85. The
+  streamed digest and all 150 installed files matched. Dashboard stayed
+  active at v0.1.86, schema 8 and seeded records, policies and schedules
+  were preserved, and the update was not reoffered. The fixture directory
+  was removed and both loopback ports were free. This was not a live test.
+- On `control-sitesmanage`, read-only preflight at 18:40:34 CET found
+  v0.1.86 already active on schema 8, with all 150 installed files matching
+  the published ZIP. The approved replacement stopped on the v0.1.85
+  baseline mismatch without uploading, staging, or replacing anything.
+  The read-only follow-up at 19:00:13 CET confirmed the natural poll advanced
+  from 18:53:19 to 19:08:19 CET at the unchanged 900-second interval.
+  Fresh snapshots `82487–82495` arrived between 18:56:13 and 18:56:24 CET
+  and matched all nine due sites by ID. No poll was forced, no schedule or
+  settings were changed, and no direct client-site contact occurred.
+
+### Latest-snapshot reconciliation with development
+
+At master `ac2b35ab19d216b6fbb9ea3a8da6b96f485c0f05`, the two scoped
+repository methods match the release, apart from the accessor's adjacent
+DocBlock annotation on the release branch. The four rendering traits match
+byte for byte after mapping `includes/admin/traits/` to the release's
+`includes/traits/`. The release intentionally omits master's unrelated
+batched history and count readers; no runtime fix is missing from master.
+
+The focused regression and its recording collaborator also match byte for
+byte. They cover failed and partial-with-error reads, genuine empty and
+populated results, failure state surviving a subsequent successful read,
+query count, readable site links, and suppression of the Attention queue and
+badge. The reload notice appears once in each POT and references the shared
+renderer at its correct path for that branch. No test or translation port
+is needed for this reconciliation.
+
 ## Dashboard v0.1.85 Fleet Attention / Recovery History availability rollout — 2026-12-14
 
 The [published v0.1.85 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.85)
