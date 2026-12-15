@@ -9,18 +9,6 @@ use PHPUnit\Framework\TestCase;
 
 require_once dirname( __DIR__ ) . '/includes/traits/trait-admin-page-diagnostics-support-output.php';
 
-if ( ! function_exists( 'esc_textarea' ) ) {
-	/**
-	 * Escapes textarea values for focused rendering tests.
-	 *
-	 * @param string $text Text value.
-	 * @return string
-	 */
-	function esc_textarea( $text ) {
-		return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
-	}
-}
-
 /**
  * Tests Diagnostics support-copy rendering.
  */

@@ -17,6 +17,18 @@ if ( ! function_exists( 'esc_html' ) ) {
 	}
 }
 
+if ( ! function_exists( 'esc_textarea' ) ) {
+	/**
+	 * Escapes textarea values for focused rendering tests.
+	 *
+	 * @param string $text Text value.
+	 * @return string
+	 */
+	function esc_textarea( $text ) {
+		return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
+	}
+}
+
 if ( ! function_exists( 'esc_attr' ) ) {
 	/**
 	 * Minimal esc_attr shim for pure unit tests.

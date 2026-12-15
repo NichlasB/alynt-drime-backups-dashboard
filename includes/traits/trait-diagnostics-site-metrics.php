@@ -23,12 +23,12 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Site_Metrics {
 	/**
 	 * Builds site count diagnostics.
 	 *
-	 * @param array<int,array<string,mixed>> $sites Sites.
-	 * @param array<int,array<string,mixed>> $snapshots Snapshots keyed by site ID.
-	 * @param int                            $now Current Unix timestamp.
+	 * @param array<int,array<string,mixed>>      $sites Sites.
+	 * @param array<int,array<string,mixed>>|null $snapshots Snapshots keyed by site ID, or null if unreadable.
+	 * @param int                                 $now Current Unix timestamp.
 	 * @return array<string,mixed>
 	 */
-	private function count_diagnostics( array $sites, array $snapshots, $now ) {
+	private function count_diagnostics( array $sites, ?array $snapshots, $now ) {
 		$counts = array(
 			'total_sites'         => count( $sites ),
 			'polling_ready'       => 0,
@@ -93,16 +93,15 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Site_Metrics {
 
 		foreach ( $sites as $site ) {
 			$site_id  = isset( $site['id'] ) ? (int) $site['id'] : 0;
-			$snapshot = isset( $snapshots[ $site_id ] ) ? $snapshots[ $site_id ] : null;
-			$status   = $this->classifier->classify( $site, $snapshot, $now );
-			$category = isset( $status['category'] ) ? (string) $status['category'] : 'unknown';
+			$snapshot = $snapshots[ $site_id ] ?? null;
 			$state    = $this->site_record_state( $site );
 
-			if ( ! isset( $counts['statuses'][ $category ] ) ) {
-				$counts['statuses'][ $category ] = 0;
-			}
+			if ( null !== $snapshots ) {
+				$status   = $this->classifier->classify( $site, $snapshot, $now );
+				$category = isset( $status['category'] ) ? (string) $status['category'] : 'unknown';
 
-			++$counts['statuses'][ $category ];
+				$counts['statuses'][ $category ] = ( $counts['statuses'][ $category ] ?? 0 ) + 1;
+			}
 
 			if ( ! isset( $counts['record_states'][ $state ] ) ) {
 				$counts['record_states'][ $state ] = 0;
@@ -143,6 +142,10 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Site_Metrics {
 				++$counts['with_failures'];
 			}
 
+			if ( null === $snapshots ) {
+				continue;
+			}
+
 			$source_counts = $this->backup_source_diagnostics( $snapshot );
 
 			foreach ( $source_counts as $key => $value ) {
@@ -172,7 +175,11 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Site_Metrics {
 			}
 		}
 
-		ksort( $counts['statuses'] );
+		if ( null === $snapshots ) {
+			unset( $counts['statuses'], $counts['backup_sources'], $counts['schedule_management'], $counts['cleanup_preview'], $counts['restore_readiness'] );
+		} else {
+			ksort( $counts['statuses'] );
+		}
 
 		return $counts;
 	}

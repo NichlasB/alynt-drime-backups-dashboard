@@ -16,6 +16,8 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics_Overview_Test_Harness {
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers;
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostic_Formatters;
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview;
+	use Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Tables;
+	use Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Support_Output;
 	use Alynt_Drime_Backups_Dashboard_Diagnostics_Overview_Stub_Methods;
 
 	const MENU_SLUG = 'alynt-drime-backups-dashboard';
@@ -27,6 +29,9 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics_Overview_Test_Harness {
 	 */
 	private $diagnostics;
 
+	/** @var Alynt_Drime_Backups_Dashboard_Status_Classifier Status labels for real table rendering. */
+	private $classifier;
+
 	/**
 	 * Exposes diagnostics overview markup.
 	 *
@@ -35,6 +40,7 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics_Overview_Test_Harness {
 	 */
 	public function overview_html( array $diagnostics ) {
 		$this->diagnostics = new Alynt_Drime_Backups_Dashboard_Diagnostics_Overview_Service_Stub( $diagnostics );
+		$this->classifier  = new Alynt_Drime_Backups_Dashboard_Status_Classifier();
 
 		ob_start();
 		$this->render_diagnostics_shell();
