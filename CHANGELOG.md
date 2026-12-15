@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show a reload notice when Diagnostics cannot read the latest snapshots. Mark snapshot-derived evidence unavailable in Support Copy instead of showing zeroes or partial totals, while keeping independent diagnostics visible.
+
+## 0.1.86 - 2026-12-14
+
+### Fixed
+
 - Show a reload notice when latest snapshots cannot be read in Sites and Attention. Keep readable site records and links visible, and withhold snapshot-derived health totals and the Attention queue and badge until the read succeeds.
 
 ## 0.1.85 - 2026-12-14
