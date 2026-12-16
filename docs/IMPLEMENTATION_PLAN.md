@@ -1,5 +1,68 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.87 Diagnostics latest-snapshot availability rollout — 2026-12-16
+
+The [published v0.1.87 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.87)
+resolves to `0340a48e3698a3d6d4589d57d5c96ec5a4c30dab` on
+`release/0.1.87-diagnostics-latest-snapshot-availability`, based on released
+v0.1.86. Diagnostics distinguishes an unreadable latest-snapshot result
+from genuine absence. It shows an accessible reload notice and marks
+snapshot-derived evidence unavailable in Support Copy instead of exporting
+zeroes or partial totals. Independent diagnostics remain visible; queries,
+polling, retention, schema, and action guards are unchanged.
+
+- [Ordinary CI 49651037262](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49651037262)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 49655673982](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49655673982)
+  passed 11 phases and owned cleanup on harness `fe0dcf8`, explicitly pinned
+  to the tagged candidate and released v0.1.86. This covered populated
+  upgrade, independent fresh-prefix setup, deactivation, and default
+  uninstall; it was not a packaged updater test.
+- The automatic [Build Release run 49669279394](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/49669279394)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.87/alynt-drime-backups-dashboard-0.1.87.zip)
+  (301,228 bytes; SHA-256
+  `090fe9be36682d1eea68300df050fd6b8eca38ff631238c0b84a30932ae4e9da`).
+  The archive matched GitHub's digest, and its member paths and bytes
+  matched the inspected local package. No manual upload or dispatch.
+- On disposable `adb-updater-0187`, the real Alynt Plugin Updater discovered
+  v0.1.87 from active v0.1.86, and one native WordPress upgrade streamed
+  the published ZIP. Its SHA-256 and all 150 installed files matched.
+  Dashboard stayed active at schema 8; seeded records, policies and other
+  settings, active plugins, and three schedule witnesses were preserved.
+  The update was not reoffered; both fixture ports and the owned directory
+  were independently verified clear. Two earlier staging stops sent no
+  upgrade request. This proof did not touch an installed site.
+- After the owner confirmed a fresh restorable files-and-database backup,
+  the approved Dashboard-only replacement on `control-sitesmanage` verified
+  active v0.1.86, schema 8, and all 150 baseline files before the write.
+  The staged ZIP matched the published digest, and an independent readback
+  confirmed active v0.1.87, all 150 installed files, unchanged schema,
+  active plugins, source policies, Diagnostics, retention, and schedule
+  settings, and verified cleanup. The natural poll advanced from 00:53:19
+  to 01:08:19 CET at the unchanged 900-second interval. Fresh snapshots
+  `82675–82678`, above high-water mark `82674`, covered all four sites due.
+  No poll was forced, and no production test write, client-site operation,
+  rollback, or restore was performed.
+
+### Diagnostics latest-snapshot reconciliation with development
+
+At master `5b7b27089be330f28894c137e8766adcb0fd7b4c`, the Diagnostics
+collector, admin overview renderer, and Support Copy projection match the
+release byte for byte after mapping the reorganized paths. The site metrics
+trait has the same latest-read failure behavior; its separate archived-site
+removal counts use master's existing batching, intentionally omitted from
+the release. No scoped runtime fix is missing from master.
+
+Both focused suites exercise failed and partial-with-error reads, genuine
+empty and populated results, recovery, failure capture before subsequent
+successful reads, query count, and private-error suppression. The release
+uses the per-site history reader and its recording double; master uses the
+batch-aware test double and retains a separate unencodable-output case.
+The focused checks passed on master (6 tests, 238 assertions) and the tag
+(5 tests, 242 assertions). The reload notice appears once in each POT and
+points to that branch's renderer at line 147. No runtime, test, or translation
+port is needed.
+
 ## Dashboard v0.1.86 latest-snapshot availability rollout — 2026-12-15
 
 The [published v0.1.86 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.86)
