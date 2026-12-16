@@ -10,6 +10,7 @@ final class Alynt_Drime_Backups_Dashboard_Site_Detail_Lookup_Test_Harness {
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Status_History_Detail_Helpers;
 
 	const MENU_SLUG = 'alynt-drime-backups-dashboard';
+	public $calls = array();
 	private $sites;
 	private $snapshots;
 	private $remote_actions;
@@ -25,6 +26,7 @@ final class Alynt_Drime_Backups_Dashboard_Site_Detail_Lookup_Test_Harness {
 	}
 
 	public function render( $id, $db, array $query = array() ) {
+		$this->calls = array();
 		$previous_get = $_GET;
 		$had_wpdb     = array_key_exists( 'wpdb', $GLOBALS );
 		$previous     = $GLOBALS['wpdb'] ?? null;
@@ -46,6 +48,7 @@ final class Alynt_Drime_Backups_Dashboard_Site_Detail_Lookup_Test_Harness {
 	}
 
 	public function __call( $method, array $args ) {
+		$this->calls[ $method ][] = $args;
 		switch ( $method ) {
 			case 'site_name':
 				return $args[0]['site_label'];

@@ -50,6 +50,7 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 			ARRAY_A
 		);
 
+		$this->last_single_latest_read_failed = ! empty( $wpdb->last_error ) || ( null !== $row && ! is_array( $row ) );
 		if ( ! $row ) {
 			return null;
 		}
