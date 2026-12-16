@@ -64,4 +64,20 @@ class AdminPageRequestBackupRenderingTest extends TestCase {
 		$this->assertStringNotContainsString( 'value="request_backup_now"', $html );
 	}
 
+	public function test_failed_snapshot_keeps_locally_justified_opt_in_under_the_existing_guard() {
+		$harness = new Alynt_Drime_Backups_Dashboard_Polling_State_Rendering_Test_Harness();
+		$site    = $this->request_backup_site( array( 'action_key_id' => '' ) );
+		$history = array( $this->request_backup_history_row() );
+		$html    = $harness->request_backup_panel_html( $site, null, $history, false, true );
+
+		$this->assertStringContainsString( 'value="generate_action_opt_in_token"', $html );
+		$this->assertStringContainsString( 'Scan completed safely.', $html );
+		$this->assertStringNotContainsString( 'value="request_backup_now"', $html );
+		$this->assertStringNotContainsString( 'The latest client report', $html );
+
+		$site['enrollment_status'] = 'revoked';
+		$html = $harness->request_backup_panel_html( $site, null, $history, false, true );
+		$this->assertStringNotContainsString( 'value="generate_action_opt_in_token"', $html );
+	}
+
 }

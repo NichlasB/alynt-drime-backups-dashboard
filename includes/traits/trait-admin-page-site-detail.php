@@ -46,11 +46,13 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 			return;
 		}
 
-		$snapshot            = $this->snapshots->latest_for_site( $site_id );
-		$status              = $this->classifier->classify( $site, $snapshot );
-		$endpoint            = rtrim( isset( $site['expected_origin'] ) ? (string) $site['expected_origin'] : '', '/' ) . '/wp-json/alynt-drime-backups-uploader/v1/status';
-		$history             = $this->snapshots->recent_for_site( $site_id, 10 );
-		$history_unavailable = $this->snapshots->last_recent_history_read_failed();
+		$snapshot             = $this->snapshots->latest_for_site( $site_id );
+		$snapshot_unavailable = $this->snapshots->last_single_latest_read_failed();
+		$snapshot             = $snapshot_unavailable ? null : $snapshot;
+		$status               = $snapshot_unavailable ? null : $this->classifier->classify( $site, $snapshot );
+		$endpoint             = rtrim( isset( $site['expected_origin'] ) ? (string) $site['expected_origin'] : '', '/' ) . '/wp-json/alynt-drime-backups-uploader/v1/status';
+		$history              = $this->snapshots->recent_for_site( $site_id, 10 );
+		$history_unavailable  = $this->snapshots->last_recent_history_read_failed();
 
 		$action_history             = $this->remote_actions->recent_for_site( $site_id, 10 );
 		$action_history_unavailable = $this->remote_actions->last_recent_history_read_failed();
@@ -65,12 +67,20 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 			admin_url( 'tools.php' )
 		);
 
-		echo '<div class="adbd-detail-title"><h2 id="adbd-site-detail-heading">' . esc_html( $this->site_name( $site ) ) . '</h2>' . $this->status_badge( $status ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Badge is escaped by status_badge().
+		echo '<div class="adbd-detail-title"><h2 id="adbd-site-detail-heading">' . esc_html( $this->site_name( $site ) ) . '</h2>';
+		if ( ! $snapshot_unavailable ) {
+			echo $this->status_badge( $status ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Badge is escaped by status_badge().
+		}
+		echo '</div>';
 		echo '<p class="adbd-site-meta"><span>' . esc_html( isset( $site['expected_origin'] ) ? $site['expected_origin'] : '' ) . '</span><span>' . esc_html( $this->environment_label( isset( $site['environment'] ) ? $site['environment'] : '' ) ) . '</span><span>' . esc_html( isset( $site['plugin_version'] ) && '' !== $site['plugin_version'] ? sprintf( /* translators: %s: uploader plugin version. */ __( 'Uploader %s', 'alynt-drime-backups-dashboard' ), $site['plugin_version'] ) : __( 'Uploader version unknown', 'alynt-drime-backups-dashboard' ) ) . '</span></p>';
 		$this->render_action_opt_in_token_panel( $result, $site_id );
-		$status_notice_tone = $this->status_notice_tone( $status['category'] );
-		$status_notice_role = 'error' === $status_notice_tone ? 'alert' : 'status';
-		echo '<div class="notice notice-' . esc_attr( $status_notice_tone ) . ' inline adbd-status-summary" role="' . esc_attr( $status_notice_role ) . '"><p><strong>' . esc_html( $status['message'] ) . '</strong></p><p>' . esc_html( $this->status_guidance( $status['category'] ) ) . '</p></div>';
+		if ( $snapshot_unavailable ) {
+			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'Latest snapshot evidence is unavailable. Reload this page to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+		} else {
+			$status_notice_tone = $this->status_notice_tone( $status['category'] );
+			$status_notice_role = 'error' === $status_notice_tone ? 'alert' : 'status';
+			echo '<div class="notice notice-' . esc_attr( $status_notice_tone ) . ' inline adbd-status-summary" role="' . esc_attr( $status_notice_role ) . '"><p><strong>' . esc_html( $status['message'] ) . '</strong></p><p>' . esc_html( $this->status_guidance( $status['category'] ) ) . '</p></div>';
+		}
 		echo '<div class="adbd-actions">';
 		$this->render_check_status_form( $site, $site_id, true );
 		echo '<span class="description">' . esc_html__( 'A manual check reads the same fixed endpoint used by scheduled polling and cannot change a backup.', 'alynt-drime-backups-dashboard' ) . '</span></div>';
@@ -92,12 +102,16 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 		echo '</dl></div></div>';
 
 		$this->render_polling_pause_panel( $site );
-		$this->render_request_backup_now_panel( $site, $snapshot, $action_history, $action_history_unavailable );
-		$this->render_schedule_management_panel( $snapshot, $site, $action_history );
-		$this->render_cleanup_preview_panel( $site, $snapshot );
-		$this->render_restore_readiness_panel( $snapshot );
+		$this->render_request_backup_now_panel( $site, $snapshot, $action_history, $action_history_unavailable, $snapshot_unavailable );
+		if ( ! $snapshot_unavailable ) {
+			$this->render_schedule_management_panel( $snapshot, $site, $action_history );
+			$this->render_cleanup_preview_panel( $site, $snapshot );
+			$this->render_restore_readiness_panel( $snapshot );
+		}
 		$this->render_source_policy_panel( $site, $snapshot, ! is_wp_error( $result ) );
-		$this->render_latest_snapshot_summary( $snapshot, $site );
+		if ( ! $snapshot_unavailable ) {
+			$this->render_latest_snapshot_summary( $snapshot, $site );
+		}
 		if ( $history_unavailable ) {
 			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The dashboard could not read this site’s snapshot history. Reload this page to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
 		} else {

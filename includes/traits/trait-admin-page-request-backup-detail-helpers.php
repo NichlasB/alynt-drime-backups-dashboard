@@ -26,21 +26,29 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Request_Backup_Detail_Helpers {
 	 * @param array<string,mixed>|null       $snapshot Latest snapshot row.
 	 * @param array<int,array<string,mixed>> $history Remote action history.
 	 * @param bool                           $history_unavailable Whether the history read failed.
+	 * @param bool                           $snapshot_unavailable Whether the latest snapshot read failed.
 	 * @return void
 	 */
-	private function render_request_backup_now_panel( array $site, $snapshot, array $history, $history_unavailable = false ) {
-		$payload      = is_array( $snapshot ) ? $this->decoded_snapshot_payload( $snapshot ) : array();
-		$availability = $this->request_backup_now_availability( $site, $payload );
-
+	private function render_request_backup_now_panel( array $site, $snapshot, array $history, $history_unavailable = false, $snapshot_unavailable = false ) {
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Request Backup Now', 'alynt-drime-backups-dashboard' ) . '</h3><div class="adbd-panel-body">';
 		echo '<p>' . esc_html__( 'V2.1 is designed as a signed request for the client uploader to scan for ready backup packages and upload eligible items using its own local settings. The dashboard still does not receive Drime credentials and does not create, restore, delete, or clean up backups.', 'alynt-drime-backups-dashboard' ) . '</p>';
 
-		if ( $availability['available'] ) {
-			echo '<p><span class="adbd-status-pill is-working">' . esc_html__( 'Capability reported', 'alynt-drime-backups-dashboard' ) . '</span> ' . esc_html( $availability['message'] ) . '</p>';
-			$this->render_request_backup_now_form( $site );
+		if ( $snapshot_unavailable ) {
+			// A missing local signing key is actionable without inferring client capabilities.
+			if ( $this->request_backup_now_missing_local_key( $site ) ) {
+				$this->render_action_opt_in_form( $site );
+			}
 		} else {
-			echo '<p><span class="adbd-status-pill is-pending">' . esc_html__( 'Not available yet', 'alynt-drime-backups-dashboard' ) . '</span> ' . esc_html( $availability['message'] ) . '</p>';
-			$this->render_action_opt_in_form( $site );
+			$payload      = is_array( $snapshot ) ? $this->decoded_snapshot_payload( $snapshot ) : array();
+			$availability = $this->request_backup_now_availability( $site, $payload );
+
+			if ( $availability['available'] ) {
+				echo '<p><span class="adbd-status-pill is-working">' . esc_html__( 'Capability reported', 'alynt-drime-backups-dashboard' ) . '</span> ' . esc_html( $availability['message'] ) . '</p>';
+				$this->render_request_backup_now_form( $site );
+			} else {
+				echo '<p><span class="adbd-status-pill is-pending">' . esc_html__( 'Not available yet', 'alynt-drime-backups-dashboard' ) . '</span> ' . esc_html( $availability['message'] ) . '</p>';
+				$this->render_action_opt_in_form( $site );
+			}
 		}
 
 		$this->render_remote_action_history( $history, isset( $site['id'] ) ? (int) $site['id'] : 0, $history_unavailable );
@@ -166,7 +174,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Request_Backup_Detail_Helpers {
 		$capabilities   = new Alynt_Drime_Backups_Dashboard_Remote_Action_Capabilities();
 
 		if ( $capabilities->supports_scan_upload_now( $remote_actions ) ) {
-			if ( array_key_exists( 'action_key_id', $site ) && ( empty( $site['action_key_id'] ) || empty( $site['action_private_key_ciphertext'] ) ) ) {
+			if ( $this->request_backup_now_missing_local_key( $site ) ) {
 				return array(
 					'available'   => false,
 					'message'     => __( 'The latest client report says scan/upload-now capability is available, but this dashboard record no longer has the encrypted signing key. Regenerate the V2 opt-in token and run Check Now.', 'alynt-drime-backups-dashboard' ),
@@ -194,5 +202,15 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Request_Backup_Detail_Helpers {
 			'message'     => __( 'The latest client report does not advertise V2.1 scan/upload-now capability. Upgrade and opt in on the client site before this action can be enabled.', 'alynt-drime-backups-dashboard' ),
 			'short_label' => __( 'Request Backup: not available yet', 'alynt-drime-backups-dashboard' ),
 		);
+	}
+
+	/**
+	 * Checks locally known signing-key state without reading snapshot evidence.
+	 *
+	 * @param array<string,mixed> $site Site row.
+	 * @return bool Whether a loaded key field shows that the local key is missing.
+	 */
+	private function request_backup_now_missing_local_key( array $site ) {
+		return array_key_exists( 'action_key_id', $site ) && ( empty( $site['action_key_id'] ) || empty( $site['action_private_key_ciphertext'] ) );
 	}
 }

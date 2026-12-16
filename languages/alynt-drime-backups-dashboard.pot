@@ -3735,6 +3735,7 @@ msgstr ""
 msgid "The dashboard could not read its local site records. This does not mean that no sites are paired. Reload this page to try again."
 msgstr ""
 
+#: includes/traits/trait-admin-page-site-detail.php:78
 #: includes/traits/trait-admin-page-sites-list.php:151
 msgid "Latest snapshot evidence is unavailable. Reload this page to try again."
 msgstr ""
