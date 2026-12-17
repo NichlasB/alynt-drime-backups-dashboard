@@ -36,6 +36,7 @@ class Alynt_Drime_Backups_Dashboard_Snapshot_Repository {
 	/**
 	 * Reports the single-site latest read outcome, independent of other reads.
 	 *
+	 * @since 0.1.88
 	 * @return bool Whether latest_for_site() failed; no SQL details are exposed.
 	 */
 	public function last_single_latest_read_failed() {
