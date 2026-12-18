@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show a reload notice in the Site Detail Local Removal Preview and Archived Local Records when retained counts cannot be read. Mark failed counts unavailable, preserve verified counts and known blockers, and withhold readiness when evidence is incomplete.
+
+## 0.1.88 - 2026-12-18
+
+### Fixed
+
 - Show a reload notice when Site Detail cannot read the latest snapshot. Withhold snapshot-derived status, evidence, and controls while keeping independent history and existing guarded local controls available.
 
 ## 0.1.87 - 2026-12-16
