@@ -21,17 +21,20 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail_Local_Removal_Preview
 	 *
 	 * @param array<string,mixed> $site Site row.
 	 * @param int                 $site_id Site ID.
-	 * @return array{eligible:bool,reason:string,snapshot_count:int,action_count:int,non_terminal_action_count:int}
+	 * @return array{eligible:bool,unavailable:bool,reason:string,snapshot_count:int|null,action_count:int|null,non_terminal_action_count:int|null}
 	 */
 	private function local_record_removal_preview( array $site, $site_id ) {
 		$snapshot_count            = $this->count_repository_rows_for_site( 'snapshots', 'count_for_site', $site_id );
 		$action_count              = $this->count_repository_rows_for_site( 'remote_actions', 'count_for_site', $site_id );
 		$non_terminal_action_count = $this->count_repository_rows_for_site( 'remote_actions', 'count_non_terminal_for_site', $site_id );
 		$reason                    = $this->local_record_removal_blocking_reason( $site, $non_terminal_action_count );
+		$unavailable               = in_array( null, array( $snapshot_count, $action_count, $non_terminal_action_count ), true );
+		$eligible                  = ! $unavailable && '' === $reason;
 
 		return array(
-			'eligible'                  => '' === $reason,
-			'reason'                    => '' === $reason ? __( 'Archived, terminal, and credential-free. A future removal workflow could safely present a separate confirmation gate for this dashboard-local record.', 'alynt-drime-backups-dashboard' ) : $reason,
+			'eligible'                  => $eligible,
+			'unavailable'               => $unavailable,
+			'reason'                    => $eligible ? __( 'Archived, terminal, and credential-free. A future removal workflow could safely present a separate confirmation gate for this dashboard-local record.', 'alynt-drime-backups-dashboard' ) : $reason,
 			'snapshot_count'            => $snapshot_count,
 			'action_count'              => $action_count,
 			'non_terminal_action_count' => $non_terminal_action_count,
@@ -42,7 +45,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail_Local_Removal_Preview
 	 * Gets the first reason an archived record is not ready for a future removal workflow.
 	 *
 	 * @param array<string,mixed> $site Site row.
-	 * @param int                 $non_terminal_action_count Non-terminal remote action rows.
+	 * @param int|null            $non_terminal_action_count Non-terminal remote action rows, or null if unavailable.
 	 * @return string
 	 */
 	private function local_record_removal_blocking_reason( array $site, $non_terminal_action_count ) {
@@ -72,7 +75,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail_Local_Removal_Preview
 			return __( 'The record is paused rather than fully terminal. Revoke or expire it before local removal can be considered.', 'alynt-drime-backups-dashboard' );
 		}
 
-		if ( $non_terminal_action_count > 0 ) {
+		if ( null !== $non_terminal_action_count && $non_terminal_action_count > 0 ) {
 			return __( 'One or more retained action rows are still non-terminal. Future removal should wait until action history is terminal.', 'alynt-drime-backups-dashboard' );
 		}
 
@@ -104,18 +107,20 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail_Local_Removal_Preview
 	}
 
 	/**
-	 * Counts rows through an optional repository method.
+	 * Counts rows and captures the outcome before any later repository read.
 	 *
 	 * @param string $property Repository property name.
 	 * @param string $method Repository method name.
 	 * @param int    $site_id Site ID.
-	 * @return int
+	 * @return int|null Verified count, or null when unavailable.
 	 */
 	private function count_repository_rows_for_site( $property, $method, $site_id ) {
-		if ( ! isset( $this->{$property} ) || ! is_object( $this->{$property} ) || ! method_exists( $this->{$property}, $method ) ) {
-			return 0;
+		$repository = $this->{$property} ?? null;
+		if ( ! is_object( $repository ) || ! method_exists( $repository, $method ) || ! method_exists( $repository, 'last_site_count_read_failed' ) ) {
+			return null;
 		}
 
-		return max( 0, (int) $this->{$property}->{$method}( $site_id ) );
+		$count = $repository->{$method}( $site_id );
+		return $repository->last_site_count_read_failed() ? null : max( 0, (int) $count );
 	}
 }

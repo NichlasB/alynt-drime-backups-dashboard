@@ -159,13 +159,11 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 		global $wpdb;
 
 		$table = Alynt_Drime_Backups_Dashboard_Storage::snapshots_table();
+		$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE dashboard_site_id = %d", (int) $site_id ) );
 
-		return (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table} WHERE dashboard_site_id = %d",
-				(int) $site_id
-			)
-		);
+		$this->last_site_count_read_failed = null === $count || ! empty( $wpdb->last_error );
+
+		return (int) $count;
 	}
 
 	/**

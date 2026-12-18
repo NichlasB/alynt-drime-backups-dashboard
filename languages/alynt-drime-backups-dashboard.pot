@@ -1688,12 +1688,12 @@ msgid "Retained snapshot rows"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-overview.php:125
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:90
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:99
 msgid "Retained action history rows"
 msgstr ""
 
 #: includes/traits/trait-admin-page-diagnostics-overview.php:126
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:91
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:100
 msgid "Non-terminal action rows"
 msgstr ""
 
@@ -2897,6 +2897,8 @@ msgid "Preview Rollback"
 msgstr ""
 
 #: includes/traits/trait-admin-page-sites-table.php:70
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:85
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:150
 #: includes/traits/trait-admin-page-sites-table.php:75
 #: includes/traits/trait-admin-page-schedule-rollback-preview-helpers.php:137
 msgid "Unavailable"
@@ -2983,31 +2985,31 @@ msgid_plural "%d sites need attention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:30
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:32
 msgid "Revoked Local Dashboard Record"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:31
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:33
 msgid "This record is retained locally for audit/history. It is not scheduled for polling, and dashboard actions that require active pairing credentials are unavailable."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:32
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:34
 msgid "To monitor this origin again, create a new pairing token and complete client-site opt-in. This dashboard will not reuse revoked polling or action credentials."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:33
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:35
 msgid "Permanent local removal is not available in this release. Keeping the revoked record does not contact the client site, change backups, alter Drime, or change client settings."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:47
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:49
 msgid "Local Record Visibility"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:50
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:52
 msgid "This dashboard record is archived locally. It remains retained for audit/history, is not shown in the default Sites view, and archive state does not restore or remove any credentials."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:57
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:59
 msgid "Archive is available only for revoked records and expired pending records. Active or credentialed records must be revoked first so archive never hides a record that can still poll or perform signed client actions."
 msgstr ""
 
@@ -3015,93 +3017,101 @@ msgstr ""
 msgid "Archive hides this local record from the default Sites view while retaining it for audit/history. It does not delete data, contact the client site, change backups, alter Drime, or reuse credentials."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:84
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:88
 msgid "Local Removal Preview"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:85
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:89
 msgid "Preview only. Permanent local removal is not available in this release, and this panel does not delete data, contact the client site, change backups, alter Drime, or change client settings."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:110
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:119
 msgid "Local removal: ready for future gate"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:111
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:120
 msgid "Local removal: blocked"
 msgstr ""
 
-#. translators: 1: retained snapshot count, 2: retained action-history count, 3: non-terminal action count.
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:114
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:122
+msgid "Local removal: unavailable"
+msgstr ""
+
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:159
+msgid "Local removal evidence is unavailable. Reload this page to try again."
+msgstr ""
+
+#. translators: 1: retained snapshot count, 2: retained action-history count, 3: non-terminal action count. Each can also be "Unavailable".
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:126
 #, php-format
 msgid "Snapshots %1$s · actions %2$s · non-terminal %3$s"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:87
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:94
 msgid "Future removal eligibility"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:87
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:83
 msgid "Eligible for future removal"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:87
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:83
 msgid "Not eligible yet"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:88
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:96
 msgid "Reason"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:89
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:98
 msgid "Retained snapshots"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:34
+#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:37
 msgid "Archived, terminal, and credential-free. A future removal workflow could safely present a separate confirmation gate for this dashboard-local record."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:52
+#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:55
 msgid "Only archived records can be evaluated for future local removal."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:56
+#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:59
 msgid "Only revoked records and expired pending records can be considered for future local removal."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:60
+#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:63
 msgid "Polling credentials are still present. Revoke the record before considering future local removal."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:64
+#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:67
 msgid "Remote-action signing credentials are still present. Revocation must clear them before local removal can be considered."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:68
+#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:71
 msgid "A next poll time is still stored. Future removal should require the record to be fully unscheduled."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:72
+#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:75
 msgid "The record is paused rather than fully terminal. Revoke or expire it before local removal can be considered."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:76
+#: includes/traits/trait-admin-page-site-detail-local-removal-preview.php:79
 msgid "One or more retained action rows are still non-terminal. Future removal should wait until action history is terminal."
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:133
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:172
 msgid "Archive Local Record"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:133
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:172
 msgid "Unarchive Local Record"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:134
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:173
 msgid "Archiving…"
 msgstr ""
 
-#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:134
+#: includes/traits/trait-admin-page-site-detail-local-record-panels.php:173
 msgid "Unarchiving…"
 msgstr ""
 

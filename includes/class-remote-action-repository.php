@@ -40,6 +40,22 @@ class Alynt_Drime_Backups_Dashboard_Remote_Action_Repository {
 	private $capabilities;
 
 	/**
+	 * Captured failure of the most recent scalar site count.
+	 *
+	 * @var bool
+	 */
+	private $last_site_count_read_failed = false;
+
+	/**
+	 * Reports the last scalar count outcome without exposing SQL details.
+	 *
+	 * @return bool Whether the most recent per-site action count failed.
+	 */
+	public function last_site_count_read_failed() {
+		return $this->last_site_count_read_failed;
+	}
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 0.1.15

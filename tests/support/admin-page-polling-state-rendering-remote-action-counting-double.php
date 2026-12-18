@@ -57,4 +57,13 @@ class Alynt_Drime_Backups_Dashboard_Counting_Remote_Action_Repository_Test_Doubl
 
 		return $this->non_terminal_count;
 	}
+
+	/**
+	 * Reports no failure for the provided fixture counts.
+	 *
+	 * @return bool
+	 */
+	public function last_site_count_read_failed() {
+		return false;
+	}
 }
