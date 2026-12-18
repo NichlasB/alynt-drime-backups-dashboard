@@ -1,5 +1,70 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.88 Site Detail latest-snapshot availability rollout — 2026-12-18
+
+The [published v0.1.88 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.88)
+resolves to `6a7931037b6acd87159ef0569b8f82d538fb6fa7` on
+`release/0.1.88-site-detail-latest-snapshot-availability`, based on released
+v0.1.87. Site Detail distinguishes an unreadable latest snapshot from
+a genuine missing snapshot. A failed read shows one accessible reload
+notice and suppresses snapshot-dependent output even if a row was returned.
+Independent panels and guarded local controls remain available. The
+highest-ID query, row-or-null contract, and action enforcement are unchanged.
+
+- [Ordinary CI 50016037518](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/50016037518)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 50013072218](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/50013072218)
+  passed the populated upgrade from v0.1.87, independent fresh-prefix setup,
+  deactivation, default uninstall, data and schedule checks, and owned
+  cleanup on harness `1d3c66b` pinned to candidate `60e052f`. That evidence
+  carries forward across the one-line DocBlock-only change; it is not a
+  fresh lifecycle run at the tag or a packaged updater test.
+- The automatic [Build Release run 50275446045](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/50275446045)
+  published the [150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.88/alynt-drime-backups-dashboard-0.1.88.zip)
+  (301,679 bytes; SHA-256
+  `34f0b34178b38ad42172c114426b1b0e00e4f62533eaddfe6f334fe6f8a77760`).
+  The downloaded bytes matched the published digest, and the 150 archive
+  members matched the inspected local package path-for-path and byte-for-byte.
+- On disposable `adb-updater-0188`, Alynt Plugin Updater 1.1.5 discovered
+  v0.1.88 from active v0.1.87; one native WordPress upgrade installed the
+  published ZIP. Its SHA-256 and all 150 installed files matched. Dashboard
+  remained active at schema 8; three seeded records, four options, three
+  schedules and the active plugin list were preserved. The update was not
+  reoffered. The fixture directory, its processes and both loopback
+  listeners were independently verified absent. This did not touch an
+  installed site.
+- After the owner confirmed a fresh restorable files-and-database backup,
+  the approved Dashboard-only replacement on `control-sitesmanage` verified
+  active v0.1.87, schema 8, and all 150 baseline files before the write.
+  The staged ZIP matched the published digest; Dashboard was replaced
+  without separate activation. Active v0.1.88, all 150 installed files,
+  unchanged schema, active plugins, policies, Diagnostics/retention and
+  schedule settings, and owned staging cleanup were verified.
+- The one-off read-only check at 17:16:46 CET verified the natural poll
+  advanced from 17:08:19 to 17:23:19 CET at the unchanged 900-second interval.
+  Fresh snapshots `84624–84637`, above pre-window high-water mark `84623`,
+  were recorded from 17:12:51 to 17:13:13 CET and matched all 14 sites due.
+  No poll was forced, and no production test write, direct client-site
+  operation, rollback, restore, or authenticated browser smoke test was
+  performed.
+
+### Site Detail latest-snapshot reconciliation with development
+
+At master `98e63bab8603d0f08e4defb31256be0aa4e66d82`, the Site Detail
+renderer and Request Backup detail helper match the release byte-for-byte
+after mapping the reorganized admin paths. The single-site latest read and
+its failure flag behave identically; the tagged accessor differs only in
+its DocBlock. Master's separate fleet-history and retained-count batching
+remain development-only and are not part of this fix.
+
+The focused snapshot-availability and Request Backup regression files and
+their changed test doubles match the tag. They cover failed and row-with-error
+reads, true absence, recovery, error suppression, independent read flags
+after a successful history read, and preservation of independent panels and
+guarded controls. The reload notice is a single shared message in each POT,
+with valid Site Detail and Sites List references for each layout. No
+runtime, test, or translation port is needed.
+
 ## Dashboard v0.1.87 Diagnostics latest-snapshot availability rollout — 2026-12-16
 
 The [published v0.1.87 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.87)
