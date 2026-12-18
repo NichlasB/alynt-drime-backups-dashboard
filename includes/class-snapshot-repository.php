@@ -34,6 +34,22 @@ class Alynt_Drime_Backups_Dashboard_Snapshot_Repository {
 	private $last_single_latest_read_failed = false;
 
 	/**
+	 * Captured failure of the most recent scalar site count.
+	 *
+	 * @var bool
+	 */
+	private $last_site_count_read_failed = false;
+
+	/**
+	 * Reports the last scalar count outcome without exposing SQL details.
+	 *
+	 * @return bool Whether count_for_site() failed.
+	 */
+	public function last_site_count_read_failed() {
+		return $this->last_site_count_read_failed;
+	}
+
+	/**
 	 * Reports the single-site latest read outcome, independent of other reads.
 	 *
 	 * @return bool Whether latest_for_site() failed; no SQL details are exposed.

@@ -80,15 +80,24 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail_Local_Record_Panels {
 
 		$preview     = $this->local_record_removal_preview( $site, $site_id );
 		$panel_class = $preview['eligible'] ? 'adbd-panel' : 'adbd-panel adbd-warning-panel';
+		$eligibility = $preview['eligible'] ? __( 'Eligible for future removal', 'alynt-drime-backups-dashboard' ) : __( 'Not eligible yet', 'alynt-drime-backups-dashboard' );
+		if ( $preview['unavailable'] && '' === $preview['reason'] ) {
+			$eligibility = __( 'Unavailable', 'alynt-drime-backups-dashboard' );
+		}
 
 		echo '<div class="' . esc_attr( $panel_class ) . '"><h3>' . esc_html__( 'Local Removal Preview', 'alynt-drime-backups-dashboard' ) . '</h3><div class="adbd-panel-body">';
 		echo '<p>' . esc_html__( 'Preview only. Permanent local removal is not available in this release, and this panel does not delete data, contact the client site, change backups, alter Drime, or change client settings.', 'alynt-drime-backups-dashboard' ) . '</p>';
+		if ( $preview['unavailable'] ) {
+			echo '<p role="alert">' . esc_html( $this->local_removal_reload_notice() ) . '</p>';
+		}
 		echo '<dl class="adbd-detail-list">';
-		$this->render_detail_item( __( 'Future removal eligibility', 'alynt-drime-backups-dashboard' ), $preview['eligible'] ? __( 'Eligible for future removal', 'alynt-drime-backups-dashboard' ) : __( 'Not eligible yet', 'alynt-drime-backups-dashboard' ) );
-		$this->render_detail_item( __( 'Reason', 'alynt-drime-backups-dashboard' ), $preview['reason'] );
-		$this->render_detail_item( __( 'Retained snapshots', 'alynt-drime-backups-dashboard' ), number_format_i18n( $preview['snapshot_count'] ) );
-		$this->render_detail_item( __( 'Retained action history rows', 'alynt-drime-backups-dashboard' ), number_format_i18n( $preview['action_count'] ) );
-		$this->render_detail_item( __( 'Non-terminal action rows', 'alynt-drime-backups-dashboard' ), number_format_i18n( $preview['non_terminal_action_count'] ) );
+		$this->render_detail_item( __( 'Future removal eligibility', 'alynt-drime-backups-dashboard' ), $eligibility );
+		if ( '' !== $preview['reason'] ) {
+			$this->render_detail_item( __( 'Reason', 'alynt-drime-backups-dashboard' ), $preview['reason'] );
+		}
+		$this->render_detail_item( __( 'Retained snapshots', 'alynt-drime-backups-dashboard' ), $this->format_local_removal_count( $preview['snapshot_count'] ) );
+		$this->render_detail_item( __( 'Retained action history rows', 'alynt-drime-backups-dashboard' ), $this->format_local_removal_count( $preview['action_count'] ) );
+		$this->render_detail_item( __( 'Non-terminal action rows', 'alynt-drime-backups-dashboard' ), $this->format_local_removal_count( $preview['non_terminal_action_count'] ) );
 		echo '</dl>';
 		echo '</div></div>';
 	}
@@ -109,15 +118,45 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail_Local_Record_Panels {
 		$label   = $preview['eligible']
 			? __( 'Local removal: ready for future gate', 'alynt-drime-backups-dashboard' )
 			: __( 'Local removal: blocked', 'alynt-drime-backups-dashboard' );
-		$counts  = sprintf(
-			/* translators: 1: retained snapshot count, 2: retained action-history count, 3: non-terminal action count. */
+		if ( $preview['unavailable'] && '' === $preview['reason'] ) {
+			$label = __( 'Local removal: unavailable', 'alynt-drime-backups-dashboard' );
+		}
+		$counts = sprintf(
+			/* translators: 1: retained snapshot count, 2: retained action-history count, 3: non-terminal action count. Each can also be "Unavailable". */
 			__( 'Snapshots %1$s · actions %2$s · non-terminal %3$s', 'alynt-drime-backups-dashboard' ),
-			number_format_i18n( $preview['snapshot_count'] ),
-			number_format_i18n( $preview['action_count'] ),
-			number_format_i18n( $preview['non_terminal_action_count'] )
+			$this->format_local_removal_count( $preview['snapshot_count'] ),
+			$this->format_local_removal_count( $preview['action_count'] ),
+			$this->format_local_removal_count( $preview['non_terminal_action_count'] )
 		);
 
-		return '<span class="description adbd-row-meta"><strong>' . esc_html( $label ) . '</strong><br>' . esc_html( $counts ) . '</span>';
+		$notice = '';
+		if ( $preview['unavailable'] ) {
+			$notice = '<br><span role="alert">' . esc_html( $this->local_removal_reload_notice() ) . '</span>';
+			if ( '' !== $preview['reason'] ) {
+				$notice .= '<br>' . esc_html( $preview['reason'] );
+			}
+		}
+
+		return '<span class="description adbd-row-meta"><strong>' . esc_html( $label ) . '</strong><br>' . esc_html( $counts ) . $notice . '</span>';
+	}
+
+	/**
+	 * Formats a verified count or its unavailable state.
+	 *
+	 * @param int|null $count Count, or null when unavailable.
+	 * @return string
+	 */
+	private function format_local_removal_count( $count ) {
+		return null === $count ? __( 'Unavailable', 'alynt-drime-backups-dashboard' ) : number_format_i18n( $count );
+	}
+
+	/**
+	 * Gets the shared reload notice for incomplete preview evidence.
+	 *
+	 * @return string
+	 */
+	private function local_removal_reload_notice() {
+		return __( 'Local removal evidence is unavailable. Reload this page to try again.', 'alynt-drime-backups-dashboard' );
 	}
 
 	/**

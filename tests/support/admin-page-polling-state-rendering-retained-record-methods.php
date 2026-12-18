@@ -10,6 +10,23 @@
  */
 trait Alynt_Drime_Backups_Dashboard_Polling_State_Rendering_Retained_Record_Methods {
 	/**
+	 * Renders either preview surface using the current repositories.
+	 *
+	 * @param array<string,mixed> $site Site row.
+	 * @param bool                $row_hint Whether to render the compact hint.
+	 * @return string
+	 */
+	public function retained_removal_html_using_repositories( array $site, $row_hint ) {
+		if ( $row_hint ) {
+			return $this->retained_record_removal_row_hint( $site, $site['id'] );
+		}
+
+		ob_start();
+		$this->render_retained_record_removal_preview_panel( $site, $site['id'] );
+		return (string) ob_get_clean();
+	}
+
+	/**
 	 * Configures counting repositories for retained-record removal rendering.
 	 *
 	 * @param int $snapshot_count Snapshot count.

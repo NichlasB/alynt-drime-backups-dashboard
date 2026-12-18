@@ -38,4 +38,13 @@ class Alynt_Drime_Backups_Dashboard_Counting_Snapshot_Repository_Test_Double {
 
 		return $this->count;
 	}
+
+	/**
+	 * Reports no failure for the provided fixture count.
+	 *
+	 * @return bool
+	 */
+	public function last_site_count_read_failed() {
+		return false;
+	}
 }

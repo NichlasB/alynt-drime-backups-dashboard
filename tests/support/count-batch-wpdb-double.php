@@ -15,6 +15,8 @@ class Alynt_Drime_Backups_Dashboard_Test_Count_Batch_WPDB extends Alynt_Drime_Ba
 	public $response_errors = array();
 	/** @var array<int,mixed> Supplied scalar responses. */
 	public $fallback_values = array();
+	/** @var array<int,string> Error state paired with each scalar response. */
+	public $fallback_errors = array();
 	/** @var array<int,string> Scalar query captures. */
 	public $fallback_queries = array();
 
@@ -37,7 +39,7 @@ class Alynt_Drime_Backups_Dashboard_Test_Count_Batch_WPDB extends Alynt_Drime_Ba
 	 * @return mixed
 	 */
 	public function get_var( $query ) {
-		$this->last_error = '';
+		$this->last_error = array_shift( $this->fallback_errors ) ?? '';
 		$this->fallback_queries[] = $query;
 		return array_shift( $this->fallback_values );
 	}
