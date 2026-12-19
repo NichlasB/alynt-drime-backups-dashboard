@@ -49,6 +49,7 @@ class Alynt_Drime_Backups_Dashboard_Remote_Action_Repository {
 	/**
 	 * Reports the last scalar count outcome without exposing SQL details.
 	 *
+	 * @since 0.1.89
 	 * @return bool Whether the most recent per-site action count failed.
 	 */
 	public function last_site_count_read_failed() {
