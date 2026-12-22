@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show a refresh notice in Diagnostics when archived-record counts cannot be read. Keep the verified archived-record total and independent diagnostics, and withhold incomplete removal-readiness counts from Diagnostics and Support Copy.
+
+## 0.1.89 - 2026-12-21
+
+### Fixed
+
 - Show a reload notice in the Site Detail Local Removal Preview and Archived Local Records when retained counts cannot be read. Mark failed counts unavailable, preserve verified counts and known blockers, and withhold readiness when evidence is incomplete.
 
 ## 0.1.88 - 2026-12-18
