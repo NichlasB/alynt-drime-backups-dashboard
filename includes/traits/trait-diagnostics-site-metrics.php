@@ -112,8 +112,15 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Site_Metrics {
 			if ( ! empty( $site['archived_at'] ) ) {
 				$local_removal_counts = $this->local_removal_readiness_diagnostics( $site );
 
-				foreach ( $local_removal_counts as $key => $value ) {
-					$counts['local_removal'][ $key ] += $value;
+				if ( null === $local_removal_counts || false === ( $counts['local_removal']['counts_available'] ?? true ) ) {
+					$counts['local_removal'] = array(
+						'archived_records' => $counts['local_removal']['archived_records'] + 1,
+						'counts_available' => false,
+					);
+				} else {
+					foreach ( $local_removal_counts as $key => $value ) {
+						$counts['local_removal'][ $key ] += $value;
+					}
 				}
 
 				++$counts['not_polling'];

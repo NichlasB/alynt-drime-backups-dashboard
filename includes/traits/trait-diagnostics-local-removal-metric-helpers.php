@@ -20,14 +20,18 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Local_Removal_Metric_Helpers {
 	 * Builds support-safe local removal-readiness diagnostics for an archived record.
 	 *
 	 * @param array<string,mixed> $site Site row.
-	 * @return array<string,int>
+	 * @return array<string,int>|null Null when retained counts are incomplete.
 	 */
 	private function local_removal_readiness_diagnostics( array $site ) {
 		$site_id                   = isset( $site['id'] ) ? (int) $site['id'] : 0;
 		$snapshot_count            = $this->count_repository_rows_for_site( 'snapshots', 'count_for_site', $site_id );
 		$action_count              = $this->count_repository_rows_for_site( 'remote_actions', 'count_for_site', $site_id );
 		$non_terminal_action_count = $this->count_repository_rows_for_site( 'remote_actions', 'count_non_terminal_for_site', $site_id );
-		$is_ready                  = $this->local_removal_readiness_blocking_reason( $site, $non_terminal_action_count ) === '';
+		if ( in_array( null, array( $snapshot_count, $action_count, $non_terminal_action_count ), true ) ) {
+			return null;
+		}
+
+		$is_ready = $this->local_removal_readiness_blocking_reason( $site, $non_terminal_action_count ) === '';
 
 		return array(
 			'archived_records'         => 1,
@@ -113,11 +117,11 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Local_Removal_Metric_Helpers {
 	 * @param string $property Repository property name.
 	 * @param string $method Repository method name.
 	 * @param int    $site_id Site ID.
-	 * @return int
+	 * @return int|null Verified count or null when unavailable.
 	 */
 	private function count_repository_rows_for_site( $property, $method, $site_id ) {
-		if ( ! isset( $this->{$property} ) || ! is_object( $this->{$property} ) || ! method_exists( $this->{$property}, $method ) ) {
-			return 0;
+		if ( ! isset( $this->{$property} ) || ! is_object( $this->{$property} ) || ! method_exists( $this->{$property}, $method ) || ! method_exists( $this->{$property}, 'last_site_count_read_failed' ) ) {
+			return null;
 		}
 
 		$repository_class = get_class( $this->{$property} );
@@ -126,9 +130,11 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Local_Removal_Metric_Helpers {
 		$is_test_repo = false !== strpos( $repository_class, '_Test_' );
 
 		if ( ! $has_database && ! $is_test_repo ) {
-			return 0;
+			return null;
 		}
 
-		return max( 0, (int) $this->{$property}->{$method}( $site_id ) );
+		$count = $this->{$property}->{$method}( $site_id );
+
+		return $this->{$property}->last_site_count_read_failed() ? null : max( 0, (int) $count );
 	}
 }

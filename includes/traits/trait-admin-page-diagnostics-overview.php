@@ -117,13 +117,19 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview {
 		$local_removal     = isset( $counts['local_removal'] ) && is_array( $counts['local_removal'] ) ? $counts['local_removal'] : array();
 
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Local Removal Readiness', 'alynt-drime-backups-dashboard' ) . '</h3>';
+		$counts_available = false !== ( $local_removal['counts_available'] ?? true );
+		if ( ! $counts_available ) {
+			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The dashboard could not read its local removal counts. Refresh Diagnostics to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+		}
 		echo '<table class="widefat striped adbd-detail-table" aria-label="' . esc_attr__( 'Local removal readiness diagnostics', 'alynt-drime-backups-dashboard' ) . '"><tbody>';
 		$this->render_detail_row( __( 'Archived records evaluated', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'archived_records' ) );
-		$this->render_detail_row( __( 'Future-removal ready records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'ready_records' ) );
-		$this->render_detail_row( __( 'Blocked retained records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'blocked_records' ) );
-		$this->render_detail_row( __( 'Retained snapshot rows', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'retained_snapshot_rows' ) );
-		$this->render_detail_row( __( 'Retained action history rows', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'retained_action_rows' ) );
-		$this->render_detail_row( __( 'Non-terminal action rows', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'non_terminal_action_rows' ) );
+		if ( $counts_available ) {
+			$this->render_detail_row( __( 'Future-removal ready records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'ready_records' ) );
+			$this->render_detail_row( __( 'Blocked retained records', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'blocked_records' ) );
+			$this->render_detail_row( __( 'Retained snapshot rows', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'retained_snapshot_rows' ) );
+			$this->render_detail_row( __( 'Retained action history rows', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'retained_action_rows' ) );
+			$this->render_detail_row( __( 'Non-terminal action rows', 'alynt-drime-backups-dashboard' ), (string) $this->diagnostic_int( $local_removal, 'non_terminal_action_rows' ) );
+		}
 		echo '</tbody></table>';
 		echo '<p class="description">' . esc_html__( 'Preview-only aggregate evidence for archived local dashboard records. Permanent local removal is still unavailable; this panel does not delete data, contact client sites, change backups, alter Drime, or change client settings.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
 
