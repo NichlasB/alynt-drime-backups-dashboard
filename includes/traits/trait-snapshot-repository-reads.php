@@ -254,8 +254,9 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 	 */
 	public function counts_by_site_ids( array $site_ids ) {
 		global $wpdb;
-		$site_ids = array_values( array_unique( array_map( 'intval', $site_ids ) ) );
-		$counts   = array_fill_keys( $site_ids, 0 );
+		$this->last_count_batch_read_failed = false;
+		$site_ids                           = array_values( array_unique( array_map( 'intval', $site_ids ) ) );
+		$counts                             = array_fill_keys( $site_ids, 0 );
 		if ( empty( $site_ids ) ) {
 			return $counts;
 		}
@@ -268,7 +269,8 @@ trait Alynt_Drime_Backups_Dashboard_Snapshot_Repository_Reads {
 			);
 			if ( ! is_array( $rows ) || ! empty( $wpdb->last_error ) ) {
 				foreach ( $batch as $site_id ) {
-					$counts[ $site_id ] = max( 0, $this->count_for_site( $site_id ) );
+					$counts[ $site_id ]                 = max( 0, $this->count_for_site( $site_id ) );
+					$this->last_count_batch_read_failed = $this->last_count_batch_read_failed || $this->last_site_count_read_failed();
 				}
 				continue;
 			}

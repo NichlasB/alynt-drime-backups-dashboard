@@ -113,7 +113,7 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Local_Removal_Metric_Helpers {
 	 * Prefetches only archived records, retaining the existing signed snapshot IDs.
 	 *
 	 * @param array<int,array<string,mixed>> $sites Site rows.
-	 * @return array<string,array<int,int>>
+	 * @return array<string,array<int,int>>|null Null when any group is incomplete.
 	 */
 	private function local_removal_counts_for_sites( array $sites ) {
 		$site_ids = array();
@@ -122,11 +122,13 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Local_Removal_Metric_Helpers {
 				$site_ids[] = isset( $site['id'] ) ? (int) $site['id'] : 0;
 			}
 		}
-		return array(
+		$counts = array(
 			'snapshots'    => $this->count_repository_rows_for_sites( 'snapshots', $site_ids ),
 			'actions'      => $this->count_repository_rows_for_sites( 'remote_actions', $site_ids ),
 			'non_terminal' => $this->count_repository_rows_for_sites( 'remote_actions', $site_ids, true ),
 		);
+
+		return in_array( null, $counts, true ) ? null : $counts;
 	}
 
 	/**
@@ -135,11 +137,15 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Local_Removal_Metric_Helpers {
 	 * @param string     $property Repository property name.
 	 * @param array<int> $site_ids Site IDs.
 	 * @param bool       $non_terminal Restrict action counts to non-terminal rows.
-	 * @return array<int,int>
+	 * @return array<int,int>|null Null when the requested counts are incomplete.
 	 */
 	private function count_repository_rows_for_sites( $property, array $site_ids, $non_terminal = false ) {
-		if ( empty( $site_ids ) || ! isset( $this->{$property} ) || ! is_object( $this->{$property} ) || ! method_exists( $this->{$property}, 'counts_by_site_ids' ) ) {
+		if ( empty( $site_ids ) ) {
 			return array();
+		}
+
+		if ( ! isset( $this->{$property} ) || ! is_object( $this->{$property} ) || ! method_exists( $this->{$property}, 'counts_by_site_ids' ) || ! method_exists( $this->{$property}, 'last_count_batch_read_failed' ) ) {
+			return null;
 		}
 
 		$repository_class = get_class( $this->{$property} );
@@ -148,9 +154,11 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Local_Removal_Metric_Helpers {
 		$is_test_repo = false !== strpos( $repository_class, '_Test_' );
 
 		if ( ! $has_database && ! $is_test_repo ) {
-			return array();
+			return null;
 		}
 
-		return 'remote_actions' === $property ? $this->{$property}->counts_by_site_ids( $site_ids, $non_terminal ) : $this->{$property}->counts_by_site_ids( $site_ids );
+		$counts = 'remote_actions' === $property ? $this->{$property}->counts_by_site_ids( $site_ids, $non_terminal ) : $this->{$property}->counts_by_site_ids( $site_ids );
+
+		return $this->{$property}->last_count_batch_read_failed() ? null : $counts;
 	}
 }

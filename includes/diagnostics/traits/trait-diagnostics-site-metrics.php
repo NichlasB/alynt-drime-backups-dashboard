@@ -92,6 +92,12 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Site_Metrics {
 		);
 
 		$local_removal_counts_by_site = $this->local_removal_counts_for_sites( $sites );
+		if ( null === $local_removal_counts_by_site ) {
+			$counts['local_removal'] = array(
+				'archived_records' => 0,
+				'counts_available' => false,
+			);
+		}
 
 		foreach ( $sites as $site ) {
 			$site_id  = isset( $site['id'] ) ? (int) $site['id'] : 0;
@@ -112,10 +118,14 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Site_Metrics {
 			++$counts['record_states'][ $state ];
 
 			if ( ! empty( $site['archived_at'] ) ) {
-				$local_removal_counts = $this->local_removal_readiness_diagnostics( $site, $local_removal_counts_by_site );
+				if ( null === $local_removal_counts_by_site ) {
+					++$counts['local_removal']['archived_records'];
+				} else {
+					$local_removal_counts = $this->local_removal_readiness_diagnostics( $site, $local_removal_counts_by_site );
 
-				foreach ( $local_removal_counts as $key => $value ) {
-					$counts['local_removal'][ $key ] += $value;
+					foreach ( $local_removal_counts as $key => $value ) {
+						$counts['local_removal'][ $key ] += $value;
+					}
 				}
 
 				++$counts['not_polling'];

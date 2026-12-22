@@ -47,6 +47,23 @@ class Alynt_Drime_Backups_Dashboard_Remote_Action_Repository {
 	private $last_site_count_read_failed = false;
 
 	/**
+	 * Whether the last batch count was incomplete after the existing fallback.
+	 *
+	 * @var bool
+	 */
+	private $last_count_batch_read_failed = false;
+
+	/**
+	 * Reports the last batch count outcome without exposing SQL details.
+	 *
+	 * @internal Used by Diagnostics to reject incomplete totals.
+	 * @return bool Whether a count remained unreadable.
+	 */
+	public function last_count_batch_read_failed() {
+		return $this->last_count_batch_read_failed;
+	}
+
+	/**
 	 * Reports the last scalar count outcome without exposing SQL details.
 	 *
 	 * @return bool Whether the most recent per-site action count failed.
