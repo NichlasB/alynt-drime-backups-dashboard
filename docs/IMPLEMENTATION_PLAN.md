@@ -1,5 +1,61 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.89 Local Removal Preview count availability rollout — 2026-12-21
+
+The [published v0.1.89 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.89)
+resolves to `bfcc408234c4ff843673a264af05ba15425c3843` on
+`release/0.1.89-local-removal-count-availability`, based on released
+v0.1.88. The Site Detail Local Removal Preview and Archived Local Records
+row hint distinguish unavailable counts from verified zeroes. They retain
+verified counts and known blockers and withhold readiness on incomplete
+evidence. Permanent local removal remains unavailable.
+
+- [Ordinary CI 50548280303](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/50548280303)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 50547026055](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/50547026055)
+  tested `075120b` via harness `ea3414d` against released v0.1.88, with
+  populated upgrade, independent fresh-prefix setup, deactivation, default
+  uninstall, data and schedule checks, and verified cleanup. It applies
+  across the two verified comment-only additions; it is not a new
+  lifecycle run at the tag or a packaged updater test.
+- Automatic [Build Release run 50751923196](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/50751923196)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.89/alynt-drime-backups-dashboard-0.1.89.zip)
+  (302,559 bytes; SHA-256
+  `e65847a3dc1f3906e7de240f1fc5ee4c21876a3027cc40e5eabef4aa4b210820`).
+  Its file paths and bytes matched the inspected local ZIP.
+- On the disposable loopback fixture `adb-updater-0189`, Alynt Plugin Updater
+  1.1.5 discovered v0.1.89 from active v0.1.88. One native WordPress upgrade
+  installed the digest-matched published ZIP. All 150 installed files,
+  active v0.1.89, schema 8, three seeded records, four options including
+  source policy, three schedules and the active plugin list were verified.
+  The update was not reoffered; the exact fixture directory, its processes
+  and both loopback listeners were independently verified absent. No retry.
+- The approved Dashboard-only replacement on `control-sitesmanage` followed
+  fresh restorable files-and-database backup confirmation. Active v0.1.88,
+  schema 8 and all 150 baseline files matched before the write. Active
+  v0.1.89, all 150 installed files, unchanged schema, active plugins,
+  policies, Diagnostics/retention and schedule settings, and owned staging
+  cleanup matched after replacement without separate activation.
+- At 09:01:52 CET the one-off read-only check verified that the scheduled
+  poll advanced from 08:53:19 to 09:08:19 CET at the unchanged 900-second
+  interval. No eligible sites were due at capture and the bounded check
+  observed zero new snapshots above ID `86570`. This is schedule evidence
+  only, not proof of fresh snapshot coverage. No forced poll, production
+  test write, direct client-site contact, rollback or restore occurred.
+
+### Local Removal Preview reconciliation with development
+
+At master `8367f5e4754b083b59402b136ad34ac4fe391452`, the shared preview
+helper and both displays match the release after mapping the reorganized
+admin paths. The three scalar counts and immediate failure checks are
+equivalent. The released accessors have an additional DocBlock annotation;
+the separate fleet batching on master was intentionally not backported.
+The focused regressions exercise the same cases and the same three
+queries, using the existing scalar queues on master's batch test double
+instead of the release's dedicated scalar double. Both POTs cover the
+unavailable state and shared reload notice at their respective source
+paths. No runtime, test or translation port is required.
+
 ## Dashboard v0.1.88 Site Detail latest-snapshot availability rollout — 2026-12-18
 
 The [published v0.1.88 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.88)
