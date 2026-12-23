@@ -1,5 +1,66 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.90 Diagnostics local-removal count availability rollout — 2026-12-23
+
+The [published v0.1.90 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.90)
+resolves to `e90fb33c43f30bbb2adafc1fde644ab39899cbc0` on
+`release/0.1.90-diagnostics-local-removal-count-availability`, based on
+released v0.1.89. Diagnostics now distinguishes unreadable local-removal
+counts from genuine zeroes. It keeps the archived-record count, shows one
+accessible refresh notice, and withholds misleading readiness and partial
+totals in both the panel and Support Copy. Independent diagnostics remain
+visible; permanent local removal remains unavailable.
+
+- [Ordinary CI 51118372259](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51118372259)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 51119140994](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51119140994)
+  ran harness `b834cd6c728def88800cd583377a8d3b333b7e8d` pinned to that
+  candidate and released v0.1.89. It verified populated upgrade,
+  independent fresh-prefix setup, deactivation, default uninstall,
+  data and schedule preservation, and exact fixture cleanup. This is
+  isolated lifecycle evidence, not a packaged updater or live-site test.
+- Automatic [Build Release run 51123153492](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51123153492)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.90/alynt-drime-backups-dashboard-0.1.90.zip)
+  (302,844 bytes; SHA-256
+  `e361026abe12233c2bc199011a86a6bc5980f0ff624782c8b7a8e419b9307996`).
+  The published ZIP's 150 file paths and bytes matched the inspected local
+  package; the two ZIP containers have different digests.
+- On the disposable loopback fixture `adb-updater-0190`, Alynt Plugin Updater
+  1.1.5 discovered v0.1.90 from active v0.1.89 and one native WordPress upgrade
+  installed the digest-matched published ZIP. All 150 installed files,
+  active v0.1.90, schema 8, three seeded records, four options including
+  source policies, three schedules and the active plugin list were verified.
+  No reoffer or retry; the fixture directory, its processes and both loopback
+  listeners were independently verified absent.
+- After fresh restorable files-and-database backup confirmation, the approved
+  Dashboard-only replacement on `control-sitesmanage` verified active
+  v0.1.89, schema 8 and all 150 baseline files before the write. The target ZIP
+  digest matched locally and on the server. SCP and WP-CLI replaced only
+  Dashboard, without separate activation. Active v0.1.90, all 150 installed
+  files, unchanged schema, active plugins, policies, Diagnostics/retention
+  and schedule settings, and owned staging cleanup were verified.
+- The read-only check at 23:13:15 CET verified the natural poll advanced from
+  23:08:19 to 23:23:19 CET at the unchanged 900-second interval. Fresh
+  snapshots `88454`–`88456`, above the pre-window high-water mark `88453`,
+  covered all three sites due at capture. This verifies that poll window,
+  not general fleet coverage. No forced poll, schedule change, production
+  test write, direct client-site contact, rollback or restore occurred.
+
+### Diagnostics local-removal count reconciliation with development
+
+At master `1d86476a0476e910841a15dc4bae3466c9996ab4`, the shared renderer
+matches the released renderer after mapping the reorganized admin path.
+The release captures three per-site count outcomes; master captures each of
+the three grouped reads, rejects partial results if its existing scalar
+fallback remains incomplete, and retains verified fallback totals when it
+succeeds. The batching difference is intentional and was not backported.
+Both branches withhold only unverified local-removal evidence, preserve
+genuine zeroes and independent diagnostics, and avoid exposing private
+errors. The focused screen and Support Copy regressions passed in both
+layouts (master: 4 tests / 74 assertions; release: 4 / 76). Both POTs contain
+the refresh notice exactly once at the matching source location. No runtime,
+test or translation port is required.
+
 ## Dashboard v0.1.89 Local Removal Preview count availability rollout — 2026-12-21
 
 The [published v0.1.89 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.89)
