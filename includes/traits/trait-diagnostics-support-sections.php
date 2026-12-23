@@ -63,10 +63,22 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Support_Sections {
 	/**
 	 * Reduces remote-action aggregate data to support-safe fields.
 	 *
-	 * @param array<string,mixed> $remote_actions Remote action aggregate summary.
+	 * @param array<string,mixed>|null $remote_actions Remote action aggregate summary, or null if unavailable.
 	 * @return array<string,mixed>
 	 */
-	private function support_remote_action_summary( array $remote_actions ) {
+	private function support_remote_action_summary( ?array $remote_actions ) {
+		$boundary = array(
+			'boundary' => array(
+				'signed_client_actions_only'         => true,
+				'requires_explicit_client_opt_in'    => true,
+				'requires_latest_client_capability'  => true,
+				'dashboard_stores_drime_credentials' => false,
+			),
+		);
+		if ( null === $remote_actions ) {
+			return array( 'available' => false ) + $boundary;
+		}
+
 		return array(
 			'total'                     => isset( $remote_actions['total'] ) ? max( 0, (int) $remote_actions['total'] ) : 0,
 			'client_reconciled'         => isset( $remote_actions['client_reconciled'] ) ? max( 0, (int) $remote_actions['client_reconciled'] ) : 0,
@@ -77,13 +89,7 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Support_Sections {
 			'cleanup_preview'           => isset( $remote_actions['cleanup_preview'] ) ? max( 0, (int) $remote_actions['cleanup_preview'] ) : 0,
 			'rollback_metadata'         => isset( $remote_actions['rollback_metadata'] ) ? max( 0, (int) $remote_actions['rollback_metadata'] ) : 0,
 			'latest_updated_at'         => isset( $remote_actions['latest_updated_at'] ) ? sanitize_text_field( (string) $remote_actions['latest_updated_at'] ) : '',
-			'boundary'                  => array(
-				'signed_client_actions_only'         => true,
-				'requires_explicit_client_opt_in'    => true,
-				'requires_latest_client_capability'  => true,
-				'dashboard_stores_drime_credentials' => false,
-			),
-		);
+		) + $boundary;
 	}
 
 	/**

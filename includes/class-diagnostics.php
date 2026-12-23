@@ -92,7 +92,7 @@ class Alynt_Drime_Backups_Dashboard_Diagnostics {
 
 		return array( 'scheduler' => $scheduler ) + $site_data + array(
 			'logging' => $logging,
-			'support' => $this->support_summary_from_diagnostics( $scheduler, $site_data, $logging, $now, $this->remote_actions->support_summary() ),
+			'support' => $this->support_summary_from_diagnostics( $scheduler, $site_data, $logging, $now, $this->read_remote_action_summary() ),
 		);
 	}
 

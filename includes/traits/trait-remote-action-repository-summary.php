@@ -17,6 +17,23 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 trait Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Summary {
 	/**
+	 * Captured failure of the most recent support summary read.
+	 *
+	 * @var bool
+	 */
+	private $last_support_summary_read_failed = false;
+
+	/**
+	 * Reports the last support summary outcome without exposing SQL details.
+	 *
+	 * @internal Used by Diagnostics to reject unreadable totals.
+	 * @return bool Whether the most recent summary read failed.
+	 */
+	public function last_support_summary_read_failed() {
+		return $this->last_support_summary_read_failed;
+	}
+
+	/**
 	 * Builds support-safe aggregate action-history diagnostics.
 	 *
 	 * @since 0.1.16
@@ -26,6 +43,7 @@ trait Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Summary {
 	public function support_summary() {
 		global $wpdb;
 
+		$this->last_support_summary_read_failed = true;
 		if ( ! is_object( $wpdb ) || empty( $wpdb->prefix ) ) {
 			return $this->empty_support_summary();
 		}
@@ -46,10 +64,12 @@ trait Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Summary {
 			FROM {$table}",
 			ARRAY_A
 		);
+
+		$this->last_support_summary_read_failed = ! empty( $wpdb->last_error ) || ! is_array( $row ) || ! isset( $row['total'] );
 		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		if ( ! is_array( $row ) ) {
-			$row = array();
+		if ( $this->last_support_summary_read_failed ) {
+			return $this->empty_support_summary();
 		}
 
 		return array(

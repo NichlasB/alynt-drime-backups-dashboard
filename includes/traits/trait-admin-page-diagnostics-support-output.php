@@ -30,6 +30,8 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Support_Output {
 		echo '<p class="description">' . esc_html__( 'The remote-action boundary evidence in this summary is informational only; it does not grant new client actions or store Drime API credentials in the dashboard.', 'alynt-drime-backups-dashboard' ) . '</p>';
 		if ( false === $encoded ) {
 			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The support summary could not be prepared. Please try again after refreshing the page.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+		} elseif ( false === ( $support['actions']['available'] ?? true ) ) {
+			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The dashboard could not read its remote action totals. Refresh Diagnostics to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
 		}
 		echo '<textarea id="adbd-support-copy" class="large-text code" rows="12" readonly="readonly" aria-label="' . esc_attr__( 'Redacted support summary', 'alynt-drime-backups-dashboard' ) . '">';
 		echo esc_textarea( false === $encoded ? '{}' : $encoded );
