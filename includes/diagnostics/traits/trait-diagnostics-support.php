@@ -45,7 +45,18 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Support {
 			),
 		);
 
-		return $this->support_summary_from_diagnostics( $scheduler, $site_data, $logging, $now, $this->remote_actions->support_summary() );
+		return $this->support_summary_from_diagnostics( $scheduler, $site_data, $logging, $now, $this->read_remote_action_summary() );
+	}
+
+	/**
+	 * Reads action totals and captures their availability before using them.
+	 *
+	 * @return array<string,mixed>|null Null when the read failed.
+	 */
+	private function read_remote_action_summary() {
+		$summary = $this->remote_actions->support_summary();
+
+		return $this->remote_actions->last_support_summary_read_failed() ? null : $summary;
 	}
 
 	/**
@@ -55,12 +66,11 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Support {
 	 * @param array<string,mixed>      $site_data Site measurements or their unavailable marker.
 	 * @param array<string,mixed>      $logging Logging diagnostics.
 	 * @param int                      $now Current Unix timestamp.
-	 * @param array<string,mixed>|null $remote_actions Remote action aggregate summary.
+	 * @param array<string,mixed>|null $remote_actions Remote action aggregate summary, or null if unavailable.
 	 * @return array<string,mixed>
 	 */
-	private function support_summary_from_diagnostics( array $scheduler, array $site_data, array $logging, $now, $remote_actions = null ) {
-		$now            = (int) $now;
-		$remote_actions = is_array( $remote_actions ) ? $remote_actions : array();
+	private function support_summary_from_diagnostics( array $scheduler, array $site_data, array $logging, $now, ?array $remote_actions ) {
+		$now = (int) $now;
 
 		$support = array(
 			'plugin'    => array(

@@ -545,7 +545,7 @@ msgstr ""
 
 #: includes/admin/traits/trait-admin-page-add-site.php:65
 #: includes/admin/traits/trait-admin-page-diagnostics-event-log.php:55
-#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41
 #: includes/admin/traits/trait-admin-page-request-backup-detail-helpers.php:98
 msgid "Copying…"
 msgstr ""
@@ -1990,31 +1990,35 @@ msgstr ""
 msgid "The support summary could not be prepared. Please try again after refreshing the page."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:36
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:37
+msgid "The dashboard could not read its remote action totals. Refresh Diagnostics to try again."
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:39
 msgid "Redacted support summary"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "Redacted support summary copied to the clipboard."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "The summary could not be copied automatically. Select it and copy it manually."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "Copy Support Summary"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "Redacted support summary downloaded."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "The summary could not be downloaded automatically. Use Copy Support Summary instead."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "Download Support Summary"
 msgstr ""
 
