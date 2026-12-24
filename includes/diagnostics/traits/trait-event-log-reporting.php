@@ -90,15 +90,16 @@ trait Alynt_Drime_Backups_Dashboard_Event_Log_Reporting {
 	}
 
 	/**
-	 * Gets event counts and last-event metadata.
+	 * Gets aggregate counts and last-event metadata for the retained buffer.
 	 *
 	 * @since 0.1.0
 	 *
 	 * @return array<string,mixed>
 	 */
 	public function summary() {
-		$events  = $this->recent_events( 1000 );
-		$summary = array(
+		$settings = $this->settings();
+		$events   = array_slice( $this->filter_retained_events( $this->stored_events(), (int) $settings['retention_days'] ), 0, 1000 );
+		$summary  = array(
 			'total'         => count( $events ),
 			'last_event_at' => '',
 			'levels'        => array(),
