@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Report the full retained diagnostics event count in Diagnostics and Support Copy, without increasing the recent-list or export limits.
+
+## 0.1.91 - 2026-12-24
+
+### Fixed
+
 - Show a refresh notice when Diagnostics cannot read fleet remote-action totals. Mark those totals unavailable in Support Copy instead of exporting zeroes or partial results, while keeping independent diagnostics visible.
 
 ## 0.1.90 - 2026-12-22
