@@ -26,6 +26,7 @@ trait Alynt_Drime_Backups_Dashboard_Remote_Action_Repository_Summary {
 	/**
 	 * Reports the last support summary outcome without exposing SQL details.
 	 *
+	 * @since 0.1.91
 	 * @internal Used by Diagnostics to reject unreadable totals.
 	 * @return bool Whether the most recent summary read failed.
 	 */
