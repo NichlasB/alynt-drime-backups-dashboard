@@ -23,6 +23,42 @@ Use this checklist to track release-candidate readiness for the `Alynt Drime Bac
 
 - Run `npm run check:structure` during file-structure and release-readiness passes. This fails if runtime include files exceed 300 lines or test support helpers exceed 150 lines, and prints the largest files for quick review.
 
+## Release Handoffs
+
+> Within the current authorization, keep one Goal running through routine stages until the next decision the user actually needs to make. Do not ask for ‘Proceed’ after a green CI run, completed backport, candidate preparation, review, packaging, or preview. Give progress updates along the way and one consolidated handoff at the next real decision. Honor any narrower scope the user explicitly sets.
+
+Use this rule with the existing canonical pre-release workflow and Site
+Operations rules; it changes when to hand off, not what is authorized.
+
+1. **Development → publication approval.** Reconcile the prior rollout when
+   applicable, select a coherent patch batch, then carry it through
+   implementation, CI, backporting, candidate preparation, canonical review,
+   any already-authorized disposable lifecycle proof, ZIP inspection, and one
+   read-only release preview. Check required annotations, translations, and
+   version metadata before freezing the candidate. Keep every result bound to
+   the ref or artifact it actually verified.
+2. **Publication approval → deployment approval.** Publish only the approved
+   exact candidate and verify the automatically generated release asset.
+   Continue into the disposable updater proof only when the exact fixture
+   target is confirmed and the run is authorized. Where the governing workflow
+   permits it, include exact fixture confirmation in the same handoff as
+   publication approval. After passing proof and verified cleanup, prepare the
+   read-only deployment preview without live contact.
+3. **Deployment approval → closeout.** Within the approved scope, verify the
+   backup confirmation and live baseline, deploy, verify the next natural
+   poll, and carry authorized documentation and reconciliation through
+   exact-head CI. If the poll requires a wait, schedule an appropriate
+   one-off check when available; otherwise state the exact resume condition.
+   Reuse verified evidence rather than repeating live checks.
+
+**This handoff rule grants no authority.** Publication still requires explicit
+approval after the exact-candidate preview. Live deployment still requires
+separate explicit approval naming the live target and confirming a fresh,
+restorable backup. Preserve mandatory fixture confirmations, platform
+approvals, cleanup checks, and stop conditions. When authority is missing,
+ask once for the exact decision and explain why existing approval does not
+cover it. Do not repeatedly poll or ask while waiting for a human decision.
+
 ## Current Feature Workflow Tracking
 
 - [x] Current `0.1.62` patch scope is implemented in commits `deac3d1`, `a3573ea`, `7aa27c6`, and `1534231`, plus the release-prep metadata commit in this repository.

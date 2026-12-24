@@ -20,6 +20,8 @@ Before changing code:
 
 If a required file is missing or instructions conflict, stop before editing and report the conflict.
 
+For release work, read [Release Handoffs](PRE_RELEASE_CHECKLIST.md#release-handoffs) in the Dashboard checklist.
+
 ## Operating Contract
 
 - Confirm the requested outcome, target, affected behavior, and non-goals.
