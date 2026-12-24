@@ -1,5 +1,68 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.91 Support Copy action-totals availability rollout — 2026-12-24
+
+The [published v0.1.91 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.91)
+resolves to `c92e7ea436ddf2c06647835ffdea95c6c28bb42a` on
+`release/0.1.91-support-copy-action-totals-availability`, based on
+released v0.1.90. Diagnostics now shows one accessible refresh notice
+when fleet remote-action totals cannot be read. Support Copy reports
+`actions.available: false`, retains the action boundary metadata, and
+omits unverified counts and timestamps. Verified totals and independent
+diagnostics are unchanged.
+
+- [Ordinary CI 51651720150](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51651720150)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 51466302320](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51466302320)
+  used harness `0edc3be72e7ef2f71233fcb170376bd6dc93e649` against candidate
+  `bd0ec9be0307872f74716d597c4d9494597078b6` and released v0.1.90. It
+  covered populated upgrade, independent fresh-prefix setup, deactivation,
+  default uninstall, data and schedule preservation, and fixture cleanup.
+  Its applicability carries across the sole `@since 0.1.91` DocBlock addition
+  with identical non-comment PHP tokens; it was not rerun at the tag.
+- [Automatic Build Release run 51658236319](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51658236319)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.91/alynt-drime-backups-dashboard-0.1.91.zip)
+  (303,315 bytes, SHA-256
+  `1126c745829b23f0c4338f2463148a48d821d794231dd2e058f42d80e5c33154`).
+  All 150 runtime file paths and bytes matched the inspected local ZIP.
+- On the disposable loopback fixture `adb-updater-0191`, Alynt Plugin Updater
+  1.1.5 discovered v0.1.91 from active v0.1.90. One native WordPress upgrade
+  installed the digest-matched published ZIP. All 150 installed files,
+  active v0.1.91, schema 8, three seeded records, four options including
+  source policies, three schedules, and the active plugin list were verified.
+  No reoffer or retry; the fixture directory, its processes, and both
+  loopback listeners were independently verified absent.
+- After fresh restorable files-and-database backup confirmation, the approved
+  Dashboard-only replacement on `control-sitesmanage` verified active
+  v0.1.90, schema 8, and all 150 baseline files before the write. The target
+  ZIP digest matched locally and on the server. SCP and WP-CLI replaced only
+  Dashboard, without separate activation. Active v0.1.91, all 150 installed
+  files, unchanged schema, active plugins, policies, Diagnostics/retention
+  and schedule settings, and owned staging cleanup were verified.
+- The recorded read-only check at 23:46:39 CET verified the natural poll
+  advanced from 23:38:19 to 23:53:19 CET at the unchanged 900-second interval.
+  Fresh snapshots `89203`–`89206`, above pre-window high-water mark `89202`,
+  covered all four sites due at capture, matched by site ID. That evidence
+  applies to this poll window, not general fleet coverage. No forced poll,
+  schedule change, production test write, direct client-site contact,
+  rollback, or restore occurred. Reconciliation used the rollout record
+  without reconnecting or repeating a proof.
+
+### Support Copy action-totals reconciliation with development
+
+At master `1e8d38160e96df50ec5f8fa12472a32404d3b2bd`, the affected Diagnostics
+class and Support Copy data traits match the tagged runtime after mapping the
+reorganized paths. The repository summary trait differs only by the release
+DocBlock annotation. Both admin renderers show the same remote-action refresh
+notice and keep Support Copy available for independently verified evidence;
+master's separate early return on JSON encoding failure predates this fix and
+was not part of the backport. The focused regression file is byte-identical
+and passed on both refs (6 tests / 214 assertions per ref), covering verified
+zeroes, unavailable and partial reads, recovery, both export surfaces, and
+preserved query and redaction boundaries. Each POT has one matching entry at
+its current renderer location. No material runtime fix, test, or translation
+is missing from master.
+
 ## Dashboard v0.1.90 Diagnostics local-removal count availability rollout — 2026-12-23
 
 The [published v0.1.90 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.90)
