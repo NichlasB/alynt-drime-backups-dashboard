@@ -30,19 +30,21 @@ if ( dashboard ) {
 	const beginTransferFeedback = ( button ) => {
 		const container = button.closest( '.adbd-panel' ) || button.parentElement;
 		const status = container ? container.querySelector( '.adbd-copy-status' ) : null;
-		// Copy and Download may share a live region. Only its newest action can announce.
+		// Copy and Download may share a panel. Only its newest action can request feedback or move focus.
 		const feedback = {};
 		if ( status ) {
 			activeTransferFeedback.set( status, feedback );
 			status.textContent = '';
 		}
 
-		return ( message ) => {
-			if ( ! status || activeTransferFeedback.get( status ) !== feedback ) return;
+		const isCurrent = () => ! status || activeTransferFeedback.get( status ) === feedback;
+		const announce = ( message ) => {
+			if ( ! status || ! isCurrent() ) return;
 			window.setTimeout( () => {
-				if ( activeTransferFeedback.get( status ) === feedback ) status.textContent = message;
+				if ( isCurrent() ) status.textContent = message;
 			}, 10 );
 		};
+		return { announce, isCurrent };
 	};
 
 	const fallbackCopy = ( field ) => {
@@ -63,7 +65,7 @@ if ( dashboard ) {
 		button.hidden = false;
 		button.addEventListener( 'click', async () => {
 			if ( button.disabled ) return;
-			const announce = beginTransferFeedback( button );
+			const { announce, isCurrent } = beginTransferFeedback( button );
 			const field = enhancementField( button, 'copyTarget' );
 
 			if ( ! field ) {
@@ -95,7 +97,7 @@ if ( dashboard ) {
 							( focusAtClick === button && currentFocus === document.body );
 					}
 				}
-				if ( ! copied && allowFallback ) {
+				if ( ! copied && allowFallback && isCurrent() ) {
 					usedFallback = true;
 					copied = fallbackCopy( field );
 				}
@@ -107,7 +109,7 @@ if ( dashboard ) {
 				button.removeAttribute( 'aria-busy' );
 				button.textContent = originalLabel;
 				const currentFocus = document.activeElement;
-				if ( copied && focusAtClick === button && (
+				if ( copied && isCurrent() && focusAtClick === button && (
 					currentFocus === document.body || ( usedFallback && currentFocus === field )
 				) ) {
 					button.focus( { preventScroll: true } );
@@ -123,7 +125,7 @@ if ( dashboard ) {
 		button.hidden = false;
 		button.addEventListener( 'click', () => {
 			if ( button.disabled ) return;
-			const announce = beginTransferFeedback( button );
+			const { announce } = beginTransferFeedback( button );
 			const field = enhancementField( button, 'downloadTarget' );
 
 			if ( ! field ) {

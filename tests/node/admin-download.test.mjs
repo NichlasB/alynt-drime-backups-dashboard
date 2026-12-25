@@ -119,3 +119,42 @@ test( 'a download does not suppress a pending result from a different panel', as
 	assert.equal( f.status.textContent, 'Started' );
 	assert.equal( eventStatus.textContent, 'Events copied' );
 } );
+
+test( 'a newer download prevents stale clipboard fallback even when focus has not moved', async () => {
+	const f = transferFixture();
+	f.boot();
+	let deny;
+	let fallbackCalls = 0;
+	f.navigator.clipboard.writeText = () => new Promise( ( resolve, reject ) => { deny = reject; } );
+	f.document.execCommand = () => { fallbackCalls++; return true; };
+	const previouslyFocused = f.element();
+	previouslyFocused.focus();
+	const pending = f.copy.emit( 'click' );
+	await f.button.emit( 'click' );
+	deny( new Error( 'clipboard permission denied' ) );
+	await pending;
+	f.flush();
+	assert.equal( fallbackCalls, 0 );
+	assert.equal( f.fields.get( 'summary' ).selected, undefined );
+	assert.equal( f.document.activeElement, previouslyFocused );
+	assert.equal( f.copy.disabled, false );
+	assert.equal( f.status.textContent, 'Started' );
+} );
+
+test( 'a newer download prevents stale focus restoration after native copy succeeds', async () => {
+	const f = transferFixture();
+	f.boot();
+	let finish;
+	f.navigator.clipboard.writeText = () => new Promise( resolve => { finish = resolve; } );
+	f.copy.focus();
+	const pending = f.copy.emit( 'click' );
+	// A browser can leave focus on the document when the Copy button becomes disabled.
+	f.document.activeElement = f.document.body;
+	await f.button.emit( 'click' );
+	finish();
+	await pending;
+	f.flush();
+	assert.equal( f.document.activeElement, f.document.body );
+	assert.equal( f.copy.disabled, false );
+	assert.equal( f.status.textContent, 'Started' );
+} );
