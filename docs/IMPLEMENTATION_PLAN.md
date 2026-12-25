@@ -1,5 +1,60 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.94 admin copy and download feedback rollout — 2026-12-25
+
+The [published v0.1.94 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.94)
+resolves to `d0238029421d82408bb09e4e6011703e03d795d9` on
+`release/0.1.94-admin-copy-download-feedback`, based on released v0.1.93.
+A delayed native clipboard denial no longer steals focus after the user
+moves to another control. A thrown legacy copy does not retry, and Support
+Copy reports that the download was requested, not that the browser saved it.
+Payloads, guards, schema and compatibility are unchanged.
+
+- [Ordinary CI 51797865014](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51797865014)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 51798150976](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51798150976)
+  used test-only harness `b7e5a0207497199ec3c9408aac381220ddf76669` pinned
+  to the exact candidate and v0.1.93. It covered a populated upgrade,
+  independent fresh-prefix setup, schema 8 and seeded-state preservation,
+  deactivation, default uninstall, and exact fixture cleanup.
+- [Automatic Build Release run 51798969544](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51798969544)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.94/alynt-drime-backups-dashboard-0.1.94.zip)
+  (303,528 bytes, SHA-256
+  `c0bb97421082ad5517276a879a217259d27b80db62756c38862e2ca3be00e1ac`).
+  Every runtime path and file byte matched the inspected local ZIP.
+- In the disposable loopback fixture `adb-updater-0194`, Alynt Plugin Updater
+  1.1.5 discovered v0.1.94 and one native WordPress upgrade installed the
+  digest-matched ZIP from v0.1.93. Active v0.1.94 and all 150 installed files
+  were verified. Schema 8, three seeded records, four options including
+  source policies, three schedules and the active plugin list were preserved.
+  No reoffer or retry; independent cleanup found no fixture, reserved port
+  listener or owned process remaining.
+- After the owner confirmed a fresh, restorable files-and-database backup,
+  the approved replacement on `control-sitesmanage` verified active v0.1.93,
+  schema 8, and the 150-file baseline. The pinned ZIP digest matched locally
+  and on the server. SCP and WP-CLI replaced only Dashboard without separate
+  activation. Active v0.1.94, all 150 files, unchanged schema, active plugins,
+  policies, settings and schedules, and both staging cleanups were verified.
+- The recorded read-only check at 15:46:36 CET confirmed that the natural
+  poll advanced from 15:38:19 to 15:53:19 CET at the unchanged 900-second
+  interval. Fresh snapshot `89697`, above pre-window high-water mark
+  `89696`, matched the one due site by site ID. This is evidence for the
+  observed window only. No forced poll, schedule change, production test
+  write, direct client-site contact, rollback or restore occurred.
+  Reconciliation reused the records without live contact or proof reruns.
+
+### Admin copy and download feedback reconciliation with development
+
+At master `6cc367fecf17ac37a1f63705b3fc72519e0d461b`, the clipboard denial
+and single-fallback logic match the release, with separate development-only
+behavior surrounding them. Both Node regressions and their DOM test double
+are identical. The download-request renderer matches byte for byte after
+mapping the reorganized path; its focused test has the same assertions,
+with only a different include path and a standalone textarea shim on master.
+Both POTs contain the same message with the correct renderer reference.
+The two Node regressions and the two Support Copy tests (19 PHP assertions)
+passed together on master. No shipped fix, test or translation needs porting.
+
 ## Dashboard v0.1.93 Diagnostics export reliability rollout — 2026-12-25
 
 The [published v0.1.93 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.93)
