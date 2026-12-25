@@ -67,7 +67,7 @@ jobs:
         run: node --test tests/node/source-policy-fpm-response-checkpoint.test.mjs
 
       - name: Run admin clipboard recovery regressions
-        run: node --test tests/node/admin-copy-recovery.test.mjs
+        run: node --test tests/node/admin-copy-recovery.test.mjs tests/node/admin-copy.test.mjs
 
       - name: Run PHPCS
         run: npm run lint

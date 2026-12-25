@@ -56,6 +56,7 @@ if ( dashboard ) {
 			}
 
 			let copied = false;
+			let usedFallback = false;
 			const focusAtClick = document.activeElement;
 			const originalLabel = button.textContent;
 			const busyLabel = button.dataset.busyLabel || originalLabel;
@@ -79,6 +80,7 @@ if ( dashboard ) {
 					}
 				}
 				if ( ! copied && allowFallback ) {
+					usedFallback = true;
 					copied = fallbackCopy( field );
 				}
 			} catch ( error ) {
@@ -88,6 +90,12 @@ if ( dashboard ) {
 				button.removeAttribute( 'aria-disabled' );
 				button.removeAttribute( 'aria-busy' );
 				button.textContent = originalLabel;
+				const currentFocus = document.activeElement;
+				if ( copied && focusAtClick === button && (
+					currentFocus === document.body || ( usedFallback && currentFocus === field )
+				) ) {
+					button.focus( { preventScroll: true } );
+				}
 			}
 
 			announceCopyResult(
