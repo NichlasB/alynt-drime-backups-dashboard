@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.97 - 2026-12-25
+
+### Fixed
+
+- Prevent an earlier Support Copy action from starting fallback copy or stealing focus after you request a download.
+
 ## 0.1.96 - 2026-12-25
 
 ### Fixed
