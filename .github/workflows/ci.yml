@@ -69,5 +69,8 @@ jobs:
       - name: Run admin clipboard recovery regressions
         run: node --test tests/node/admin-copy-recovery.test.mjs tests/node/admin-copy.test.mjs
 
+      - name: Run admin download resource regressions
+        run: node --test tests/node/admin-download.test.mjs
+
       - name: Run PHPCS
         run: npm run lint
