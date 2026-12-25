@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.95 - 2026-12-25
+
+### Fixed
+
+- Return keyboard focus after a successful fallback copy while respecting a field the user selected during a native clipboard request.
+- Keep the Support Copy download URL available for browser handoff, and clean up temporary download resources even when an error occurs.
+
 ## 0.1.94 - 2026-12-25
 
 ### Fixed
