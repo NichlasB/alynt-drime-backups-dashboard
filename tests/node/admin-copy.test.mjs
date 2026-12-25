@@ -60,3 +60,20 @@ test( 'native clipboard receives the unchanged textarea value', async () => {
 	await f.button.emit( 'click' );
 	assert.deepEqual( f.copied, [ f.field.value ] );
 } );
+
+test( 'native clipboard completion leaves focus in a source field the user selected', async () => {
+	const f = copyFixture();
+	let finish;
+	f.navigator.clipboard.writeText = () => new Promise( resolve => { finish = resolve; } );
+	f.boot();
+	f.button.focus();
+	const pending = f.button.emit( 'click' );
+	f.field.focus();
+	f.field.select();
+	finish();
+	await pending;
+	f.flush();
+	assert.equal( f.document.activeElement, f.field );
+	assert.equal( f.field.selected, true );
+	assert.equal( f.status.textContent, 'Copied' );
+} );
