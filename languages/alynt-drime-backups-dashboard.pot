@@ -2011,7 +2011,7 @@ msgid "Copy Support Summary"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41
-msgid "Redacted support summary downloaded."
+msgid "Redacted support summary download requested."
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-support-output.php:41

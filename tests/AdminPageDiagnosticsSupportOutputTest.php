@@ -67,7 +67,8 @@ class AdminPageDiagnosticsSupportOutputTest extends TestCase {
 		$this->assertStringContainsString( 'class="button adbd-download-button"', $html );
 		$this->assertStringContainsString( 'data-download-target="adbd-support-copy"', $html );
 		$this->assertStringContainsString( 'data-download-filename="alynt-drime-dashboard-support-summary.json"', $html );
-		$this->assertStringContainsString( 'Redacted support summary downloaded.', $html );
+		$this->assertStringContainsString( 'data-success-message="Redacted support summary download requested."', $html );
+		$this->assertStringNotContainsString( 'Redacted support summary downloaded.', $html );
 		$this->assertStringContainsString( 'Use Copy Support Summary instead.', $html );
 		$this->assertStringContainsString( 'aria-live="polite"', $html );
 	}
