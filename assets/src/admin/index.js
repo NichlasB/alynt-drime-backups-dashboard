@@ -66,7 +66,8 @@ if ( dashboard ) {
 			}
 
 			let copied = false;
-			const triggerHadFocus = document.activeElement === button;
+			const focusAtClick = document.activeElement;
+			const triggerHadFocus = focusAtClick === button;
 			const originalLabel = button.textContent;
 			const busyLabel = button.dataset.busyLabel || originalLabel;
 
@@ -76,18 +77,23 @@ if ( dashboard ) {
 			button.textContent = busyLabel;
 
 			try {
+				let allowFallback = true;
 				if ( navigator.clipboard && window.isSecureContext ) {
-					await navigator.clipboard.writeText( field.value );
-					copied = true;
-				} else {
+					try {
+						await navigator.clipboard.writeText( field.value );
+						copied = true;
+					} catch ( error ) {
+						// Legacy copy moves focus; do not interrupt navigation during a permission prompt.
+						const currentFocus = document.activeElement;
+						allowFallback = currentFocus === focusAtClick ||
+							( focusAtClick === button && currentFocus === document.body );
+					}
+				}
+				if ( ! copied && allowFallback ) {
 					copied = fallbackCopy( field );
 				}
 			} catch ( error ) {
-				try {
-					copied = fallbackCopy( field );
-				} catch ( fallbackError ) {
-					copied = false;
-				}
+				copied = false;
 			} finally {
 				button.disabled = false;
 				button.removeAttribute( 'aria-disabled' );
