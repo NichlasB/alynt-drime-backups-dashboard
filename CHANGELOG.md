@@ -2,7 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 0.1.94 - 2026-12-25
+
+### Fixed
+
+- Preserve focus when clipboard permission is denied after the user moves to another control, and avoid retrying a failed legacy copy.
+- Report that the Support Copy download was requested, without claiming that the browser saved the file.
+
+## 0.1.93 - 2026-12-25
 
 ### Fixed
 
