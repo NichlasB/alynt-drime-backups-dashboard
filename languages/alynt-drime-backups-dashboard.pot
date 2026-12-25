@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Alynt Drime Backups Dashboard 0.1.92\n"
+"Project-Id-Version: Alynt Drime Backups Dashboard 0.1.93\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/alynt-drime-backups-dashboard\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -540,8 +540,8 @@ msgid "Dashboard pairing token"
 msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:65
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:53
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:55
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:41
 #: includes/traits/trait-admin-page-request-backup-detail-helpers.php:90
 msgid "Copying…"
 msgstr ""
@@ -684,7 +684,7 @@ msgid "Generate Pairing Token"
 msgstr ""
 
 #: includes/traits/trait-admin-page-add-site.php:136
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:73
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:76
 #: includes/traits/trait-admin-page-site-detail.php:124
 msgid "Cancel"
 msgstr ""
@@ -889,13 +889,13 @@ msgstr ""
 
 #: includes/traits/trait-admin-page-backup-source-evidence.php:48
 #: includes/traits/trait-admin-page-basic-detail-helpers.php:72
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:36
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:38
 msgid "Yes"
 msgstr ""
 
 #: includes/traits/trait-admin-page-backup-source-evidence.php:48
 #: includes/traits/trait-admin-page-basic-detail-helpers.php:72
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:36
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:38
 msgid "No"
 msgstr ""
 
@@ -1142,7 +1142,6 @@ msgid "Use this only when WPvivid backups are intentionally handled outside Alyn
 msgstr ""
 
 #: includes/traits/trait-admin-page-cleanup-preview-helpers.php:34
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:180
 #: includes/traits/trait-admin-page-remote-action-history-filters.php:142
 #: includes/traits/trait-admin-page-remote-action-history-helpers.php:135
 msgid "Cleanup Preview"
@@ -1276,249 +1275,218 @@ msgstr ""
 msgid "Not active"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:34
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:36
 msgid "Structured Event Log"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:35
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:37
 msgid "Structured event log summary"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:36
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:38
 msgid "Logging enabled"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:37
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:39
 #: includes/traits/trait-admin-page-diagnostics-settings.php:48
 msgid "Minimum severity"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:38
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:40
 msgid "Event storage backend"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:38
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:40
 msgid "Autoload-disabled option ring buffer"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:39
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:41
 msgid "Retained events"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:40
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:42
 msgid "Last event"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:45
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:47
 msgid "Redacted Event Export"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:46
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:48
 msgid "Copy this local, redacted event export only when support needs diagnostic event context. Secret-bearing keys are masked before storage and export."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:48
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:50
 msgid "The redacted event export could not be prepared. Please try again after refreshing the page."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:50
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:52
 msgid "Redacted diagnostics event export"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:53
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:55
 msgid "Redacted event export copied to the clipboard."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:53
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:55
 msgid "The export could not be copied automatically. Select it and copy it manually."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:53
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:55
 msgid "Copy Event Export"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:68
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:71
 msgid "Confirm clearing the local diagnostics event buffer."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:68
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:71
 msgid "This permanently removes the retained redacted events shown above. It does not change site snapshots, pairing, polling, client sites, backups, or Drime data."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:72
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:75
 msgid "Clearing…"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:72
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:75
 msgid "Confirm Clear Diagnostics Events"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:78
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:81
 msgid "Review Clearing Diagnostics Events"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:95
 msgid "Operator Action History"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:97
 msgid "This always-on local audit history records dashboard actions such as pairing-token creation, local revocation, manual checks, scheduled polling pause/resume, and diagnostics changes. It is separate from optional diagnostic logging and stores only redacted context."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:99
 msgid "Operator action history summary"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:100
 msgid "Retained actions"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:101
 msgid "Last action"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:102
 #: includes/traits/trait-admin-page-diagnostics-overview.php:59
 msgid "Retention window"
 msgstr ""
 
 #. translators: %d: retention days.
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:102
 #: includes/traits/trait-admin-page-diagnostics-overview.php:59
 #, php-format
 msgid "%d days"
 msgstr ""
 
 #. translators: %d: retention days.
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:103
 msgid "Storage limit"
 msgstr ""
 
 #. translators: %d: maximum retained audit events.
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:103
 #, php-format
 msgid "%d actions"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:118
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:126
 msgid "Recent operator actions"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:121
 msgid "No operator actions yet"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:122
 msgid "Dashboard-local actions will appear here after an administrator creates a pairing token, runs Check Now, pauses or resumes scheduled polling, revokes a local record, or changes diagnostics settings."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:127
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:210
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:103
 msgid "Time"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:128
 msgid "Actor"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:129
 #: includes/traits/trait-admin-page-remote-action-history-helpers.php:55
 msgid "Action"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:130
 msgid "Outcome"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:131
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:215
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:108
 msgid "Context"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:159
 msgid "Unknown user"
 msgstr ""
 
 #. translators: %d: WordPress user ID.
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:164
 #, php-format
 msgid "User ID %d"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:178
 #: includes/traits/trait-admin-page-polling-detail-helpers.php:154
 msgid "Check Now"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:179
 msgid "Clear Diagnostics Events"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:181
 msgid "Create Pairing Token"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:182
 #: includes/traits/trait-admin-page-polling-detail-helpers.php:174
 msgid "Pause Polling"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:183
 msgid "Preview Schedule Rollback"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:184
 #: includes/traits/trait-admin-page-remote-action-history-filters.php:138
 #: includes/traits/trait-admin-page-request-backup-detail-helpers.php:35
 #: includes/traits/trait-admin-page-request-backup-detail-helpers.php:63
 msgid "Request Backup Now"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:185
 #: includes/traits/trait-admin-page-polling-detail-helpers.php:174
 msgid "Resume Polling"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:186
 msgid "Revoke Local Pairing"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:187
 msgid "Apply Schedule Change"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:188
 #: includes/traits/trait-admin-page-schedule-management-form-helpers.php:114
 msgid "Preview Schedule Change"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:189
 msgid "Update Diagnostics Settings"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:202
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:209
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:95
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:102
 msgid "Recent diagnostic events"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:205
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:98
 msgid "No structured diagnostics events are currently stored."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:211
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:104
 msgid "Level"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:212
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:105
 msgid "Category"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:213
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:106
 msgid "Code"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-event-log.php:214
+#: includes/traits/trait-admin-page-diagnostics-event-log.php:107
 msgid "Message"
 msgstr ""
 
@@ -1985,35 +1953,35 @@ msgstr ""
 msgid "The support summary could not be prepared. Please try again after refreshing the page."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:34
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:37
 msgid "The dashboard could not read its remote action totals. Refresh Diagnostics to try again."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:36
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:39
 msgid "Redacted support summary"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "Redacted support summary copied to the clipboard."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "The summary could not be copied automatically. Select it and copy it manually."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "Copy Support Summary"
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "Redacted support summary downloaded."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "The summary could not be downloaded automatically. Use Copy Support Summary instead."
 msgstr ""
 
-#: includes/traits/trait-admin-page-diagnostics-support-output.php:38
+#: includes/traits/trait-admin-page-diagnostics-support-output.php:41
 msgid "Download Support Summary"
 msgstr ""
 

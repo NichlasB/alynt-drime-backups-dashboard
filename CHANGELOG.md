@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Withhold Support Copy and Redacted Event Export controls when JSON cannot be generated, instead of offering a misleading empty payload. The existing refresh notices and valid exports are unchanged.
+
+## 0.1.92 - 2026-12-25
+
+### Fixed
+
 - Report the full retained diagnostics event count in Diagnostics and Support Copy, without increasing the recent-list or export limits.
 
 ## 0.1.91 - 2026-12-24
