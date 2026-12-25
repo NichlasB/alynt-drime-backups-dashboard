@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mariadb@sha256:161be354206906ea8584929bde5ac59cdce0770fbfd5dd76131429f7dd80aab5
+    network_mode: none
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ADB_ROOT_PASSWORD:?}
+      MYSQL_DATABASE: adb_owned
+      MYSQL_USER: adb_owned
+      MYSQL_PASSWORD: ${ADB_DB_PASSWORD:?}
+    volumes:
+      - db:/var/lib/mysql
+      - socket:/run/mysqld
+  wordpress:
+    image: wordpress@sha256:7d7597a9d04a5db4da0ea4b585673762097261851e49a0ba2adcdd5b06634517
+    network_mode: none
+    environment:
+      WORDPRESS_DB_HOST: localhost:/run/mysqld/mysqld.sock
+      WORDPRESS_DB_NAME: adb_owned
+      WORDPRESS_DB_USER: adb_owned
+      WORDPRESS_DB_PASSWORD: ${ADB_DB_PASSWORD:?}
+      WORDPRESS_CONFIG_EXTRA: >-
+        define('DISABLE_WP_CRON', true);
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+        define('DISALLOW_FILE_MODS', true);
+        define('WP_HTTP_BLOCK_EXTERNAL', true);
+        define('WP_HOME', 'http://adb-lifecycle.invalid');
+        define('WP_SITEURL', WP_HOME);
+    volumes:
+      - web:/var/www/html
+      - socket:/run/mysqld
+      - ${GITHUB_WORKSPACE:?}/.lifecycle-candidate:/adb-candidate:ro
+      - ${GITHUB_WORKSPACE:?}/.lifecycle-baseline:/adb-baseline:ro
+      - ./owned-lifecycle.php:/adb-lifecycle.php:ro
+volumes:
+  db:
+  web:
+  socket:
