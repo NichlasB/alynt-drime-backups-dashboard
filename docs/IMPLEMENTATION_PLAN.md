@@ -1,5 +1,57 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.96 Support Copy feedback rollout — 2026-12-25
+
+The [published v0.1.96 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.96)
+resolves to `a84d26934253b23065a64e8c9b48449bf4d8094d` on
+`release/0.1.96-support-transfer-feedback`, based on released v0.1.95.
+Support Copy keeps the most recent Copy or Download result in its status
+region; a delayed clipboard result or queued announcement cannot replace it.
+Other panels keep their own announcements. Export payloads, redaction,
+guards, schema and compatibility are unchanged.
+
+- [Ordinary CI 51819714039](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51819714039)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 51819939701](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51819939701/job/160204314655)
+  used test-only harness `aa30c9b94526674a07099b991296463fd447f1be` pinned
+  to the exact candidate and v0.1.95. It covered a populated upgrade,
+  independent fresh-prefix setup, schema 8 and seeded-state preservation,
+  deactivation, default uninstall, and exact fixture cleanup.
+- [Automatic Build Release run 51826892614](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51826892614)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.96/alynt-drime-backups-dashboard-0.1.96.zip)
+  (303,794 bytes, SHA-256
+  `76f4d550e76d5111ff26f72d461bb14b8bd5d615aa4e4302eef7285cdd6c2458`).
+  Every runtime path and file byte matched the inspected local ZIP.
+- The first disposable updater attempt on `adb-updater-0196` stopped before
+  installation: the fresh fixture queried WordPress's cache-only offer before
+  fetching release metadata through Alynt Plugin Updater. No upgrade request
+  was sent; exact cleanup was verified.
+- The separately approved corrected run used Alynt Plugin Updater 1.1.5's
+  authenticated single-plugin check, verified the genuine WordPress offer, and
+  submitted one native AJAX upgrade from active v0.1.95. The streamed ZIP
+  matched the published digest, and active v0.1.96, all 150 files, schema 8,
+  three seeded records, four options including policies and settings, three
+  schedules, and the active plugin list were verified. No update was reoffered.
+  Independent cleanup found no fixture, reserved listeners or owned processes.
+- The approved live-only rollout to `control-sitesmanage` finished on
+  December 25 at 19:41:46 CET after confirmation of a fresh, restorable
+  files-and-database backup. The preflight verified active v0.1.95, schema 8
+  and the exact 150-file baseline. Only Dashboard was replaced, without
+  separate activation. Active v0.1.96 and all 150 installed files were verified
+  with schema, active plugins, policies, settings and schedules unchanged.
+  The owned staging was removed.
+- The recorded read-only check at 20:09:39 CET confirmed active v0.1.96 and
+  natural poll advancement from 19:53:19 to 20:08:19 CET at the unchanged
+  15-minute interval. Fresh snapshots `89823`–`89836`, above the pre-poll
+  high-water mark `89822`, covered all 14 due sites, matched by site ID in
+  that window. No poll was forced, and no client site was contacted directly.
+- Development master at `ae3127d0014b1dabf098b3bdf2fcc97b9f28777c`
+  already carries the same per-region feedback behavior, matching transfer
+  test and DOM helper files, and the same translated outcome messages with
+  development-layout source references. Development-only field admission,
+  form and endpoint-preview changes were not part of the release. No runtime
+  port, proof rerun or live contact was needed for reconciliation.
+
 ## Dashboard v0.1.95 admin transfer reliability rollout — 2026-12-25
 
 The [published v0.1.95 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.95)
