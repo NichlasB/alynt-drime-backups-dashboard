@@ -1,5 +1,60 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.93 Diagnostics export reliability rollout — 2026-12-25
+
+The [published v0.1.93 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.93)
+resolves to `cf929264d9999c7dc29d57a894461aed9d30452f` on
+`release/0.1.93-diagnostics-export-reliability`, based on released v0.1.92.
+If JSON encoding fails, Support Copy and Redacted Event Export show their
+existing refresh notices without offering placeholder empty JSON. Valid
+exports, genuine empty event logs, guards, schema and compatibility are
+unchanged.
+
+- [Ordinary CI 51785742141](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51785742141)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 51785907332](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51785907332)
+  used test-only harness `0d5f263dd7bc0219b532e2a7653f5d6995a0aeb2` pinned
+  to the exact candidate and v0.1.92. It covered a populated upgrade,
+  independent fresh-prefix setup, schema 8 and seeded-state preservation,
+  deactivation, default uninstall, and exact fixture cleanup.
+- [Automatic Build Release run 51789605073](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51789605073)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.93/alynt-drime-backups-dashboard-0.1.93.zip)
+  (303,365 bytes, SHA-256
+  `f2a5067ab9674530ec68eaddefe109a78a74051a991f5cda27f8adc1e4407518`).
+  Every runtime path and file byte matched the inspected local ZIP.
+- In the disposable loopback fixture `adb-updater-0193`, Alynt Plugin Updater
+  1.1.5 discovered v0.1.93 and one native WordPress upgrade installed the
+  digest-matched ZIP from v0.1.92. Active v0.1.93 and all 150 installed files
+  were verified. Schema 8, three seeded records, four options including
+  source policies, three schedules and the active plugin list were preserved.
+  No reoffer or retry; independent cleanup found no fixture, reserved port
+  listener or owned process remaining.
+- After the owner confirmed a fresh, restorable files-and-database backup,
+  the approved replacement on `control-sitesmanage` verified active v0.1.92,
+  schema 8, and the 150-file baseline. The pinned ZIP digest matched locally
+  and on the server. SCP and WP-CLI replaced only Dashboard without separate
+  activation. Active v0.1.93, all 150 files, unchanged schema, active plugins,
+  policies, settings and schedules, and both staging cleanups were verified.
+- The recorded read-only check at 14:31:37 CET confirmed the natural poll
+  advanced from 14:23:19 to 14:38:19 CET at the unchanged 900-second interval.
+  Fresh snapshots `89656`–`89667`, above the pre-window high-water mark
+  `89655`, covered all 12 sites due at capture, matched by site ID. This is
+  evidence for the observed window only. No forced poll, schedule change,
+  production test write, direct client-site contact, rollback or restore
+  occurred. Reconciliation reused the records without live contact or
+  proof reruns.
+
+### Diagnostics export reliability reconciliation with development
+
+At master `a95c32d7b2682905fff39e6fbdeeed657e2e0e55`, both rendering traits
+match the tagged release byte for byte after mapping the reorganized paths.
+Event Export's regression is identical. Support Copy keeps the same
+assertions and adds a standalone textarea-escaping shim; the shared
+rendering harness differs only by include paths. The two focused suites
+passed together on master (4 tests, 28 assertions). Each POT contains both
+refresh notices with the correct renderer references. No runtime, test or
+translation fix needs to be ported to master.
+
 ## Dashboard v0.1.92 retained diagnostics event totals rollout — 2026-12-25
 
 The [published v0.1.92 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.92)
