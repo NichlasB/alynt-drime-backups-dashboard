@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.96 - 2026-12-25
+
+### Fixed
+
+- Keep Support Copy feedback tied to the most recent Copy or Download action so a delayed result cannot replace it.
+
 ## 0.1.95 - 2026-12-25
 
 ### Fixed
