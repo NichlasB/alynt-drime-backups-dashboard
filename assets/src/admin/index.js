@@ -26,16 +26,24 @@ if ( dashboard ) {
 		focusRecoverableTarget( actionNotice );
 	}
 
-	const announceCopyResult = ( button, message ) => {
+	const activeTransferFeedback = new WeakMap();
+	const beginTransferFeedback = ( button ) => {
 		const container = button.closest( '.adbd-panel' ) || button.parentElement;
 		const status = container ? container.querySelector( '.adbd-copy-status' ) : null;
+		// Copy and Download may share a live region. Only its newest action can announce.
+		const feedback = {};
 
 		if ( status ) {
+			activeTransferFeedback.set( status, feedback );
 			status.textContent = '';
-			window.setTimeout( () => {
-				status.textContent = message;
-			}, 10 );
 		}
+
+		return ( message ) => {
+			if ( ! status || activeTransferFeedback.get( status ) !== feedback ) return;
+			window.setTimeout( () => {
+				if ( activeTransferFeedback.get( status ) === feedback ) status.textContent = message;
+			}, 10 );
+		};
 	};
 
 	const fallbackCopy = ( field ) => {
@@ -55,6 +63,7 @@ if ( dashboard ) {
 				return;
 			}
 
+			const announce = beginTransferFeedback( button );
 			let copied = false;
 			let usedFallback = false;
 			const focusAtClick = document.activeElement;
@@ -98,10 +107,7 @@ if ( dashboard ) {
 				}
 			}
 
-			announceCopyResult(
-				button,
-				copied ? button.dataset.successMessage : button.dataset.errorMessage
-			);
+			announce( copied ? button.dataset.successMessage : button.dataset.errorMessage );
 		} );
 	} );
 
@@ -114,6 +120,7 @@ if ( dashboard ) {
 				return;
 			}
 
+			const announce = beginTransferFeedback( button );
 			let url;
 			let link;
 			try {
@@ -127,9 +134,9 @@ if ( dashboard ) {
 				document.body.appendChild( link );
 				link.click();
 
-				announceCopyResult( button, button.dataset.successMessage );
+				announce( button.dataset.successMessage );
 			} catch ( error ) {
-				announceCopyResult( button, button.dataset.errorMessage );
+				announce( button.dataset.errorMessage );
 			} finally {
 				// Allow the browser to consume the download before releasing our URL.
 				if ( url ) window.setTimeout( () => window.URL.revokeObjectURL( url ), 1000 );
