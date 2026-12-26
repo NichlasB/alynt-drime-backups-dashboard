@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.99 - 2026-12-26
+
+### Fixed
+
+- Include the site name in View links on Sites, Archived Local Records, and Attention for screen-reader users.
+
 ## 0.1.98 - 2026-12-26
 
 ### Fixed
