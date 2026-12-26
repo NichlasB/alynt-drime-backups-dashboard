@@ -27,7 +27,7 @@ class AdminPageSiteDetailActionHistoryAvailabilityTest extends TestCase {
 		$db->later_error = $later_error;
 		$html            = $this->harness( $db )->render( 42, $db, $filter );
 
-		$this->assertStringContainsString( '<h4>Remote Action History</h4>', $html );
+		$this->assertStringContainsString( '<h4 id="adbd-remote-action-history">Remote Action History</h4>', $html );
 		$this->assertSame( 1, substr_count( $html, 'role="alert"><p>' . self::UNAVAILABLE ) );
 		$this->assertStringNotContainsString( self::EMPTY_HISTORY, $html );
 		$this->assertStringNotContainsString( self::NO_MATCH, $html );

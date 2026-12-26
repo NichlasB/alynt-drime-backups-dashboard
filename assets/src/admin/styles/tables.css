@@ -3,6 +3,10 @@
 	overflow-x: auto;
 }
 
+.adbd-wrap #adbd-remote-action-history {
+	scroll-margin-block-start: calc(var(--wp-admin--admin-bar--height, 46px) + 1rem);
+}
+
 .adbd-wrap table caption {
 	padding-block-end: 8px;
 	color: var(--adbd-subtle);

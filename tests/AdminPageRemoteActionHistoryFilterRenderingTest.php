@@ -35,6 +35,9 @@ class AdminPageRemoteActionHistoryFilterRenderingTest extends TestCase {
 		}
 
 		$this->assertStringContainsString( 'Filter History', $html );
+		$this->assertStringContainsString( '<h4 id="adbd-remote-action-history">Remote Action History</h4>', $html );
+		$this->assertStringContainsString( '<form method="get" class="tablenav adbd-history-filters" action="https://example.org/wp-admin/tools.php#adbd-remote-action-history">', $html );
+		$this->assertStringContainsString( 'name="site_id" value="7"', $html );
 		$this->assertStringContainsString( 'value="schedule_apply" selected="selected"', $html );
 		$this->assertStringContainsString( 'Showing 1 of 3 remote action requests.', $html );
 		$this->assertStringContainsString( 'Reset filters', $html );
@@ -64,6 +67,7 @@ class AdminPageRemoteActionHistoryFilterRenderingTest extends TestCase {
 
 		$this->assertStringContainsString( 'value="rate_limited" selected="selected"', $html );
 		$this->assertStringContainsString( 'Showing 1 of 3 remote action requests.', $html );
+		$this->assertStringContainsString( 'href="https://example.org/wp-admin/tools.php?page=alynt-drime-backups-dashboard&amp;tab=site&amp;site_id=7#adbd-remote-action-history">Reset filters</a>', $html );
 		$this->assertStringContainsString( 'Rate limited by client.', $html );
 		$this->assertStringNotContainsString( 'Schedule apply completed for Alynt scan/upload.', $html );
 		$this->assertStringNotContainsString( 'Schedule preview completed for Alynt scan/upload.', $html );
