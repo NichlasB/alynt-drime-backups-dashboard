@@ -112,7 +112,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Attention {
 			echo '<p class="description">' . esc_html( $this->status_guidance( $status['category'] ) ) . '</p>';
 			echo '<p class="adbd-attention-freshness">' . esc_html__( 'Latest evidence:', 'alynt-drime-backups-dashboard' ) . ' ';
 			echo $this->time_html( $snapshot && isset( $snapshot['observed_at'] ) ? $snapshot['observed_at'] : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- time_html() returns escaped markup.
-			echo '</p><div class="adbd-actions"><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'View Site', 'alynt-drime-backups-dashboard' ) . '</a>';
+			echo '</p><div class="adbd-actions"><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'View Site', 'alynt-drime-backups-dashboard' ) . '<span class="screen-reader-text"> ' . esc_html( $this->site_name( $site ) ) . '</span></a>';
 			$this->render_check_status_form( $site, $site_id, false );
 			echo '</div></li>';
 		}

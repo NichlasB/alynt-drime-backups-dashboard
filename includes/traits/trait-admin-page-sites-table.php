@@ -88,7 +88,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table {
 
 			echo '</td>';
 			echo '<td data-label="' . esc_attr__( 'Freshness', 'alynt-drime-backups-dashboard' ) . '">' . $this->time_html( isset( $site['last_seen_at'] ) ? $site['last_seen_at'] : '' ) . $this->next_poll_html( $site ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- time_html() and next_poll_html() return escaped markup.
-			echo '<td data-label="' . esc_attr__( 'Actions', 'alynt-drime-backups-dashboard' ) . '"><div class="adbd-row-actions"><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'View', 'alynt-drime-backups-dashboard' ) . '</a>';
+			echo '<td data-label="' . esc_attr__( 'Actions', 'alynt-drime-backups-dashboard' ) . '"><div class="adbd-row-actions"><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'View', 'alynt-drime-backups-dashboard' ) . '<span class="screen-reader-text"> ' . esc_html( $this->site_name( $site ) ) . '</span></a>';
 			$this->render_check_status_form( $site, $site_id, false );
 			$this->render_polling_pause_form( $site, $site_id );
 			if ( $snapshots_available ) {
