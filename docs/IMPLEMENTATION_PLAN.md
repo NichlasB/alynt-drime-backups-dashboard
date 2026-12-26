@@ -1,5 +1,54 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.98 Remote Action History navigation rollout — 2026-12-26
+
+The [published v0.1.98 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.98)
+resolves to `af7bdec7a9657b6adb1e77dd0f82470732b56481` on
+`release/0.1.98-history-filter-navigation`, based on released v0.1.97.
+Applying or resetting Remote Action History filters on Site Detail returns to
+the history heading. Filter semantics, queries, guards, schema and declared
+compatibility are unchanged.
+
+- [Ordinary CI 51968930514](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51968930514)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 51969173689](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51969173689/job/160679872087)
+  used test-only harness `b6d25df77de0d6539212d4576fc2af6aee1ddc3b`
+  pinned to the exact candidate and v0.1.97. It covered a populated upgrade,
+  independent fresh-prefix setup, schema 8 and seeded-state preservation,
+  deactivation, default uninstall, and exact fixture cleanup. Navigation was
+  covered by isolated rendering tests, not a browser run.
+- [Automatic Build Release run 51971419811](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/51971419811)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.98/alynt-drime-backups-dashboard-0.1.98.zip)
+  (303,973 bytes, SHA-256
+  `193a7f186f07ed55db558746a8b556f40dafa9baa5e7de9764f62c2f223cb794`).
+  Every runtime path and file byte matched the inspected local ZIP.
+- The one disposable updater run on `adb-updater-0198` passed. Alynt Plugin
+  Updater 1.1.5 performed one authenticated single-plugin check, WordPress
+  offered v0.1.98, and one native upgrade returned the exact v0.1.97 to
+  v0.1.98 versions. The streamed ZIP matched the published digest; Dashboard
+  remained active with all 150 files, schema 8, three seeded records, four
+  options including policies and settings, three schedules and the active
+  plugin list preserved. Independent cleanup found no fixture, reserved port
+  listeners or owned processes.
+- The approved live-only rollout to `control-sitesmanage` finished at
+  17:57:32 CET after confirmation of a fresh, restorable files-and-database
+  backup. The preflight verified active v0.1.97, schema 8 and the exact
+  150-file baseline. Only Dashboard was replaced, without separate activation.
+  Active v0.1.98 and all 150 files matched; schema, active plugins, policies,
+  settings and schedules were unchanged, and both owned staging paths were
+  verified absent.
+- The recorded read-only check at 18:25:39 CET verified the unchanged
+  15-minute cadence. The first natural window was 18:08:19–18:23:19 CET;
+  the next recorded occurrence at verification was 18:38:19 CET. Fresh
+  snapshots `90507`–`90509`, above the pre-window high-water mark `90506`,
+  covered three distinct sites including both sites due at capture, matched
+  by site ID. No poll was forced, and no client site was contacted directly.
+- Development master at `a629db9810b3485e870af4eaa910445761ebb738` already
+  contained identical renderer, CSS and focused test contents in the
+  development layout. The existing Filter History, Reset filters and Remote
+  Action History messages are present in the POT with current layout
+  references. No runtime port, proof rerun or live contact was needed.
+
 ## Dashboard v0.1.97 Support Copy focus rollout — 2026-12-26
 
 The [published v0.1.97 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.97)
