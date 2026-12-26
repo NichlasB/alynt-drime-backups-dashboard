@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.98 - 2026-12-26
+
+### Fixed
+
+- Keep Site Detail on Remote Action History after you apply or reset its filters.
+
 ## 0.1.97 - 2026-12-25
 
 ### Fixed
