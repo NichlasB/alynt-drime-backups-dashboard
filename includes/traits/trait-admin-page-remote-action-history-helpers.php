@@ -28,7 +28,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Remote_Action_History_Helpers {
 	 * @return void
 	 */
 	private function render_remote_action_history( array $history, $site_id = 0, $history_unavailable = false ) {
-		echo '<h4>' . esc_html__( 'Remote Action History', 'alynt-drime-backups-dashboard' ) . '</h4>';
+		echo '<h4 id="adbd-remote-action-history">' . esc_html__( 'Remote Action History', 'alynt-drime-backups-dashboard' ) . '</h4>';
 
 		if ( $history_unavailable ) {
 			echo '<div class="notice notice-error inline" role="alert"><p>' . esc_html__( 'The dashboard could not read this site’s remote action history. Reload this page to try again.', 'alynt-drime-backups-dashboard' ) . '</p></div>';

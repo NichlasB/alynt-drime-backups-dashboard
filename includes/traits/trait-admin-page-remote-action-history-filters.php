@@ -92,7 +92,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Remote_Action_History_Filters {
 			admin_url( 'tools.php' )
 		);
 
-		echo '<form method="get" class="tablenav adbd-history-filters">';
+		echo '<form method="get" class="tablenav adbd-history-filters" action="' . esc_url( admin_url( 'tools.php' ) . '#adbd-remote-action-history' ) . '">';
 		echo '<input type="hidden" name="page" value="alynt-drime-backups-dashboard">';
 		echo '<input type="hidden" name="tab" value="site">';
 		echo '<input type="hidden" name="site_id" value="' . esc_attr( (string) max( 0, (int) $site_id ) ) . '">';
@@ -111,7 +111,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Remote_Action_History_Filters {
 		echo '</select> ';
 		echo '<button type="submit" class="button">' . esc_html__( 'Filter History', 'alynt-drime-backups-dashboard' ) . '</button>';
 		if ( $filter_active ) {
-			echo ' <a class="button" href="' . esc_url( $reset_url ) . '">' . esc_html__( 'Reset filters', 'alynt-drime-backups-dashboard' ) . '</a>';
+			echo ' <a class="button" href="' . esc_url( $reset_url . '#adbd-remote-action-history' ) . '">' . esc_html__( 'Reset filters', 'alynt-drime-backups-dashboard' ) . '</a>';
 		}
 		echo '</div>';
 		echo '<p class="description">';
