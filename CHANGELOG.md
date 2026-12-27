@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.101 - 2026-12-27
+
+### Fixed
+
+- Clarify that an empty Attention queue without any sites classified as Working is not a health confirmation.
+
 ## 0.1.100 - 2026-12-27
 
 ### Fixed

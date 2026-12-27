@@ -54,6 +54,47 @@ class AdminPageAttentionRenderingTest extends TestCase {
 	}
 
 	/**
+	 * An empty queue without a Working classification must not show an all-clear.
+	 *
+	 * @dataProvider non_working_site_states
+	 * @param string $enrollment Enrollment state.
+	 * @param string $category Latest dashboard status category.
+	 * @return void
+	 */
+	public function test_attention_empty_state_does_not_imply_working_sites( $enrollment, $category ) {
+		$harness                       = new Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_List_Test_Harness();
+		$harness->sites->visible_rows = array(
+			array(
+				'id'                => 7,
+				'expected_origin'   => 'https://quiet.example.test',
+				'enrollment_status' => $enrollment,
+				'category'          => $category,
+			),
+		);
+
+		$html = $harness->attention_html();
+
+		$this->assertStringContainsString( 'No sites are classified as Working', $html );
+		$this->assertStringContainsString( 'An empty queue does not mean these sites are healthy. Review pending, paused, or revoked records on the Sites tab.', $html );
+		$this->assertStringNotContainsString( 'No active sites currently need attention', $html );
+		$this->assertStringNotContainsString( 'No active sites enrolled yet', $html );
+		$this->assertSame( 0, $harness->attention_count_for_test() );
+	}
+
+	/**
+	 * Non-working states that do not enter the Attention queue.
+	 *
+	 * @return array<string,array{string,string}>
+	 */
+	public function non_working_site_states() {
+		return array(
+			'pending enrollment' => array( 'pending', 'pending' ),
+			'paused active site' => array( 'active', 'paused' ),
+			'revoked record'     => array( 'revoked', 'pending' ),
+		);
+	}
+
+	/**
 	 * Non-empty Attention queue explains that rows are based on stored snapshots.
 	 *
 	 * @return void
