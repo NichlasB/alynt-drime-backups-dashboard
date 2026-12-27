@@ -71,6 +71,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table {
 			echo '</td>';
 			echo '<td data-label="' . esc_attr__( 'Backup Evidence', 'alynt-drime-backups-dashboard' ) . '">';
 
+			$retained = ! empty( $site['archived_at'] ) || 'revoked' === ( $site['enrollment_status'] ?? '' );
 			if ( ! $snapshots_available ) {
 				echo '<span class="description">' . esc_html__( 'Unavailable', 'alynt-drime-backups-dashboard' ) . '</span>';
 			} elseif ( $snapshot && ! empty( $payload ) ) {
@@ -79,9 +80,15 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table {
 				echo $this->backup_sources_compact_html( $payload, $site ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped source-summary markup.
 				echo $this->restore_readiness_row_hint( $payload ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped restore-readiness hint markup.
 			} elseif ( $snapshot ) {
-				echo '<span class="description">' . esc_html__( 'Stored snapshot summary is unavailable. Refresh after the next scheduled report; do not interpret missing evidence as zero counts.', 'alynt-drime-backups-dashboard' ) . '</span>';
+				$message = $retained
+					? __( 'Stored snapshot summary is unavailable. This record is not polled; missing evidence is not a zero count.', 'alynt-drime-backups-dashboard' )
+					: __( 'Stored snapshot summary is unavailable. Refresh after the next scheduled report; do not interpret missing evidence as zero counts.', 'alynt-drime-backups-dashboard' );
+				echo '<span class="description">' . esc_html( $message ) . '</span>';
 			} else {
-				echo '<span class="description">' . esc_html__( 'No validated snapshot is stored yet.', 'alynt-drime-backups-dashboard' ) . '</span>';
+				$message = $retained
+					? __( 'No validated snapshot is currently retained. This record is not polled.', 'alynt-drime-backups-dashboard' )
+					: __( 'No validated snapshot is stored yet.', 'alynt-drime-backups-dashboard' );
+				echo '<span class="description">' . esc_html( $message ) . '</span>';
 			}
 
 			echo $this->retained_record_removal_row_hint( $site, $site_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped local-removal readiness markup.
