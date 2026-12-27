@@ -1,5 +1,52 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.101 Attention empty-state rollout — 2026-12-27
+
+The [published v0.1.101 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.101)
+resolves to `cb3a16fa7ad1fc7b211e23eb6a209ab44967b6c8` on
+`release/0.1.101-attention-empty-state`, based on released v0.1.100.
+An empty Attention queue with visible records but no Working classification
+no longer presents the same all-clear as a quiet queue with Working sites.
+Queue membership, counts, exports, queries, guards and schema are unchanged.
+
+- [Ordinary CI 52106615023](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52106615023)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle run 52106801063](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52106801063/job/161120357850)
+  used test-only harness `baf3adb1917236469068e50d17ebffc686f463d6`
+  pinned to the exact candidate and v0.1.100. It verified the populated
+  upgrade, an independent fresh prefix, schema 8 and seeded-state
+  preservation, deactivation, default uninstall and exact fixture cleanup.
+  The Attention change was covered by rendering tests, not browser or
+  assistive-technology execution.
+- [Automatic Build Release run 52109304443](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52109304443)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.101/alynt-drime-backups-dashboard-0.1.101.zip)
+  (304,373 bytes, SHA-256
+  `dd926804d12dce466d4939593cbb150464e71759562d69f2859fbd3bccdd1507`).
+  All runtime paths and file hashes matched the inspected local ZIP.
+- One disposable run on `adb-updater-01101` passed. Alynt Plugin Updater
+  1.1.5 performed one authenticated single-plugin check, WordPress genuinely
+  offered v0.1.101, and one native upgrade returned the exact v0.1.100 to
+  v0.1.101 transition. The streamed ZIP matched the published digest, all
+  150 files matched, and Dashboard stayed active with schema 8, three
+  seeded records, four options including policies and settings, three
+  schedules and the active plugin list preserved. Independent cleanup
+  found no fixture, reserved port listeners or owned processes. No retry.
+- The approved live-only replacement on `control-sitesmanage` completed
+  at 13:49:39 CET after confirmation of a fresh, restorable files-and-database
+  backup. Active v0.1.100, schema 8 and the exact 150-file baseline matched.
+  Only Dashboard was replaced, without separate activation. Active v0.1.101
+  and all 150 files matched; schema, active plugins, policies, settings
+  and schedules were unchanged, and both owned staging paths were absent.
+- The recorded read-only check at 14:10:47 CET confirmed that the natural
+  schedule advanced from 13:53:19 to 14:08:19 CET at the unchanged 15-minute
+  interval. Fresh snapshots `91089`–`91102`, above the pre-window high-water
+  mark `91088`, covered all 14 sites due at capture, matched by site ID.
+  No poll was forced, and no client site was contacted directly.
+- Development master at `7894122e2cb910051aaf99dff2d3bce037bdce35`
+  already contains the identical Attention renderer and focused regression
+  in the development layout and both POT entries with current source
+  references. No runtime port, proof rerun or live contact was needed.
+
 ## Dashboard v0.1.100 archived Site Detail navigation rollout — 2026-12-27
 
 The [published v0.1.100 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.100)
