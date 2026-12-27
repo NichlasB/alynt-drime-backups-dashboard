@@ -55,20 +55,29 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers {
 	private function render_latest_snapshot_summary( $snapshot, array $site = array() ) {
 		echo '<div class="adbd-panel"><h3>' . esc_html__( 'Latest Redacted Snapshot', 'alynt-drime-backups-dashboard' ) . '</h3>';
 		$retained = ! empty( $site['archived_at'] ) || 'revoked' === ( $site['enrollment_status'] ?? '' );
+		$paused   = ! empty( $site['paused_at'] );
 
 		if ( empty( $snapshot ) || ! is_array( $snapshot ) ) {
-			$message = $retained
-				? __( 'No validated snapshot is currently retained. This record is not polled.', 'alynt-drime-backups-dashboard' )
-				: __( 'No redacted status snapshot has been stored for this site yet. This is expected while client opt-in or the first valid report is pending.', 'alynt-drime-backups-dashboard' );
+			if ( $retained ) {
+				$message = __( 'No validated snapshot is currently retained. This record is not polled.', 'alynt-drime-backups-dashboard' );
+			} elseif ( $paused ) {
+				$message = __( 'No validated snapshot is stored. Scheduled polling is paused.', 'alynt-drime-backups-dashboard' );
+			} else {
+				$message = __( 'No redacted status snapshot has been stored for this site yet. This is expected while client opt-in or the first valid report is pending.', 'alynt-drime-backups-dashboard' );
+			}
 			echo '<div class="adbd-panel-body"><p>' . esc_html( $message ) . '</p></div></div>';
 			return;
 		}
 
 		$payload = $this->decoded_snapshot_payload( $snapshot );
 		if ( empty( $payload ) ) {
-			$message = $retained
-				? __( 'Stored snapshot summary is unavailable. This record is not polled; missing evidence is not a zero count.', 'alynt-drime-backups-dashboard' )
-				: __( 'Stored snapshot summary is unavailable. Refresh after the next scheduled report; do not interpret missing evidence as zero counts.', 'alynt-drime-backups-dashboard' );
+			if ( $retained ) {
+				$message = __( 'Stored snapshot summary is unavailable. This record is not polled; missing evidence is not a zero count.', 'alynt-drime-backups-dashboard' );
+			} elseif ( $paused ) {
+				$message = __( 'Stored snapshot summary is unavailable. Scheduled polling is paused; missing evidence is not a zero count.', 'alynt-drime-backups-dashboard' );
+			} else {
+				$message = __( 'Stored snapshot summary is unavailable. Refresh after the next scheduled report; do not interpret missing evidence as zero counts.', 'alynt-drime-backups-dashboard' );
+			}
 			echo '<div class="adbd-panel-body"><p>' . esc_html( $message ) . '</p></div></div>';
 			return;
 		}

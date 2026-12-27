@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.104 - 2026-12-27
+
+### Fixed
+
+- Clarify missing or unreadable snapshot evidence on Sites and Site Detail when scheduled polling is paused.
+
 ## 0.1.103 - 2026-12-27
 
 ### Fixed

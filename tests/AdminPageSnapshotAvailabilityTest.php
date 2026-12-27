@@ -7,9 +7,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-require_once dirname( __DIR__ ) . '/includes/traits/trait-admin-page-basic-detail-helpers.php';
-require_once dirname( __DIR__ ) . '/includes/traits/trait-admin-page-sites-table.php';
-require_once __DIR__ . '/support/admin-page-sites-list-wordpress-shims.php';
+require_once __DIR__ . '/support/admin-page-snapshot-availability-harness.php';
 
 /** Tests the real payload decoder and both summary consumers. */
 class AdminPageSnapshotAvailabilityTest extends TestCase {
@@ -89,14 +87,52 @@ class AdminPageSnapshotAvailabilityTest extends TestCase {
 			$this->assertStringContainsString( '<dt>Active upload</dt><dd>' . $expected . '</dd>', $harness->html( 'detail', $snapshot ) );
 		}
 	}
+	/**
+	 * A missing report on a paused site must not imply initial setup is pending.
+	 *
+	 * @dataProvider snapshot_views
+	 * @param string $view Snapshot view.
+	 * @return void
+	 */
+	public function test_paused_records_explain_missing_evidence( $view ) {
+		$harness = new Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness();
+		$site    = array( 'enrollment_status' => 'active', 'paused_at' => '2026-09-19 18:30:00' );
+		$missing = $harness->html( $view, array(), $site );
+		$this->assertStringContainsString( 'No validated snapshot is stored. Scheduled polling is paused.', $missing );
+		$this->assertStringNotContainsString( 'the first valid report is pending', $missing );
+		$valid = array( 'decoded_payload' => array( 'queue_count' => 0 ) );
+		$zero  = 'detail' === $view ? '<dt>Queue</dt><dd>0</dd>' : 'Queue <strong>0</strong>';
+		$this->assertStringContainsString( $zero, $harness->html( $view, $valid, $site ) );
+	}
+
+	/**
+	 * A paused site has no upcoming scheduled report to replace unreadable evidence.
+	 *
+	 * @dataProvider snapshot_views
+	 * @param string $view Snapshot view.
+	 * @return void
+	 */
+	public function test_paused_records_explain_unreadable_evidence( $view ) {
+		$harness  = new Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness();
+		$site     = array( 'enrollment_status' => 'active', 'paused_at' => '2026-09-19 18:30:00' );
+		$snapshot = array( 'payload_json' => '{broken' );
+		$html     = $harness->html( $view, $snapshot, $site );
+		$this->assertStringContainsString( 'Stored snapshot summary is unavailable. Scheduled polling is paused; missing evidence is not a zero count.', $html );
+		$this->assertStringNotContainsString( 'the next scheduled report', $html );
+		$site['paused_at'] = null;
+		$this->assertStringContainsString( 'the next scheduled report', $harness->html( $view, $snapshot, $site ) );
+	}
+
 	/** @dataProvider retained_snapshot_cases */
 	public function test_retained_records_do_not_promise_fresh_reports( $view, $snapshot, $expected ) {
 		$harness = new Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness();
 		foreach ( array( array( 'enrollment_status' => 'revoked' ), array( 'archived_at' => '2026-09-19 18:30:00' ) ) as $site ) {
-			$html = $harness->html( $view, $snapshot, $site );
-			$this->assertStringContainsString( $expected, $html );
-			$this->assertStringNotContainsString( 'the next scheduled report', $html );
-			$this->assertStringNotContainsString( 'the first valid report is pending', $html );
+			foreach ( array( null, '2026-09-19 18:30:00' ) as $paused_at ) {
+				$html = $harness->html( $view, $snapshot, $site + array( 'paused_at' => $paused_at ) );
+				$this->assertStringContainsString( $expected, $html );
+				$this->assertStringNotContainsString( 'the next scheduled report', $html );
+				$this->assertStringNotContainsString( 'the first valid report is pending', $html );
+			}
 		}
 	}
 
@@ -109,41 +145,5 @@ class AdminPageSnapshotAvailabilityTest extends TestCase {
 			'unreadable in Site Detail' => array( 'detail', array( 'payload_json' => '{broken' ), $unavailable ),
 			'unreadable in Sites'       => array( 'table', array( 'payload_json' => '{broken' ), $unavailable ),
 		);
-	}
-}
-
-/** Uses the actual consumers and decoder; stubs unrelated shell helpers only. */
-class Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness {
-	use Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers;
-	use Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table;
-
-	const MENU_SLUG = 'test';
-
-	/**
-	 * Renders one summary without repositories or actions.
-	 *
-	 * @param string $view View.
-	 * @param array  $snapshot Snapshot.
-	 * @return string
-	 */
-	public function html( $view, array $snapshot, array $site = array() ) {
-		ob_start();
-		if ( 'detail' === $view ) {
-			$this->render_latest_snapshot_summary( $snapshot, $site );
-		} else {
-			$this->render_sites_table( array( $site + array( 'id' => 1 ) ), array( 1 => $snapshot ), array( 1 => array() ) );
-		}
-		return (string) ob_get_clean();
-	}
-
-	/**
-	 * Excludes unrelated labels, hints and action forms from this render proof.
-	 *
-	 * @param string $name Helper.
-	 * @param array  $arguments Arguments.
-	 * @return string
-	 */
-	public function __call( $name, array $arguments ) {
-		return '';
 	}
 }
