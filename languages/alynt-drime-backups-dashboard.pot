@@ -716,30 +716,38 @@ msgid "Pair a client site before the Attention queue can show backup evidence th
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-attention.php:77
-msgid "No active sites currently need attention"
+msgid "No sites are classified as Working"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-attention.php:77
+msgid "An empty queue does not mean these sites are healthy. Review pending, paused, or revoked records on the Sites tab."
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-attention.php:79
+msgid "No active sites currently need attention"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-attention.php:79
 msgid "Latest local snapshots for active sites are not classified as needs attention, not reporting, incompatible, or not configured."
 msgstr ""
 
 #. translators: %d: number of sites needing attention.
-#: includes/admin/traits/trait-admin-page-attention.php:88
+#: includes/admin/traits/trait-admin-page-attention.php:90
 #, php-format
 msgid "%d site needs someone to review its latest evidence."
 msgid_plural "%d sites need someone to review their latest evidence. The list is ordered by status priority."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/traits/trait-admin-page-attention.php:93
+#: includes/admin/traits/trait-admin-page-attention.php:95
 msgid "This queue uses the latest stored local snapshots. Use Check Now to request a fresh read-only status report for a specific site."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-attention.php:113
+#: includes/admin/traits/trait-admin-page-attention.php:115
 msgid "Latest evidence:"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-attention.php:115
+#: includes/admin/traits/trait-admin-page-attention.php:117
 msgid "View Site"
 msgstr ""
 

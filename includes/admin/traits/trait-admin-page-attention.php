@@ -73,6 +73,8 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Attention {
 		if ( empty( $attention ) ) {
 			if ( empty( $sites ) ) {
 				echo '<div class="adbd-empty-state"><span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span><h3>' . esc_html__( 'No active sites enrolled yet', 'alynt-drime-backups-dashboard' ) . '</h3><p>' . esc_html__( 'Pair a client site before the Attention queue can show backup evidence that needs review.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
+			} elseif ( 0 === $context['counts']['working'] ) {
+				echo '<div class="adbd-empty-state"><span class="dashicons dashicons-info" aria-hidden="true"></span><h3>' . esc_html__( 'No sites are classified as Working', 'alynt-drime-backups-dashboard' ) . '</h3><p>' . esc_html__( 'An empty queue does not mean these sites are healthy. Review pending, paused, or revoked records on the Sites tab.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
 			} else {
 				echo '<div class="adbd-empty-state"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span><h3>' . esc_html__( 'No active sites currently need attention', 'alynt-drime-backups-dashboard' ) . '</h3><p>' . esc_html__( 'Latest local snapshots for active sites are not classified as needs attention, not reporting, incompatible, or not configured.', 'alynt-drime-backups-dashboard' ) . '</p></div>';
 			}
