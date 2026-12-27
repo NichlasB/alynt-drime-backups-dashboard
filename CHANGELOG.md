@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.103 - 2026-12-27
+
+### Fixed
+
+- Clarify missing or unreadable snapshot evidence for archived and revoked records that are no longer polled.
+
 ## 0.1.102 - 2026-12-27
 
 ### Fixed

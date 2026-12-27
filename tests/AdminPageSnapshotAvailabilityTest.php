@@ -89,6 +89,27 @@ class AdminPageSnapshotAvailabilityTest extends TestCase {
 			$this->assertStringContainsString( '<dt>Active upload</dt><dd>' . $expected . '</dd>', $harness->html( 'detail', $snapshot ) );
 		}
 	}
+	/** @dataProvider retained_snapshot_cases */
+	public function test_retained_records_do_not_promise_fresh_reports( $view, $snapshot, $expected ) {
+		$harness = new Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness();
+		foreach ( array( array( 'enrollment_status' => 'revoked' ), array( 'archived_at' => '2026-09-19 18:30:00' ) ) as $site ) {
+			$html = $harness->html( $view, $snapshot, $site );
+			$this->assertStringContainsString( $expected, $html );
+			$this->assertStringNotContainsString( 'the next scheduled report', $html );
+			$this->assertStringNotContainsString( 'the first valid report is pending', $html );
+		}
+	}
+
+	public static function retained_snapshot_cases() {
+		$missing     = 'No validated snapshot is currently retained. This record is not polled.';
+		$unavailable = 'Stored snapshot summary is unavailable. This record is not polled; missing evidence is not a zero count.';
+		return array(
+			'missing in Site Detail'    => array( 'detail', array(), $missing ),
+			'missing in Sites'          => array( 'table', array(), $missing ),
+			'unreadable in Site Detail' => array( 'detail', array( 'payload_json' => '{broken' ), $unavailable ),
+			'unreadable in Sites'       => array( 'table', array( 'payload_json' => '{broken' ), $unavailable ),
+		);
+	}
 }
 
 /** Uses the actual consumers and decoder; stubs unrelated shell helpers only. */
@@ -105,12 +126,12 @@ class Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness {
 	 * @param array  $snapshot Snapshot.
 	 * @return string
 	 */
-	public function html( $view, array $snapshot ) {
+	public function html( $view, array $snapshot, array $site = array() ) {
 		ob_start();
 		if ( 'detail' === $view ) {
-			$this->render_latest_snapshot_summary( $snapshot );
+			$this->render_latest_snapshot_summary( $snapshot, $site );
 		} else {
-			$this->render_sites_table( array( array( 'id' => 1 ) ), array( 1 => $snapshot ), array( 1 => array() ) );
+			$this->render_sites_table( array( $site + array( 'id' => 1 ) ), array( 1 => $snapshot ), array( 1 => array() ) );
 		}
 		return (string) ob_get_clean();
 	}
