@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.100 - 2026-12-27
+
+### Fixed
+
+- Return from an archived Site Detail record to Archived Local Records instead of the active Sites list.
+
 ## 0.1.99 - 2026-12-26
 
 ### Fixed

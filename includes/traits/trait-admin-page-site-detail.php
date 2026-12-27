@@ -34,8 +34,11 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 			admin_url( 'tools.php' )
 		);
 
+		$archived   = ! $unavailable && ! empty( $site['archived_at'] );
+		$back_url   = $archived ? add_query_arg( 'archived', '1', $sites_url ) : $sites_url;
+		$back_label = $archived ? __( 'Back to Archived Local Records', 'alynt-drime-backups-dashboard' ) : __( 'Back to Sites', 'alynt-drime-backups-dashboard' );
 		echo '<section aria-labelledby="adbd-site-detail-heading">';
-		echo '<p class="adbd-back-link"><a href="' . esc_url( $sites_url ) . '">&larr; ' . esc_html__( 'Back to Sites', 'alynt-drime-backups-dashboard' ) . '</a></p>';
+		echo '<p class="adbd-back-link"><a href="' . esc_url( $back_url ) . '">&larr; ' . esc_html( $back_label ) . '</a></p>';
 
 		if ( $unavailable || ! $site ) {
 			echo '<h2 id="adbd-site-detail-heading">' . esc_html__( 'Site Detail', 'alynt-drime-backups-dashboard' ) . '</h2>';
