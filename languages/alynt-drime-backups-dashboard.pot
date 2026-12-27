@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Alynt Drime Backups Dashboard 0.1.101\n"
+"Project-Id-Version: Alynt Drime Backups Dashboard 0.1.102\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/alynt-drime-backups-dashboard\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -871,7 +871,7 @@ msgid "No upload evidence"
 msgstr ""
 
 #: includes/traits/trait-admin-page-backup-source-evidence-helpers.php:83
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:99
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:107
 msgid "External / optional"
 msgstr ""
 
@@ -896,13 +896,13 @@ msgid "Configured"
 msgstr ""
 
 #: includes/traits/trait-admin-page-backup-source-evidence.php:48
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:72
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:77
 #: includes/traits/trait-admin-page-diagnostics-event-log.php:38
 msgid "Yes"
 msgstr ""
 
 #: includes/traits/trait-admin-page-backup-source-evidence.php:48
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:72
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:77
 #: includes/traits/trait-admin-page-diagnostics-event-log.php:38
 msgid "No"
 msgstr ""
@@ -1075,27 +1075,27 @@ msgstr ""
 msgid "Stored snapshot summary is unavailable. Refresh after the next scheduled report; do not interpret missing evidence as zero counts."
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:66
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:70
 #: includes/traits/trait-admin-page-status-history-detail-helpers.php:35
 #: includes/traits/trait-admin-page-status-history-detail-helpers.php:81
 msgid "Observed"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:67
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:71
 msgid "Schema version"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:68
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:72
 #: includes/traits/trait-admin-page-sites-table.php:77
 msgid "Queue"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:69
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:73
 #: includes/traits/trait-admin-page-sites-table.php:77
 msgid "Uploaded"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:70
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:74
 #: includes/traits/trait-admin-page-remote-action-history-filters.php:163
 #: includes/traits/trait-admin-page-remote-action-history-helpers.php:158
 #: includes/traits/trait-admin-page-restore-readiness-evidence.php:204
@@ -1103,49 +1103,49 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:71
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:75
 #: includes/traits/trait-admin-page-sites-table.php:77
 msgid "Warnings"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:72
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:77
 msgid "Active upload"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:73
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:78
 msgid "Cron status"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:98
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:106
 msgid "Require Alynt-uploaded WPvivid evidence"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:98
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:106
 msgid "Treat WPvivid as external / optional"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:99
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:107
 msgid "Alynt-uploaded evidence required"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:101
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:109
 msgid "Backup Source Monitoring Policy"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:102
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:110
 msgid "This dashboard-local policy controls whether WPvivid must have Alynt-uploaded evidence before the site is marked healthy. It does not change WPvivid, the client uploader, backups, or Drime."
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:104
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:112
 msgid "WPvivid monitoring mode"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:113
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:126
 #: includes/traits/trait-admin-page-diagnostics-settings.php:66
 msgid "Saving…"
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:114
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:127
 msgid "Use this only when WPvivid backups are intentionally handled outside Alynt-uploaded evidence for this site."
 msgstr ""
 
@@ -2880,6 +2880,8 @@ msgstr ""
 msgid "Preview Rollback"
 msgstr ""
 
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:77
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:162
 #: includes/traits/trait-admin-page-sites-table.php:70
 #: includes/traits/trait-admin-page-site-detail-local-record-panels.php:85
 #: includes/traits/trait-admin-page-site-detail-local-record-panels.php:150
@@ -3738,7 +3740,7 @@ msgstr ""
 msgid "Latest snapshot evidence is unavailable. Reload this page to try again."
 msgstr ""
 
-#: includes/traits/trait-admin-page-basic-detail-helpers.php:110
+#: includes/traits/trait-admin-page-basic-detail-helpers.php:115
 msgid "Editing is unavailable because the current policy could not be verified."
 msgstr ""
 

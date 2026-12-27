@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.102 - 2026-12-27
+
+### Fixed
+
+- Show unavailable instead of zero or No when individual stored snapshot fields are missing or malformed.
+
 ## 0.1.101 - 2026-12-27
 
 ### Fixed
