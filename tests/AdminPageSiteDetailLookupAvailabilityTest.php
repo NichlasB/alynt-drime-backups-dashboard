@@ -23,7 +23,8 @@ class AdminPageSiteDetailLookupAvailabilityTest extends TestCase {
 		$html = $this->harness( 0 )->render( 42, $db );
 
 		$this->assertStringContainsString( 'role="alert"', $html );
-		$this->assertStringContainsString( 'Back to Sites', $html );
+		$this->assertStringContainsString( 'href="https://example.org/wp-admin/tools.php?page=alynt-drime-backups-dashboard&amp;tab=sites">&larr; Back to Sites</a>', $html );
+		$this->assertStringNotContainsString( 'Back to Archived Local Records', $html );
 		$this->assertStringContainsString( self::UNAVAILABLE, $html );
 		$this->assertStringNotContainsString( self::MISSING, $html );
 		$this->assertStringNotContainsString( self::PRIVATE_ERROR, $html );
@@ -36,7 +37,7 @@ class AdminPageSiteDetailLookupAvailabilityTest extends TestCase {
 	public static function failed_lookups() {
 		return array(
 			'no row with error' => array( null ),
-			'populated row with error' => array( self::site() ),
+			'archived row with error'  => array( self::site() + array( 'archived_at' => '2026-09-19 18:30:00' ) ),
 		);
 	}
 
@@ -58,13 +59,25 @@ class AdminPageSiteDetailLookupAvailabilityTest extends TestCase {
 		$db      = $this->database( array( array( null, self::PRIVATE_ERROR ), array( self::site(), '' ) ) );
 		$harness = $this->harness( 1 );
 		$this->assertStringContainsString( self::UNAVAILABLE, $harness->render( 42, $db ) );
-		$html = $harness->render( 42, $db );
+		$html = $harness->render( 42, $db, array( 'archived' => '1' ) );
 
 		$this->assertStringContainsString( 'Probe site', $html );
+		$this->assertStringContainsString( 'href="https://example.org/wp-admin/tools.php?page=alynt-drime-backups-dashboard&amp;tab=sites">&larr; Back to Sites</a>', $html );
+		$this->assertStringNotContainsString( 'Back to Archived Local Records', $html );
 		$this->assertStringContainsString( 'data-test-check-status', $html );
 		$this->assertStringNotContainsString( self::UNAVAILABLE, $html );
 		$this->assertStringNotContainsString( self::MISSING, $html );
 		$this->assertCount( 2, $db->formats );
+	}
+
+	public function test_verified_archived_detail_links_back_to_archived_local_records() {
+		$site = self::site() + array( 'archived_at' => '2026-09-19 18:30:00' );
+		$db   = $this->database( array( array( $site, '' ) ) );
+		$html = $this->harness( 1, $site )->render( 42, $db );
+
+		$this->assertStringContainsString( 'href="https://example.org/wp-admin/tools.php?page=alynt-drime-backups-dashboard&amp;tab=sites&amp;archived=1">&larr; Back to Archived Local Records</a>', $html );
+		$this->assertStringNotContainsString( '&larr; Back to Sites</a>', $html );
+		$this->assertCount( 1, $db->formats );
 	}
 
 	public function test_repository_preserves_return_values_and_captures_error_per_lookup() {
@@ -121,14 +134,14 @@ class AdminPageSiteDetailLookupAvailabilityTest extends TestCase {
 		};
 	}
 
-	private function harness( $expected_successes ) {
+	private function harness( $expected_successes, ?array $expected_site = null ) {
 		$snapshots = $this->createMock( Alynt_Drime_Backups_Dashboard_Snapshot_Repository::class );
 		$snapshots->expects( $this->exactly( $expected_successes ) )->method( 'latest_for_site' )->with( 42 )->willReturn( null );
 		$snapshots->expects( $this->exactly( $expected_successes ) )->method( 'recent_for_site' )->with( 42, 10 )->willReturn( array() );
 		$actions = $this->createMock( Alynt_Drime_Backups_Dashboard_Remote_Action_Repository::class );
 		$actions->expects( $this->exactly( $expected_successes ) )->method( 'recent_for_site' )->with( 42, 10 )->willReturn( array() );
 		$classifier = $this->createMock( Alynt_Drime_Backups_Dashboard_Status_Classifier::class );
-		$classifier->expects( $this->exactly( $expected_successes ) )->method( 'classify' )->with( self::site(), null )->willReturn( array( 'message' => 'Record loaded', 'category' => 'revoked' ) );
+		$classifier->expects( $this->exactly( $expected_successes ) )->method( 'classify' )->with( $expected_site ?? self::site(), null )->willReturn( array( 'message' => 'Record loaded', 'category' => 'revoked' ) );
 
 		return new Alynt_Drime_Backups_Dashboard_Site_Detail_Lookup_Test_Harness( $snapshots, $actions, $classifier );
 	}
