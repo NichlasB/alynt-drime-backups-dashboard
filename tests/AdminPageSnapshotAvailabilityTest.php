@@ -45,6 +45,47 @@ class AdminPageSnapshotAvailabilityTest extends TestCase {
 			$this->assertStringContainsString( 'Queue <strong>0</strong>', $harness->html( 'table', $snapshot ) );
 		}
 	}
+
+	/**
+	 * Partial and malformed evidence does not fabricate counts.
+	 *
+	 * @dataProvider snapshot_views
+	 * @param string $view Snapshot view.
+	 * @return void
+	 */
+	public function test_partial_reports_expose_only_confirmed_counts( $view ) {
+		$harness = new Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness();
+		$payload = array( 'queue_count' => 0, 'uploaded_count' => 7, 'failed_count' => 'unknown', 'warning_count' => -2 );
+
+		$markup = 'detail' === $view ? '<dt>%s</dt><dd>%s</dd>' : '%s <strong>%s</strong>';
+		foreach ( array( array( 'payload_json' => wp_json_encode( $payload ) ), array( 'decoded_payload' => $payload ) ) as $snapshot ) {
+			$html = $harness->html( $view, $snapshot );
+			foreach ( array( 'Queue' => '0', 'Uploaded' => '7', 'Failed' => 'Unavailable', 'Warnings' => 'Unavailable' ) as $label => $value ) {
+				$this->assertStringContainsString( sprintf( $markup, $label, $value ), $html );
+			}
+		}
+		$this->assertStringContainsString( sprintf( $markup, 'Uploaded', 'Unavailable' ), $harness->html( $view, array( 'decoded_payload' => array( 'queue_count' => 0 ) ) ) );
+	}
+
+	/** @return array<string,array{string}> */
+	public function snapshot_views() {
+		return array( 'Site Detail' => array( 'detail' ), 'Sites' => array( 'table' ) );
+	}
+
+	/**
+	 * Upload activity requires a Boolean flag, including an explicit false.
+	 *
+	 * @return void
+	 */
+	public function test_missing_upload_activity_is_not_reported_as_no() {
+		$harness = new Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness();
+		$this->assertStringContainsString( '<dt>Active upload</dt><dd>Unavailable</dd>', $harness->html( 'detail', array( 'decoded_payload' => array( 'queue_count' => 0 ) ) ) );
+		foreach ( array( false, true, 'unknown', null ) as $activity ) {
+			$snapshot = array( 'decoded_payload' => array( 'queue_count' => 0, 'active_upload' => $activity ) );
+			$expected = is_bool( $activity ) ? ( $activity ? 'Yes' : 'No' ) : 'Unavailable';
+			$this->assertStringContainsString( '<dt>Active upload</dt><dd>' . $expected . '</dd>', $harness->html( 'detail', $snapshot ) );
+		}
+	}
 }
 
 /** Harness uses actual consumers/decoder, stubbing unrelated shell helpers only. */

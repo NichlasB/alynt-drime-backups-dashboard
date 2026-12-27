@@ -73,7 +73,8 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers {
 		$this->render_detail_item( __( 'Uploaded', 'alynt-drime-backups-dashboard' ), $this->payload_count( $payload, 'uploaded_count' ) );
 		$this->render_detail_item( __( 'Failed', 'alynt-drime-backups-dashboard' ), $this->payload_count( $payload, 'failed_count' ) );
 		$this->render_detail_item( __( 'Warnings', 'alynt-drime-backups-dashboard' ), $this->payload_count( $payload, 'warning_count' ) );
-		$this->render_detail_item( __( 'Active upload', 'alynt-drime-backups-dashboard' ), ! empty( $payload['active_upload'] ) ? __( 'Yes', 'alynt-drime-backups-dashboard' ) : __( 'No', 'alynt-drime-backups-dashboard' ) );
+		$active_upload = $payload['active_upload'] ?? null;
+		$this->render_detail_item( __( 'Active upload', 'alynt-drime-backups-dashboard' ), is_bool( $active_upload ) ? ( $active_upload ? __( 'Yes', 'alynt-drime-backups-dashboard' ) : __( 'No', 'alynt-drime-backups-dashboard' ) ) : __( 'Unavailable', 'alynt-drime-backups-dashboard' ) );
 		$this->render_detail_item( __( 'Cron status', 'alynt-drime-backups-dashboard' ), isset( $payload['cron_status'] ) && '' !== $payload['cron_status'] ? (string) $payload['cron_status'] : '-' );
 		echo '</dl>';
 		$this->render_backup_sources_detail( $payload, $site );
@@ -150,13 +151,14 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers {
 	}
 
 	/**
-	 * Gets a non-negative payload count.
+	 * Displays a stored non-negative count or an unavailable marker.
 	 *
 	 * @param array<string,mixed> $payload Payload.
 	 * @param string              $key Field key.
 	 * @return string
 	 */
 	private function payload_count( array $payload, $key ) {
-		return isset( $payload[ $key ] ) ? (string) max( 0, (int) $payload[ $key ] ) : '0';
+		$value = $payload[ $key ] ?? null;
+		return is_int( $value ) && $value >= 0 ? (string) $value : __( 'Unavailable', 'alynt-drime-backups-dashboard' );
 	}
 }

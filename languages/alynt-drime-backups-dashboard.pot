@@ -875,7 +875,7 @@ msgid "No upload evidence"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-backup-source-evidence-helpers.php:83
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:103
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:107
 msgid "External / optional"
 msgstr ""
 
@@ -900,13 +900,13 @@ msgid "Configured"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-backup-source-evidence.php:48
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:76
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:77
 #: includes/admin/traits/trait-admin-page-diagnostics-event-log.php:38
 msgid "Yes"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-backup-source-evidence.php:48
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:76
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:77
 #: includes/admin/traits/trait-admin-page-diagnostics-event-log.php:38
 msgid "No"
 msgstr ""
@@ -1112,44 +1112,44 @@ msgstr ""
 msgid "Warnings"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:76
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:77
 msgid "Active upload"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:77
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:78
 msgid "Cron status"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:102
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:106
 msgid "Require Alynt-uploaded WPvivid evidence"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:102
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:106
 msgid "Treat WPvivid as external / optional"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:103
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:107
 msgid "Alynt-uploaded evidence required"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:105
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:109
 msgid "Backup Source Monitoring Policy"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:106
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:110
 msgid "This dashboard-local policy controls whether WPvivid must have Alynt-uploaded evidence before the site is marked healthy. It does not change WPvivid, the client uploader, backups, or Drime."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:108
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:112
 msgid "WPvivid monitoring mode"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:117
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:126
 #: includes/admin/traits/trait-admin-page-diagnostics-settings.php:66
 msgid "Saving…"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:118
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:127
 msgid "Use this only when WPvivid backups are intentionally handled outside Alynt-uploaded evidence for this site."
 msgstr ""
 
@@ -2917,6 +2917,8 @@ msgstr ""
 msgid "Preview Rollback"
 msgstr ""
 
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:77
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:162
 #: includes/admin/traits/trait-admin-page-schedule-rollback-preview-readiness.php:73
 #: includes/admin/traits/trait-admin-page-site-detail-local-record-panels.php:85
 #: includes/admin/traits/trait-admin-page-site-detail-local-record-panels.php:150
@@ -3779,7 +3781,7 @@ msgstr ""
 msgid "Latest snapshot evidence is unavailable. Reload this page to try again."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:114
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:115
 msgid "Editing is unavailable because the current policy could not be verified."
 msgstr ""
 
