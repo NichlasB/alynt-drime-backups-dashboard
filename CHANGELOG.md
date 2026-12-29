@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.107 - 2026-12-29
+
+### Fixed
+
+- Diagnostics distinguishes the configured poll interval from the recurrence of the next stored poll event. Support Copy includes the redacted recurrence without changing the configured interval or polling behavior.
+
 ## 0.1.106 - 2026-12-29
 
 ### Fixed

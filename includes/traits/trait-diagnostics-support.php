@@ -90,6 +90,10 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Support {
 			),
 		);
 
+		if ( isset( $scheduler['stored_poll_recurrence'] ) ) {
+			$support['scheduler']['stored_poll_recurrence'] = $scheduler['stored_poll_recurrence'];
+		}
+
 		if ( isset( $site_data['site_data_available'] ) ) {
 			$support['site_data_available'] = false;
 		} else {
