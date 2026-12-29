@@ -111,9 +111,29 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Polling_Detail_Helpers {
 	 * @return array{html:string,muted:bool} Escaped value and appearance.
 	 */
 	private function next_poll_presentation( array $site ) {
-		$status = $site['enrollment_status'] ?? '';
+		return $this->scheduled_poll_presentation(
+			array(
+				'status'          => $site['enrollment_status'] ?? '',
+				'archived'        => ! empty( $site['archived_at'] ),
+				'paused'          => $this->site_polling_is_paused( $site ),
+				'has_credentials' => $this->site_has_polling_credentials( $site ),
+				'at'              => array_key_exists( 'next_poll_at', $site ) ? $site['next_poll_at'] : '',
+			)
+		);
+	}
 
-		if ( ! empty( $site['archived_at'] ) ) {
+	/**
+	 * Formats a credential-free scheduled poll display input.
+	 *
+	 * @since 0.1.106
+	 *
+	 * @param array{status:mixed,archived:bool,paused:bool,has_credentials:bool,at:mixed} $poll Poll display input.
+	 * @return array{html:string,muted:bool} Escaped value and appearance.
+	 */
+	private function scheduled_poll_presentation( array $poll ) {
+		$status = $poll['status'];
+
+		if ( $poll['archived'] ) {
 			$message = __( 'Archived locally', 'alynt-drime-backups-dashboard' );
 		} elseif ( 'revoked' === $status ) {
 			$message = __( 'Unavailable until re-enrolled', 'alynt-drime-backups-dashboard' );
@@ -121,18 +141,17 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Polling_Detail_Helpers {
 			$message = __( 'Waiting for client opt-in', 'alynt-drime-backups-dashboard' );
 		} elseif ( ! in_array( $status, array( 'active', 'awaiting_first_poll' ), true ) ) {
 			$message = __( 'Not eligible for scheduled polling', 'alynt-drime-backups-dashboard' );
-		} elseif ( $this->site_polling_is_paused( $site ) ) {
+		} elseif ( $poll['paused'] ) {
 			$message = __( 'Paused locally', 'alynt-drime-backups-dashboard' );
-		} elseif ( ! $this->site_has_polling_credentials( $site ) ) {
+		} elseif ( ! $poll['has_credentials'] ) {
 			$message = __( 'Credentials missing', 'alynt-drime-backups-dashboard' );
 		} else {
-			$value    = $site['next_poll_at'] ?? '';
+			$value    = $poll['at'];
 			$date     = is_string( $value ) && preg_match( '/^[1-9]\d{3}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D', $value )
 				? DateTimeImmutable::createFromFormat( '!Y-m-d H:i:s', $value, new DateTimeZone( 'UTC' ) )
 				: false;
 			$has_date = false !== $date && $date->format( 'Y-m-d H:i:s' ) === $value;
-			if ( ( array_key_exists( 'next_poll_at', $site ) && null === $site['next_poll_at'] )
-				|| ( $has_date && $date->getTimestamp() <= time() ) ) {
+			if ( null === $value || ( $has_date && $date->getTimestamp() <= time() ) ) {
 				return array(
 					'html'  => esc_html__( 'Due for scheduled polling', 'alynt-drime-backups-dashboard' ),
 					'muted' => false,

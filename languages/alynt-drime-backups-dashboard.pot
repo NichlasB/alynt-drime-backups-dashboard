@@ -1479,7 +1479,7 @@ msgid "User ID %d"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-audit-history.php:112
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:186
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:205
 msgid "Check Now"
 msgstr ""
 
@@ -1492,7 +1492,7 @@ msgid "Create Pairing Token"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-audit-history.php:116
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:206
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:225
 msgid "Pause Polling"
 msgstr ""
 
@@ -1509,7 +1509,7 @@ msgid "Request Backup Now"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-audit-history.php:119
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:206
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:225
 msgid "Resume Polling"
 msgstr ""
 
@@ -1663,8 +1663,8 @@ msgid "Missing polling credentials"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-overview.php:95
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:125
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:234
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:145
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:253
 msgid "Paused locally"
 msgstr ""
 
@@ -2135,79 +2135,79 @@ msgstr ""
 msgid "Polling credentials are missing. Re-enroll this site to restore manual checks."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:164
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:183
 msgid "Next poll:"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:123
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:143
 msgid "Not eligible for scheduled polling"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:137
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:156
 msgid "Due for scheduled polling"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:117
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:137
 msgid "Archived locally"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:119
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:139
 msgid "Unavailable until re-enrolled"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:121
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:141
 msgid "Waiting for client opt-in"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:127
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:147
 msgid "Credentials missing"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:186
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:205
 msgid "Checking…"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:207
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:226
 msgid "Resuming…"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:207
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:226
 msgid "Pausing…"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:209
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:228
 msgid "Resume scheduled read-only polling for this dashboard record."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:210
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:229
 msgid "Pause scheduled read-only polling for this dashboard record. Manual Check Now remains available."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:231
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:250
 msgid "Scheduled Polling Control"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:232
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:251
 msgid "This control changes only this dashboard record. It does not contact the client site, start or stop a backup, change settings, delete data, or mutate Drime."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:234
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:253
 msgid "Scheduled polling"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:234
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:253
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:235
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:254
 msgid "Paused since"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:241
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:260
 msgid "Use this when a site is intentionally offline, under maintenance, or should stop scheduled dashboard polling temporarily."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:243
+#: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:262
 msgid "Pause and resume are available only for non-revoked enrolled records with active polling credentials."
 msgstr ""
 

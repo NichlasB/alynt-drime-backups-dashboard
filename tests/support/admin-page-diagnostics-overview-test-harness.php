@@ -7,12 +7,14 @@
 
 require_once __DIR__ . '/admin-page-diagnostics-overview-service-stub.php';
 require_once __DIR__ . '/admin-page-diagnostics-overview-stub-methods.php';
+require_once dirname( __DIR__, 2 ) . '/includes/admin/traits/trait-admin-page-polling-detail-helpers.php';
 
 /**
  * Harness exposing the diagnostics overview shell.
  */
 class Alynt_Drime_Backups_Dashboard_Diagnostics_Overview_Test_Harness {
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Time_Formatters;
+	use Alynt_Drime_Backups_Dashboard_Admin_Page_Polling_Detail_Helpers;
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers;
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostic_Formatters;
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Overview;
