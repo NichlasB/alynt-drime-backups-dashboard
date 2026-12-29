@@ -99,7 +99,7 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Site_Detail {
 		$this->render_detail_item( __( 'Credential state', 'alynt-drime-backups-dashboard' ), $this->credential_state( $site ) );
 		$this->render_detail_item( __( 'Last report received', 'alynt-drime-backups-dashboard' ), $this->time_html( isset( $site['last_seen_at'] ) ? $site['last_seen_at'] : '' ), true );
 		$this->render_detail_item( __( 'Last poll attempt', 'alynt-drime-backups-dashboard' ), $this->time_html( isset( $site['last_poll_attempt_at'] ) ? $site['last_poll_attempt_at'] : '' ), true );
-		$this->render_detail_item( __( 'Next scheduled poll', 'alynt-drime-backups-dashboard' ), $this->time_html( isset( $site['next_poll_at'] ) ? $site['next_poll_at'] : '' ), true );
+		$this->render_detail_item( __( 'Next scheduled poll', 'alynt-drime-backups-dashboard' ), $this->next_poll_presentation( $site )['html'], true );
 		$this->render_detail_item( __( 'Consecutive failures', 'alynt-drime-backups-dashboard' ), isset( $site['consecutive_failures'] ) ? (string) max( 0, (int) $site['consecutive_failures'] ) : '0' );
 		$this->render_detail_item( __( 'Last safe error', 'alynt-drime-backups-dashboard' ), $this->safe_error_label( $site ) );
 		echo '</dl></div></div>';

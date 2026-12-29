@@ -54,6 +54,8 @@ final class Alynt_Drime_Backups_Dashboard_Site_Detail_Lookup_Test_Harness {
 				return $args[0]['site_label'];
 			case 'status_notice_tone':
 				return 'info';
+			case 'next_poll_presentation':
+				return array( 'html' => '', 'muted' => false );
 			case 'render_check_status_form':
 				echo '<form data-test-check-status></form>';
 				return;

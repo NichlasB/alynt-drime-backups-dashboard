@@ -43,7 +43,7 @@ class AdminPagePollingStateRenderingTest extends TestCase {
 				'polling_key_id'     => 'key-id',
 				'has_polling_secret' => '1',
 				'paused_at'          => '',
-				'next_poll_at'       => '2026-08-13 12:30:00',
+				'next_poll_at'       => '2099-08-13 12:30:00',
 			),
 			$overrides
 		);

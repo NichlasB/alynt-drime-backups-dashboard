@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.105 - 2026-12-29
+
+### Fixed
+
+- Clarify scheduled polling eligibility on Sites and Site Detail instead of showing past or inapplicable poll times.
+
 ## 0.1.104 - 2026-12-27
 
 ### Fixed
