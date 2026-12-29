@@ -103,21 +103,15 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Polling_Detail_Helpers {
 	}
 
 	/**
-	 * Renders the Sites-list next-poll line with credential-aware copy.
+	 * Presents scheduled-poll availability without promising a scheduler run time.
+	 *
+	 * @since 0.1.105
 	 *
 	 * @param array<string,mixed> $site Site row.
-	 * @return string
+	 * @return array{html:string,muted:bool} Escaped value and appearance.
 	 */
-	private function next_poll_html( array $site ) {
-		if ( $this->site_polling_is_paused( $site ) ) {
-			return '<span class="adbd-row-meta adbd-row-meta-muted">' . esc_html__( 'Next poll:', 'alynt-drime-backups-dashboard' ) . ' ' . esc_html__( 'Paused locally', 'alynt-drime-backups-dashboard' ) . '</span>';
-		}
-
-		if ( $this->site_can_manual_check( $site ) ) {
-			return '<span class="adbd-row-meta">' . esc_html__( 'Next poll:', 'alynt-drime-backups-dashboard' ) . ' ' . $this->time_html( isset( $site['next_poll_at'] ) ? $site['next_poll_at'] : '' ) . '</span>';
-		}
-
-		$status = isset( $site['enrollment_status'] ) ? sanitize_key( $site['enrollment_status'] ) : '';
+	private function next_poll_presentation( array $site ) {
+		$status = $site['enrollment_status'] ?? '';
 
 		if ( ! empty( $site['archived_at'] ) ) {
 			$message = __( 'Archived locally', 'alynt-drime-backups-dashboard' );
@@ -125,11 +119,49 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Polling_Detail_Helpers {
 			$message = __( 'Unavailable until re-enrolled', 'alynt-drime-backups-dashboard' );
 		} elseif ( 'pending' === $status ) {
 			$message = __( 'Waiting for client opt-in', 'alynt-drime-backups-dashboard' );
-		} else {
+		} elseif ( ! in_array( $status, array( 'active', 'awaiting_first_poll' ), true ) ) {
+			$message = __( 'Not eligible for scheduled polling', 'alynt-drime-backups-dashboard' );
+		} elseif ( $this->site_polling_is_paused( $site ) ) {
+			$message = __( 'Paused locally', 'alynt-drime-backups-dashboard' );
+		} elseif ( ! $this->site_has_polling_credentials( $site ) ) {
 			$message = __( 'Credentials missing', 'alynt-drime-backups-dashboard' );
+		} else {
+			$value    = $site['next_poll_at'] ?? '';
+			$date     = is_string( $value ) && preg_match( '/^[1-9]\d{3}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D', $value )
+				? DateTimeImmutable::createFromFormat( '!Y-m-d H:i:s', $value, new DateTimeZone( 'UTC' ) )
+				: false;
+			$has_date = false !== $date && $date->format( 'Y-m-d H:i:s' ) === $value;
+			if ( ( array_key_exists( 'next_poll_at', $site ) && null === $site['next_poll_at'] )
+				|| ( $has_date && $date->getTimestamp() <= time() ) ) {
+				return array(
+					'html'  => esc_html__( 'Due for scheduled polling', 'alynt-drime-backups-dashboard' ),
+					'muted' => false,
+				);
+			}
+
+			return array(
+				'html'  => $this->time_html( $has_date ? $value : '' ),
+				'muted' => false,
+			);
 		}
 
-		return '<span class="adbd-row-meta adbd-row-meta-muted">' . esc_html__( 'Next poll:', 'alynt-drime-backups-dashboard' ) . ' ' . esc_html( $message ) . '</span>';
+		return array(
+			'html'  => esc_html( $message ),
+			'muted' => true,
+		);
+	}
+
+	/**
+	 * Renders the Sites-list next-poll line.
+	 *
+	 * @param array<string,mixed> $site Site row.
+	 * @return string
+	 */
+	private function next_poll_html( array $site ) {
+		$poll  = $this->next_poll_presentation( $site );
+		$class = $poll['muted'] ? 'adbd-row-meta adbd-row-meta-muted' : 'adbd-row-meta';
+
+		return '<span class="' . esc_attr( $class ) . '">' . esc_html__( 'Next poll:', 'alynt-drime-backups-dashboard' ) . ' ' . $poll['html'] . '</span>';
 	}
 
 	/**
