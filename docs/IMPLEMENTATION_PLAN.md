@@ -1,5 +1,49 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.105 scheduled poll display rollout — 2026-12-29
+
+The [published v0.1.105 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.105)
+resolves to `3cbe72151959f17da9f8ff74cd1e03fc0f15956f` on
+`release/0.1.105-scheduled-poll-display`, based on v0.1.104.
+Sites and Site Detail distinguish due, future, unavailable and ineligible
+scheduled polling without changing scheduling or manual checks.
+
+- [Ordinary CI 52493647322](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52493647322)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle job 162398550383](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52493865612/job/162398550383)
+  used test-only harness `869104aae29b1d05503076463b9dfb90cf416bd9`
+  pinned to v0.1.105 and v0.1.104. It verified a populated upgrade,
+  independent fresh-prefix setup, schema 8 and seeded-state preservation,
+  deactivation, default uninstall and exact fixture cleanup. Isolated
+  rendering tests, not the lifecycle run, verified the operator copy.
+- The [automatic release build 52503839029](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52503839029)
+  ran for the exact tag and produced the [published ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.105/alynt-drime-backups-dashboard-0.1.105.zip)
+  (305,506 bytes, SHA-256
+  `38583c29ea50e43142be56218119a59e608648861b19f524484cf7f27cc1b7ae`).
+  All 150 unpacked paths and per-file hashes matched the inspected local ZIP.
+- One disposable v0.1.104 to v0.1.105 proof passed on `adb-updater-01105`.
+  Updater 1.1.5 performed one authenticated single-plugin check, WordPress
+  made a genuine offer, and one native upgrade returned the exact versions
+  without an injected offer. The streamed ZIP and all 150 installed files
+  matched. Dashboard remained active, with schema 8 and seeded records,
+  policies, settings, active plugins and schedules preserved. Both owned
+  processes, listeners and the fixture directory were verified absent.
+- After the owner confirmed a fresh, restorable files-and-database backup,
+  the approved live-only replacement on `control-sitesmanage` passed its
+  v0.1.104 manifest and safe-gap gates. At 12:00:05 CET only Dashboard
+  was replaced without separate activation. Active v0.1.105, all 150 files,
+  schema 8, active plugins, policies, settings and schedules were verified;
+  both owned staging paths were removed.
+- The recorded one-time read-only check at 12:23:42 CET found that the
+  stored poll occurrence advanced from 12:08:19 to 12:23:19 CET at the
+  unchanged 15-minute interval. Fresh snapshots 92503–92507 in that natural
+  window covered all five sites due at deployment capture by distinct site
+  ID. No poll was forced. Reconciliation used the existing record without
+  live contact or rerunning a proof.
+- Development master at `6b47ccf3ec75b603ba350f6502b407ab02851c86`
+  already contains the matching renderer logic, tests and translation
+  entries in the development layout. No runtime port was necessary.
+
 ## Dashboard v0.1.104 paused snapshot guidance rollout — 2026-12-29
 
 The [published v0.1.104 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.104)
