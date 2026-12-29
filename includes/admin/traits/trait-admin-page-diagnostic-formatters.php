@@ -79,6 +79,38 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostic_Formatters {
 	}
 
 	/**
+	 * Formats observed poll recurrence independently of the configured interval.
+	 *
+	 * @since 0.1.107
+	 *
+	 * @param array{state?:string,interval_seconds?:int|null} $recurrence Stored event evidence.
+	 * @return string
+	 */
+	private function stored_poll_recurrence_label( array $recurrence ) {
+		$state = $recurrence['state'] ?? 'unavailable';
+		if ( 'unscheduled' === $state ) {
+			return __( 'No poll event scheduled', 'alynt-drime-backups-dashboard' );
+		}
+		if ( 'one_time' === $state ) {
+			return __( 'Single event (not recurring)', 'alynt-drime-backups-dashboard' );
+		}
+
+		$interval = $recurrence['interval_seconds'] ?? null;
+		if ( is_int( $interval ) && $interval > 0 ) {
+			if ( 'expected' === $state ) {
+				/* translators: %s: poll interval reported by WordPress. */
+				return sprintf( __( 'Matches configuration (%s)', 'alynt-drime-backups-dashboard' ), $this->seconds_label( $interval ) );
+			}
+			if ( 'different' === $state ) {
+				/* translators: %s: poll interval reported by WordPress. */
+				return sprintf( __( 'Differs from configuration (%s)', 'alynt-drime-backups-dashboard' ), $this->seconds_label( $interval ) );
+			}
+		}
+
+		return __( 'Not available', 'alynt-drime-backups-dashboard' );
+	}
+
+	/**
 	 * Formats the scheduler lock state.
 	 *
 	 * @param mixed $value Lock value.

@@ -1061,6 +1061,7 @@ msgstr ""
 msgid "within %s"
 msgstr ""
 
+#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:110
 #: includes/admin/traits/trait-admin-page-backup-source-timestamp-helpers.php:29
 #: includes/admin/traits/trait-admin-page-time-formatters.php:28
 msgid "Not available"
@@ -1217,8 +1218,8 @@ msgid "Latest preview evidence"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-cleanup-preview-helpers.php:85
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:142
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:171
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:143
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:172
 msgid "Summary"
 msgstr ""
 
@@ -1296,15 +1297,15 @@ msgstr ""
 msgid "%d seconds"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:89
+#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:121
 msgid "Unavailable outside WordPress runtime"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:92
+#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:124
 msgid "Active"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:92
+#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:124
 msgid "Not active"
 msgstr ""
 
@@ -1410,13 +1411,13 @@ msgid "Last action"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-audit-history.php:36
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:59
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:60
 msgid "Retention window"
 msgstr ""
 
 #. translators: %d: retention days.
 #: includes/admin/traits/trait-admin-page-diagnostics-audit-history.php:36
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:59
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:60
 #, php-format
 msgid "%d days"
 msgstr ""
@@ -1586,249 +1587,273 @@ msgid "Next scheduled poll"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-overview.php:47
-msgid "Poll interval"
+msgid "Configured poll interval"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-overview.php:48
-msgid "Batch size"
+msgid "Stored poll recurrence"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:92
+msgid "No poll event scheduled"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:95
+msgid "Single event (not recurring)"
+msgstr ""
+
+#. translators: %s: poll interval reported by WordPress.
+#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:102
+#, php-format
+msgid "Matches configuration (%s)"
+msgstr ""
+
+#. translators: %s: poll interval reported by WordPress.
+#: includes/admin/traits/trait-admin-page-diagnostic-formatters.php:106
+#, php-format
+msgid "Differs from configuration (%s)"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-overview.php:49
-msgid "Stale threshold"
+msgid "Batch size"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-overview.php:50
-msgid "Global scheduler lock"
+msgid "Stale threshold"
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-diagnostics-overview.php:51
+msgid "Global scheduler lock"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:52
 msgid "Current UTC time"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:54
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:55
 msgid "History Retention"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:55
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:56
 msgid "History retention diagnostics"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:56
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:57
 msgid "Cleanup hook"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:57
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:58
 msgid "Cleanup schedule state"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:58
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:59
 msgid "Next cleanup"
 msgstr ""
 
 #. translators: %d: retention days.
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:60
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:61
 msgid "Cleanup batch size"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:88
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:89
 msgid "Site Polling Summary"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:71
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:72
 msgid "The dashboard could not read its site records. Refresh Diagnostics to try again."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:89
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:90
 msgid "Site polling summary diagnostics"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:90
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:91
 msgid "Total dashboard records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:91
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:92
 msgid "Ready for scheduled polling"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:92
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:93
 msgid "Records not currently polling"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:93
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:94
 msgid "Due now"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:94
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:95
 msgid "Missing polling credentials"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:95
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:96
 #: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:145
 #: includes/admin/traits/trait-admin-page-polling-detail-helpers.php:253
 msgid "Paused locally"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:96
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:97
 msgid "Active enrollment records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:97
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:98
 msgid "Awaiting first poll records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:98
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:99
 msgid "Pending pairing records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:99
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:100
 msgid "Locally revoked records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:100
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:101
 msgid "Archived local records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:101
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:102
 msgid "Other or unknown enrollment records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:102
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:103
 msgid "Sites with recorded failures"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:119
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:120
 msgid "Local Removal Readiness"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:122
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:123
 msgid "The dashboard could not read its local removal counts. Refresh Diagnostics to try again."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:124
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:125
 msgid "Local removal readiness diagnostics"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:125
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:126
 msgid "Archived records evaluated"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:127
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:128
 msgid "Future-removal ready records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:128
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:129
 msgid "Blocked retained records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:129
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:130
 msgid "Retained snapshot rows"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:130
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:131
 #: includes/admin/traits/trait-admin-page-site-detail-local-record-panels.php:99
 msgid "Retained action history rows"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:131
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:132
 #: includes/admin/traits/trait-admin-page-site-detail-local-record-panels.php:100
 msgid "Non-terminal action rows"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:134
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:135
 msgid "Preview-only aggregate evidence for archived local dashboard records. Permanent local removal is still unavailable; this panel does not delete data, contact client sites, change backups, alter Drime, or change client settings."
 msgstr ""
 
 #: includes/admin/traits/trait-admin-page-attention-recovery-history-helpers.php:26
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:136
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:137
 msgid "Attention / Recovery History"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:139
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:140
 msgid "The dashboard could not read its attention and recovery history. Refresh Diagnostics to try again."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:141
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:142
 msgid "Attention and recovery history diagnostics"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:143
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:144
 msgid "Records with retained history"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:144
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:145
 msgid "Recently recovered records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:145
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:146
 msgid "Repeated attention records"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:146
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:147
 msgid "Recent attention transitions"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:148
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:149
 msgid "These aggregate counts come from retained redacted snapshot status history only. They do not list client domains, labels, raw payloads, paths, credentials, Drime identifiers, or remote-action details."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:153
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:154
 msgid "The dashboard could not read its latest snapshot evidence. Refresh Diagnostics to try again."
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:169
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:170
 #: includes/admin/traits/trait-admin-page-restore-readiness-evidence.php:35
 msgid "Restore Readiness Evidence"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:170
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:171
 msgid "Restore readiness evidence diagnostics"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:172
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:173
 msgid "Sites reporting evidence"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:173
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:174
 msgid "Sites with evidence available"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:174
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:175
 msgid "Sites with incomplete evidence"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:175
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:176
 msgid "Sites with stale evidence"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:176
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:177
 msgid "Sites with incompatible evidence"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:177
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:178
 msgid "Unknown evidence states"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:178
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:179
 msgid "Reported source candidates"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:179
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:180
 msgid "Complete source candidates"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:180
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:181
 msgid "Incomplete source candidates"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:181
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:182
 msgid "Server runner candidates"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:182
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:183
 msgid "WPvivid candidates"
 msgstr ""
 
-#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:184
+#: includes/admin/traits/trait-admin-page-diagnostics-overview.php:185
 msgid "These support-safe counts summarize optional restore-readiness evidence from latest client reports. They do not expose candidate references, paths, filenames, package names, Drime identifiers, credentials, or restore controls, and they are not a restore guarantee."
 msgstr ""
 
