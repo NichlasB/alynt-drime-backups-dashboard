@@ -1,5 +1,61 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Dashboard v0.1.104 paused snapshot guidance rollout — 2026-12-29
+
+The [published v0.1.104 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.104)
+resolves to `6101a3de8aa9fd8cb48a04432d02b5dbb27dce55` on
+`release/0.1.104-paused-snapshot-guidance`, based on v0.1.103.
+Sites and Site Detail explain that scheduled polling is paused when
+snapshot evidence is missing or unreadable. Readable snapshots, genuine
+zeroes, archived/revoked guidance, polling, exports and action guards are
+unchanged.
+
+- [Ordinary CI 52154003934](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52154003934)
+  passed at the tagged commit on PHP 7.4 and 8.3. The separate
+  [lifecycle job 161271765576](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52154139843/job/161271765576)
+  verified the populated upgrade from v0.1.103, an independent fresh
+  prefix, schema 8 and seeded-state preservation, deactivation, default
+  uninstall and exact fixture cleanup. The guidance was verified by
+  isolated tests calling both real renderers, not by the lifecycle run.
+- [Automatic Build Release run 52351500132](https://github.com/NichlasB/alynt-drime-backups-dashboard/actions/runs/52351500132)
+  produced the [published 150-file ZIP](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/download/v0.1.104/alynt-drime-backups-dashboard-0.1.104.zip)
+  (305,002 bytes, SHA-256
+  `6fc69c69dc2f2e38b58c444317bb8477303eefcf1ca80ecd16cbd410cbd0d6dd`).
+  All runtime paths and individual file hashes matched the inspected local ZIP.
+- Two early disposable `adb-updater-01104` runs stopped before WordPress:
+  the initial listener-ownership check refused, and a separately
+  approved single-sample startup check verified the loopback address and
+  PID but stopped at database identity readback. Neither reached discovery
+  or upgrade. A separate database-only diagnostic verified all four
+  identity fields with raw output and isolated the mismatch to batch
+  escaping of Windows data-directory backslashes. No WordPress or upgrade
+  ran during that diagnostic; cleanup was verified for each run.
+- The separately approved proof with `--raw` on the identity query only
+  passed. Updater 1.1.5 performed one authenticated single-plugin check,
+  WordPress made a genuine offer, and one native upgrade returned the
+  exact v0.1.103 to v0.1.104 transition without an injected offer. The
+  streamed ZIP and all 150 installed files matched, and Dashboard stayed
+  active with schema 8, seeded records, policies, schedules and the active
+  plugin list preserved. Independent cleanup verified the fixture and
+  owned processes absent with both reserved ports idle.
+- After an initial stop before staging because the poll gap was too short,
+  the owner reconfirmed a fresh, restorable files-and-database backup.
+  The approved replacement on `control-sitesmanage` completed at
+  10:00:19 CET. The active v0.1.103 baseline and exact manifest matched.
+  Only Dashboard was replaced, without separate activation. Active
+  v0.1.104 and all 150 installed files matched; schema 8, active plugins,
+  policies, settings and schedules were unchanged, and staging was absent.
+- At 10:25:49 CET the read-only post-deploy check found the stored poll
+  occurrence at 10:38:19 CET, aligned with the 10:08:19 CET baseline at
+  the unchanged 15-minute interval. Fresh snapshots 92441–92445 from
+  the 10:08:19–10:23:19 CET natural window covered all five sites due
+  at deployment capture, matched by distinct site ID. No poll was forced;
+  no separate observation of the intermediate occurrence is claimed.
+- Development master at `139cf5368edc35150a9a7220e252d1a1c741df71`
+  contains the same two renderers in the development layout, the paused
+  snapshot regressions and harness, and both POT entries with current
+  references. No runtime port, proof rerun or live contact was needed.
+
 ## Dashboard v0.1.103 retained snapshot guidance rollout — 2026-12-27
 
 The [published v0.1.103 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.103)
