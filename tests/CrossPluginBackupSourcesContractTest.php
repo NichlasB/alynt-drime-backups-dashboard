@@ -34,7 +34,40 @@ class CrossPluginBackupSourcesContractTest extends TestCase {
 		$this->assertSame( 'generic_outbox_remote_catalog', $result['backup_sources']['server']['latest_inventory_evidence'] );
 		$this->assertSame( 'local_upload_registry', $result['backup_sources']['wpvivid']['latest_inventory_evidence'] );
 		$this->assertSame( 'source_queue_not_empty', $result['backup_sources']['server']['warnings'][0]['code'] );
+		$this->assertArrayNotHasKey( 'latest_backup', $result['backup_sources']['server'] );
 		$this->assert_payload_contains_no_forbidden_contract_keys( $result );
+	}
+
+	/**
+	 * Preserves matched evidence while omitting malformed optional status.
+	 *
+	 * @return void
+	 */
+	public function test_latest_backup_is_optional_validated_evidence() {
+		$payload = $this->fixture_payload();
+		$server  = array(
+			'completion_state' => 'complete',
+			'completed_at'     => 1767003084,
+			'upload_state'     => 'uploaded',
+			'uploaded_at'      => 1767004298,
+		);
+		$wpvivid = array(
+			'completion_state' => 'complete',
+			'completed_at'     => 0,
+			'upload_state'     => 'partial',
+			'uploaded_at'      => 0,
+		);
+		$payload['backup_sources']['server']['latest_backup']  = $server + array( 'extra' => 'discard' );
+		$payload['backup_sources']['wpvivid']['latest_backup'] = $wpvivid;
+		$result = $this->validate_contract_payload( $payload );
+		$this->assertSame( $server, $result['backup_sources']['server']['latest_backup'] );
+		$this->assertSame( $wpvivid, $result['backup_sources']['wpvivid']['latest_backup'] );
+
+		$payload['backup_sources']['server']['latest_backup']['upload_state']  = 'queued';
+		$payload['backup_sources']['wpvivid']['latest_backup']['completed_at'] = -1;
+		$result = $this->validate_contract_payload( $payload );
+		$this->assertArrayNotHasKey( 'latest_backup', $result['backup_sources']['server'] );
+		$this->assertArrayNotHasKey( 'latest_backup', $result['backup_sources']['wpvivid'] );
 	}
 
 	/**

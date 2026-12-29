@@ -1,5 +1,23 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Backup Completion And Drime Upload Status
+
+Candidate 0.1.108 applies the backup-progress change from development
+`e16875a` to the published v0.1.107 release line.
+
+The Uploader owns backup identity, producer evidence, and upload confirmation.
+The Dashboard reads its optional `backup_sources.<source>.latest_backup`
+field through the existing poll. Site Detail shows completion and Drime upload
+evidence for the same backup in the Server and WPvivid sections, along with
+when the Dashboard checked the snapshot.
+
+The display preserves unknown times, distinguishes partial upload from a
+fully uploaded WPvivid set, and retains the existing fallback for older
+Uploader payloads. The field is independent of freshness and restore evidence.
+
+Development browser acceptance on Plugin Tester covered uploaded and queued
+server packages, partial and complete WPvivid split sets, and legacy payloads.
+
 This document is the implementation plan for the separate **Alynt Drime Backups Dashboard** WordPress plugin.
 
 This is now the canonical implementation plan for the dashboard repository. The earlier uploader-side copy remains historical context only and does not make the dashboard part of Alynt Drime Backups Uploader.

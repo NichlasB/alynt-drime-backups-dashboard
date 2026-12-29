@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.108
+
+### Added
+
+- Site Detail shows the latest backup's completion and Drime upload separately, with the time the Dashboard checked the snapshot. The existing display remains available for older Uploader payloads.
+
 ## 0.1.107 - 2026-12-29
 
 ### Fixed

@@ -6,12 +6,14 @@
  */
 
 require_once dirname( __DIR__, 2 ) . '/includes/traits/trait-admin-page-basic-detail-helpers.php';
+require_once dirname( __DIR__, 2 ) . '/includes/traits/trait-admin-page-time-formatters.php';
 require_once dirname( __DIR__, 2 ) . '/includes/traits/trait-admin-page-sites-table.php';
 require_once __DIR__ . '/admin-page-sites-list-wordpress-shims.php';
 
 /** Harness uses actual consumers/decoder, stubbing unrelated shell helpers only. */
 class Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness {
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Basic_Detail_Helpers;
+	use Alynt_Drime_Backups_Dashboard_Admin_Page_Time_Formatters;
 	use Alynt_Drime_Backups_Dashboard_Admin_Page_Sites_Table;
 
 	const MENU_SLUG = 'test';
