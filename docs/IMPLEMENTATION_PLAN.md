@@ -1,5 +1,28 @@
 # Alynt Drime Backups Dashboard Implementation Plan
 
+## Backup Completion And Drime Upload Status
+
+The Uploader owns backup identity, producer evidence, and upload confirmation.
+The Dashboard reads its optional `backup_sources.<source>.latest_backup`
+field through the existing poll. Site Detail displays completion and Drime
+upload evidence for the same backup in the Server and WPvivid sections. The
+snapshot header shows when the Dashboard checked the status.
+
+- Keep backup completion time and Drime upload time separate for the same
+  backup. For WPvivid, report a full upload only when all expected parts match.
+- Show pending, partial, failed, and unknown states without substituting an
+  older successful package or an upload timestamp for missing evidence.
+- Accept older uploader payloads without the new status. Keep existing metrics
+  and freshness behavior, and use the stored snapshot observation time.
+- Validate the optional states and Unix timestamps. Treat zero as unknown and
+  distinguish a recorded single-file upload from a confirmed complete WPvivid
+  set. Keep this status separate from restore-readiness and freshness.
+- Leave polling transport, credentials, and remote actions unchanged.
+
+Uploader acceptance passed on Plugin Tester with synthetic uploaded and queued
+server packages and partial and complete WPvivid split sets. The browser rows
+matched the Uploader status response, including unknown WPvivid completion time.
+
 ## Dashboard v0.1.106 Diagnostics scheduled poll display rollout — 2026-12-29
 
 The [published v0.1.106 tag](https://github.com/NichlasB/alynt-drime-backups-dashboard/releases/tag/v0.1.106)

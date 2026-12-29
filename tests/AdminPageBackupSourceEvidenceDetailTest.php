@@ -8,12 +8,24 @@
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/support/admin-page-backup-source-evidence-test-harness.php';
+require_once __DIR__ . '/support/admin-page-snapshot-availability-harness.php';
 
 /**
  * Tests source-level backup evidence detail and policy rendering helpers.
  */
 class AdminPageBackupSourceEvidenceDetailTest extends TestCase {
 	use Alynt_Drime_Backups_Dashboard_Backup_Source_Evidence_Test_Fixtures;
+
+	/**
+	 * Displays the check time of the stored snapshot.
+	 *
+	 * @return void
+	 */
+	public function test_snapshot_check_time_uses_stored_observation() {
+		$harness = new Alynt_Drime_Backups_Dashboard_Snapshot_Availability_Harness();
+		$html    = $harness->html( 'detail', array( 'decoded_payload' => $this->fixture_payload(), 'observed_at' => '2026-12-29 05:20:00' ) );
+		$this->assertStringContainsString( '<dt>Snapshot checked</dt><dd><time datetime="2026-12-29T05:20:00+00:00">', $html );
+	}
 
 	/**
 	 * Site detail evidence includes backup/package and upload timestamps separately.
@@ -32,6 +44,40 @@ class AdminPageBackupSourceEvidenceDetailTest extends TestCase {
 		$this->assertStringContainsString( 'Latest WPvivid activity', $html );
 		$this->assertStringContainsString( 'Local WPvivid ZIPs', $html );
 		$this->assertStringContainsString( 'Source evidence is reported by the client uploader as a redacted operational hint.', $html );
+	}
+
+	/**
+	 * Site Detail pairs the latest backup with its own status and times.
+	 *
+	 * @return void
+	 */
+	public function test_detail_evidence_does_not_substitute_a_previous_upload() {
+		$payload = $this->fixture_payload();
+		$payload['backup_sources']['server']['latest_backup']  = array(
+			'completion_state' => 'complete',
+			'completed_at'     => strtotime( '2026-12-29T04:26:12Z' ),
+			'upload_state'     => 'queued',
+			'uploaded_at'      => 0,
+		);
+		$payload['backup_sources']['wpvivid']['latest_backup'] = array(
+			'completion_state' => 'complete',
+			'completed_at'     => 0,
+			'upload_state'     => 'partial',
+			'uploaded_at'      => 0,
+		);
+		$harness = $this->backup_source_evidence_harness();
+		$html    = $harness->detail_html( $payload );
+		$this->assertStringContainsString( '2026-12-29 04:26:12 UTC', $html );
+		$this->assertStringContainsString( 'Waiting to upload or uploading', $html );
+		$this->assertStringContainsString( 'Completed, time unknown', $html );
+		$this->assertStringContainsString( 'Some files uploaded', $html );
+		$this->assertStringNotContainsString( 'Drime upload time', $html );
+		$this->assertStringNotContainsString( 'Latest upload', $html );
+
+		$payload['backup_sources']['wpvivid']['latest_backup']['upload_state'] = 'uploaded';
+		$payload['backup_sources']['wpvivid']['latest_backup']['uploaded_at']  = strtotime( '2026-12-29T03:29:00Z' );
+		$html = $harness->detail_html( $payload );
+		$this->assertStringContainsString( 'Drime upload time</dt><dd>2026-12-29 03:29:00 UTC', $html );
 	}
 
 	/**

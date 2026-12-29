@@ -46,4 +46,25 @@ class PollerTest extends TestCase {
 		$this->assertSame( array(), $sites->failure );
 	}
 
+	/**
+	 * The regular poll stores optional backup evidence in the same snapshot.
+	 *
+	 * @return void
+	 */
+	public function test_check_status_now_stores_latest_backup_evidence() {
+		$vault     = $this->vault();
+		$sites     = new Alynt_Drime_Backups_Dashboard_Test_Poller_Site_Repository( $this->site( $vault ) );
+		$snapshots = new Alynt_Drime_Backups_Dashboard_Test_Poller_Snapshot_Repository();
+		$backup    = array(
+			'completion_state' => 'complete',
+			'completed_at'     => 0,
+			'upload_state'     => 'uploaded',
+			'uploaded_at'      => 1786305600,
+		);
+		$client    = $this->successful_http_client( array( 'backup_sources' => array( 'wpvivid' => array( 'latest_backup' => $backup ) ) ) );
+		$poller    = $this->poller( $sites, $snapshots, $vault, $client );
+
+		$this->assertIsArray( $poller->check_status_now( 77 ) );
+		$this->assertSame( $backup, $snapshots->recorded['payload']['backup_sources']['wpvivid']['latest_backup'] );
+	}
 }

@@ -64,9 +64,53 @@ trait Alynt_Drime_Backups_Dashboard_Status_Payload_Validator_Backup_Sources {
 			if ( 'wpvivid' === $source_key ) {
 				$clean[ $source_key ]['schedule_policy'] = $this->schedule_policy( isset( $source['schedule_policy'] ) ? $source['schedule_policy'] : array() );
 			}
+
+			$latest_backup = $this->latest_backup( $source['latest_backup'] ?? null, $source_key );
+			if ( $latest_backup ) {
+				$clean[ $source_key ]['latest_backup'] = $latest_backup;
+			}
 		}
 
 		return $clean;
+	}
+
+	/**
+	 * Validates optional evidence for a single backup in the existing snapshot.
+	 *
+	 * @param mixed  $backup Client evidence.
+	 * @param string $source Source key.
+	 * @return array<string,int|string>
+	 */
+	private function latest_backup( $backup, $source ) {
+		if ( ! is_array( $backup ) ) {
+			return array();
+		}
+
+		$completion = $backup['completion_state'] ?? null;
+		$upload     = $backup['upload_state'] ?? null;
+		$completed  = $backup['completed_at'] ?? null;
+		$uploaded   = $backup['uploaded_at'] ?? null;
+		$states     = array( 'uploaded', 'queued', 'failed', 'unconfirmed' );
+		if ( 'wpvivid' === $source ) {
+			$states[] = 'partial';
+			$states[] = 'file_uploaded';
+		}
+		if ( ! in_array( $completion, array( 'complete', 'unknown' ), true ) || ! in_array( $upload, $states, true ) ) {
+			return array();
+		}
+		if ( ! is_int( $completed ) || $completed < 0 || ! is_int( $uploaded ) || $uploaded < 0 ) {
+			return array();
+		}
+		if ( ( 'unknown' === $completion && $completed > 0 ) || ( ! in_array( $upload, array( 'uploaded', 'file_uploaded' ), true ) && $uploaded > 0 ) ) {
+			return array();
+		}
+
+		return array(
+			'completion_state' => $completion,
+			'completed_at'     => $completed,
+			'upload_state'     => $upload,
+			'uploaded_at'      => $uploaded,
+		);
 	}
 
 	/**

@@ -3847,3 +3847,47 @@ msgstr ""
 #: includes/admin/traits/trait-admin-page-local-actions.php:246
 msgid "The monitoring policy could not be saved safely. Refresh the page and check the current policy before trying again."
 msgstr ""
+
+#: includes/admin/traits/trait-admin-page-basic-detail-helpers.php:86
+msgid "Snapshot checked"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:84
+msgid "File uploaded, full set unverified"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:85
+msgid "Some files uploaded"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:86
+msgid "Waiting to upload or uploading"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:87
+msgid "Upload failed"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:88
+msgid "Upload unconfirmed"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:93
+msgid "Completed, time unknown"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:94
+msgid "Completion unknown"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:96
+msgid "Latest backup completion"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:97
+msgid "Drime upload for this backup"
+msgstr ""
+
+#: includes/admin/traits/trait-admin-page-backup-source-evidence.php:99
+msgid "Drime upload time"
+msgstr ""
