@@ -214,6 +214,13 @@ trait Alynt_Drime_Backups_Dashboard_Diagnostics_Site_Metrics {
 				'last_poll_attempt_at' => (string) $site['last_poll_attempt_at'],
 				'last_seen_at'         => isset( $site['last_seen_at'] ) ? (string) $site['last_seen_at'] : '',
 				'next_poll_at'         => isset( $site['next_poll_at'] ) ? (string) $site['next_poll_at'] : '',
+				'next_poll_display'    => array(
+					'status'          => $site['enrollment_status'] ?? '',
+					'archived'        => ! empty( $site['archived_at'] ),
+					'paused'          => ! empty( $site['paused_at'] ),
+					'has_credentials' => $this->has_polling_credentials( $site ),
+					'at'              => array_key_exists( 'next_poll_at', $site ) ? $site['next_poll_at'] : '',
+				),
 				'consecutive_failures' => isset( $site['consecutive_failures'] ) ? max( 0, (int) $site['consecutive_failures'] ) : 0,
 				'last_error_code'      => isset( $site['last_error_code'] ) ? sanitize_key( $site['last_error_code'] ) : '',
 				'last_error_summary'   => isset( $site['last_error_summary'] ) ? sanitize_text_field( $site['last_error_summary'] ) : '',

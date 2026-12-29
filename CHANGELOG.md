@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.106 - 2026-12-29
+
+### Fixed
+
+- Show scheduled poll eligibility in Diagnostics Recent Poll Outcomes without changing polling or the Support Copy export.
+
 ## 0.1.105 - 2026-12-29
 
 ### Fixed

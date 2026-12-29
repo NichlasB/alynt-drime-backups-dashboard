@@ -71,12 +71,15 @@ trait Alynt_Drime_Backups_Dashboard_Admin_Page_Diagnostics_Tables {
 
 		foreach ( $recent as $row ) {
 			$error = trim( $this->diagnostic_value( $row, 'last_error_code' ) . ' ' . $this->diagnostic_value( $row, 'last_error_summary' ) );
+			$poll  = isset( $row['next_poll_display'] ) && is_array( $row['next_poll_display'] )
+				? $this->scheduled_poll_presentation( $row['next_poll_display'] )['html']
+				: $this->time_html( '' );
 
 			echo '<tr>';
 			echo '<td>' . esc_html( $this->diagnostic_value( $row, 'site_label' ) ) . '</td>';
 			echo '<td>' . esc_html( $this->date_or_dash( $this->diagnostic_value( $row, 'last_poll_attempt_at' ) ) ) . '</td>';
 			echo '<td>' . esc_html( $this->date_or_dash( $this->diagnostic_value( $row, 'last_seen_at' ) ) ) . '</td>';
-			echo '<td>' . esc_html( $this->date_or_dash( $this->diagnostic_value( $row, 'next_poll_at' ) ) ) . '</td>';
+			echo '<td>' . $poll . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The poll and time presenters both return escaped markup.
 			echo '<td>' . esc_html( $this->classifier->label( $this->diagnostic_value( $row, 'overall_status' ) ) ) . '</td>';
 			echo '<td>' . esc_html( (string) $this->diagnostic_int( $row, 'consecutive_failures' ) ) . '</td>';
 			echo '<td>' . esc_html( '' === $error ? '-' : $error ) . '</td>';
